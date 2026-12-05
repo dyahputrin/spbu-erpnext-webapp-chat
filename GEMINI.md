@@ -1,6 +1,6 @@
 # Aturan Kolaborasi & Sinkronisasi Otomatis Proyek
 
-Proyek ini dikerjakan bersama (simultan maupun bergantian) oleh **dyahputrin** dan **Pak Guru** melalui repositori GitHub `https://github.com/dyahputrin/spbu-erpnext-webapp`.
+Proyek ini dikerjakan bersama (simultan maupun bergantian) oleh **Anda (User)** dan **Pak Guru** melalui repositori GitHub milik Pak Guru: `https://github.com/dyahputrin/spbu-erpnext-webapp`.
 
 ## 1. Saat Memulai Sesi Baru
 - Hook `SessionStart` di `.agents/hooks.json` otomatis menjalankan `git pull --rebase --autostash`.
@@ -14,6 +14,7 @@ Setiap kali:
 Agen **wajib** melakukan langkah berikut secara otomatis:
 1. Tambahkan entri ringkas terbaru di bagian paling atas `LOG_DISKUSI.md` berisi:
    - Tanggal & waktu,
+   - Pihak yang mengerjakan (User atau Pak Guru),
    - Ringkasan diskusi & keputusan yang diambil,
    - File yang dibuat/diubah,
    - Langkah selanjutnya yang perlu dikerjakan.
