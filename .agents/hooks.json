@@ -1,0 +1,11 @@
+{
+  "auto-git-pull": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\sync-pull.ps1",
+        "timeout": 30
+      }
+    ]
+  }
+}
