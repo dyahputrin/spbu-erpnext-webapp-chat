@@ -1,0 +1,9 @@
+name,item_name,item_group,stock_uom,is_stock_item,is_sales_item,is_purchase_item,company,default_warehouse,buying_cost_center,selling_cost_center,income_account,expense_account
+BBM-PERTALITE,Pertalite,BBM,Litre,1,1,1,SPBU Demo,Tangki 1 Pertalite - DEMO,Main - DEMO,Main - DEMO,4101 - Penjualan Pertalite - DEMO,5101 - HPP Pertalite - DEMO
+BBM-PERTAMAX,Pertamax,BBM,Litre,1,1,1,SPBU Demo,Tangki 3 Pertamax - DEMO,Main - DEMO,Main - DEMO,4102 - Penjualan Pertamax - DEMO,5102 - HPP Pertamax - DEMO
+BBM-PERTAMAX-TURBO,Pertamax Turbo,BBM,Litre,1,1,1,SPBU Demo,,Main - DEMO,Main - DEMO,4103 - Penjualan Pertamax Turbo - DEMO,5103 - HPP Pertamax Turbo - DEMO
+BBM-BIOSOLAR,Bio Solar / Solar,BBM,Litre,1,1,1,SPBU Demo,Tangki 4 Bio Solar - DEMO,Main - DEMO,Main - DEMO,4104 - Penjualan Bio Solar / Solar - DEMO,5104 - HPP Bio Solar / Solar - DEMO
+BBM-DEXLITE,Dexlite,BBM,Litre,1,1,1,SPBU Demo,Tangki 5 Dexlite - DEMO,Main - DEMO,Main - DEMO,4105 - Penjualan Dexlite - DEMO,5105 - HPP Dexlite - DEMO
+BBM-PERTAMINA-DEX,Pertamina Dex,BBM,Litre,1,1,1,SPBU Demo,,Main - DEMO,Main - DEMO,4106 - Penjualan Pertamina Dex - DEMO,5106 - HPP Pertamina Dex - DEMO
+NBBM-PELUMAS,Pelumas / Oli,Non-BBM,Unit,1,1,1,SPBU Demo,Gudang Non-BBM - DEMO,Main - DEMO,Main - DEMO,4201 - Penjualan Pelumas - DEMO,5201 - HPP Pelumas - DEMO
+NBBM-LPG-BRIGHTGAS,LPG / Bright Gas,Non-BBM,Unit,1,1,1,SPBU Demo,Gudang Non-BBM - DEMO,Main - DEMO,Main - DEMO,4202 - Penjualan LPG / Bright Gas - DEMO,5202 - HPP LPG / Bright Gas - DEMO

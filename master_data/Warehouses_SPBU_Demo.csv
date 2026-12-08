@@ -1,0 +1,12 @@
+name,warehouse_name,parent_warehouse,is_group,account,company,disabled
+All Warehouses - DEMO,All Warehouses,,1,,SPBU Demo,0
+Finished Goods - DEMO,Finished Goods,All Warehouses - DEMO,0,,SPBU Demo,0
+Goods In Transit - DEMO,Goods In Transit,All Warehouses - DEMO,0,,SPBU Demo,0
+Gudang Non-BBM - DEMO,Gudang Non-BBM,All Warehouses - DEMO,0,"1152 - Persediaan Non-BBM (Pelumas, LPG, Mitan) - DEMO",SPBU Demo,0
+Stores - DEMO,Stores,All Warehouses - DEMO,0,,SPBU Demo,0
+Tangki 1 Pertalite - DEMO,Tangki 1 Pertalite,All Warehouses - DEMO,0,1151 - Persediaan BBM - DEMO,SPBU Demo,0
+Tangki 2 Pertalite - DEMO,Tangki 2 Pertalite,All Warehouses - DEMO,0,1151 - Persediaan BBM - DEMO,SPBU Demo,0
+Tangki 3 Pertamax - DEMO,Tangki 3 Pertamax,All Warehouses - DEMO,0,1151 - Persediaan BBM - DEMO,SPBU Demo,0
+Tangki 4 Bio Solar - DEMO,Tangki 4 Bio Solar,All Warehouses - DEMO,0,1151 - Persediaan BBM - DEMO,SPBU Demo,0
+Tangki 5 Dexlite - DEMO,Tangki 5 Dexlite,All Warehouses - DEMO,0,1151 - Persediaan BBM - DEMO,SPBU Demo,0
+Work In Progress - DEMO,Work In Progress,All Warehouses - DEMO,0,,SPBU Demo,0

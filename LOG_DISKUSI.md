@@ -4,6 +4,29 @@
 
 ---
 
+## 2026-12-08 19:31 WIB — Lengkapi Master Item & Tangki SPBU Demo + Bangun Web Form Apps Script
+- **Pihak yang Mengerjakan:** User (`papiye`) + Antigravity
+- **Ringkasan Diskusi & Keputusan:**
+  - Melengkapi **Master Data `SPBU Demo`** di ERPNext (`https://spbu-erpnext-test.v.frappe.cloud/`):
+    - Menambahkan Item Group `Non-BBM` (mendampingi `BBM`).
+    - Menambahkan 7 Item baru (total 8 item): `BBM-PERTAMAX`, `BBM-PERTAMAX-TURBO`, `BBM-BIOSOLAR`, `BBM-DEXLITE`, `BBM-PERTAMINA-DEX`, `NBBM-PELUMAS`, dan `NBBM-LPG-BRIGHTGAS`, lengkap dengan mapping akun Pendapatan (`410x/420x`) dan HPP (`510x/520x`) serta default warehouse.
+    - Menambahkan 4 Warehouse baru: `Tangki 3 Pertamax - DEMO`, `Tangki 4 Bio Solar - DEMO`, `Tangki 5 Dexlite - DEMO` (akun `1151`), dan `Gudang Non-BBM - DEMO` (akun `1152`).
+  - Mengekspor daftar lengkap **Items** dan **Warehouses** ke `master_data/` di GitHub.
+  - Membangun fondasi **Web Form Input Manual (Google Apps Script)** di `webapp_gas/` (Penjualan Shift, Penerimaan BBM DO/Flowmeter, Biaya Operasional/Kas Kecil) lengkap dengan verifikasi PIN Operator, upload foto bukti ke Google Drive, log Google Sheets, dan koneksi API ke ERPNext (`SPBU Demo`).
+- **File yang Dibuat/Diubah:**
+  - `master_data/Items_SPBU_Demo.csv` (8 item)
+  - `master_data/Warehouses_SPBU_Demo.csv` (11 warehouse)
+  - `webapp_gas/appsscript.json`
+  - `webapp_gas/Code.gs`
+  - `webapp_gas/Index.html`
+  - `webapp_gas/README_SETUP_GAS.md`
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - Deploy `webapp_gas/` ke Google Apps Script (buat API Key & API Secret di ERPNext `SPBU Demo` lalu uji submit 1 transaksi Penjualan Shift, 1 Penerimaan BBM, dan 1 Biaya dari Web Form).
+  - Amankan backup site trial & upgrade ke Frappe Cloud berbayar sebelum **18–19 Desember 2026**.
+
+---
+
 ## 2026-12-08 19:13 WIB — Inspeksi Site Trial, Update Global Defaults & Backup COA SPBU Demo
 - **Pihak yang Mengerjakan:** User (`papiye`) + Antigravity
 - **Ringkasan Diskusi & Keputusan:**
