@@ -4,6 +4,21 @@
 
 ---
 
+## 2026-12-08 20:37 WIB — Deploy Web Form Apps Script & Uji Coba End-to-End ke SPBU Demo (BERHASIL)
+- **Pihak yang Mengerjakan:** User (`papiye`) + Antigravity
+- **Ringkasan Diskusi & Keputusan:**
+  - Menyiapkan Customer `Pelanggan Umum SPBU`, memverifikasi Supplier `PT Pertamina Patra Niaga`, serta membuat API Key & Secret di ERPNext (`SPBU Demo`).
+  - Membuat Google Spreadsheet `SPBU Input Harian - Log` (ID: `1If6OeMZSnptCmO6wG0YLLz1DQY3BokMZbCHbTxPfLmY`), menempelkan `Code.gs` & `Index.html`, mengisi Script Properties, menjalankan `setupSheetsAndProperties`, dan men-deploy Web App.
+  - **URL Web Form (Live):** `https://script.google.com/macros/s/AKfycbzrsz30yAZvy8s1r5LNVTaKX2YZcAW_i1C8efJbcCy0k7BwpjSRsRgYkb5-CPkO2yVC/exec`
+  - **Hasil Uji Coba End-to-End:** Submit 1 transaksi Penjualan Shift (Pertalite 50 L, Rp 500.000, Operator Demo 1) dari Web Form berhasil tampil `SPBU Demo (DEMO) — Terhubung ke ERPNext`, tercatat di Google Sheets, dan otomatis membuat draft **Sales Invoice** di ERPNext: **`ACC-SINV-2026-00002`**.
+- **File yang Diubah:**
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - Uji coba 2 tab lainnya di Web Form: **Penerimaan BBM (DO/Flowmeter)** dan **Biaya & Kas Kecil**, lalu review hasil jurnal & stok tangki di `SPBU Demo`.
+  - Lakukan **Backup & Upgrade/Migrasi Frappe Cloud** sebelum batas aman **18–19 Desember 2026**.
+
+---
+
 ## 2026-12-08 19:31 WIB — Lengkapi Master Item & Tangki SPBU Demo + Bangun Web Form Apps Script
 - **Pihak yang Mengerjakan:** User (`papiye`) + Antigravity
 - **Ringkasan Diskusi & Keputusan:**
