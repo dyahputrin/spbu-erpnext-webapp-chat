@@ -4,6 +4,21 @@
 
 ---
 
+## 2026-12-08 19:13 WIB — Inspeksi Site Trial, Update Global Defaults & Backup COA SPBU Demo
+- **Pihak yang Mengerjakan:** User (`papiye`) + Antigravity
+- **Ringkasan Diskusi & Keputusan:**
+  - Memeriksa site Frappe Cloud Trial (`https://spbu-erpnext-test.v.frappe.cloud/`): Pak Guru sudah menyiapkan `SPBU Demo` (IDR, Indonesia, 214 akun COA SPBU Indonesia terstruktur rapi memisahkan BBM PPh 22 Final vs Non-BBM/Sewa), tahun fiskal `2026`–`2027`, 2 tangki Pertalite (`Tangki 1 Pertalite - DEMO`, `Tangki 2 Pertalite - DEMO`), dan 1 item (`BBM-PERTALITE`).
+  - Mengubah **Global Defaults** dari `SPBU-TEST` (`USD`) ke **`SPBU Demo` (`IDR`)**.
+  - Mengekspor seluruh **214 akun COA `SPBU Demo`** ke `master_data/COA_SPBU_Demo.csv` sebagai cadangan sebelum masa trial berakhir (~20 Des) dan template untuk PT Asli nanti.
+- **File yang Dibuat/Diubah:**
+  - `master_data/COA_SPBU_Demo.csv` (214 akun COA lengkap)
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - Melengkapi Master Item BBM lainnya (Pertamax, Bio Solar, Dexlite, dll.) dan Non-BBM (Pelumas, Bright Gas) beserta tangki pendam di `SPBU Demo`.
+  - Membangun Web Form Input Manual (Google Apps Script) yang terhubung ke `SPBU Demo`.
+
+---
+
 ## 2026-12-08 18:57 WIB — Strategi PT Dummy, Timeline Go-Live & Catatan Batas Trial Frappe
 - **Pihak yang Mengerjakan:** User (`papiye`) + Antigravity
 - **Ringkasan Diskusi & Keputusan:**

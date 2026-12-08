@@ -1,0 +1,215 @@
+name,account_name,account_number,parent_account,is_group,root_type,report_type,account_type,account_currency,company,disabled
+1000 - ASET - DEMO,ASET,1000,,1,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1100 - Aset Lancar - DEMO,Aset Lancar,1100,1000 - ASET - DEMO,1,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1110 - Kas - DEMO,Kas,1110,1100 - Aset Lancar - DEMO,1,Asset,Balance Sheet,Cash,IDR,SPBU Demo,0
+1111 - Brankas (Kas Besar) - DEMO,Brankas (Kas Besar),1111,1110 - Kas - DEMO,0,Asset,Balance Sheet,Cash,IDR,SPBU Demo,0
+1112 - Kas Kecil (Petty Cash) - DEMO,Kas Kecil (Petty Cash),1112,1110 - Kas - DEMO,0,Asset,Balance Sheet,Cash,IDR,SPBU Demo,0
+1113 - Kas Shift - Transit Setoran Operator - DEMO,Kas Shift - Transit Setoran Operator,1113,1110 - Kas - DEMO,0,Asset,Balance Sheet,Cash,IDR,SPBU Demo,0
+1114 - Kas Non-BBM (Oli & LPG) - DEMO,Kas Non-BBM (Oli & LPG),1114,1110 - Kas - DEMO,0,Asset,Balance Sheet,Cash,IDR,SPBU Demo,0
+1115 - Kas Gaji - DEMO,Kas Gaji,1115,1110 - Kas - DEMO,0,Asset,Balance Sheet,Cash,IDR,SPBU Demo,0
+1120 - Bank - DEMO,Bank,1120,1100 - Aset Lancar - DEMO,1,Asset,Balance Sheet,Bank,IDR,SPBU Demo,0
+1121 - Bank Operasional 1 - DEMO,Bank Operasional 1,1121,1120 - Bank - DEMO,0,Asset,Balance Sheet,Bank,IDR,SPBU Demo,0
+1122 - Bank Operasional 2 - DEMO,Bank Operasional 2,1122,1120 - Bank - DEMO,0,Asset,Balance Sheet,Bank,IDR,SPBU Demo,0
+1123 - Bank Penebusan DO Pertamina - DEMO,Bank Penebusan DO Pertamina,1123,1120 - Bank - DEMO,0,Asset,Balance Sheet,Bank,IDR,SPBU Demo,0
+1124 - Bank Penerimaan EDC / QRIS - DEMO,Bank Penerimaan EDC / QRIS,1124,1120 - Bank - DEMO,0,Asset,Balance Sheet,Bank,IDR,SPBU Demo,0
+1130 - Piutang - DEMO,Piutang,1130,1100 - Aset Lancar - DEMO,1,Asset,Balance Sheet,Receivable,IDR,SPBU Demo,0
+1131 - Piutang Usaha - DEMO,Piutang Usaha,1131,1130 - Piutang - DEMO,0,Asset,Balance Sheet,Receivable,IDR,SPBU Demo,0
+1132 - Piutang EDC - Belum Settlement - DEMO,Piutang EDC - Belum Settlement,1132,1130 - Piutang - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1133 - Piutang QRIS - Belum Settlement - DEMO,Piutang QRIS - Belum Settlement,1133,1130 - Piutang - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1134 - Piutang Karyawan / Kasbon - DEMO,Piutang Karyawan / Kasbon,1134,1130 - Piutang - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1135 - Piutang Selisih Kurang Setor Shift - DEMO,Piutang Selisih Kurang Setor Shift,1135,1130 - Piutang - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1140 - Uang Muka & Deposit - DEMO,Uang Muka & Deposit,1140,1100 - Aset Lancar - DEMO,1,Asset,Balance Sheet,Current Asset,IDR,SPBU Demo,0
+1141 - Uang Muka DO Pertamina (Deposit Tebus) - DEMO,Uang Muka DO Pertamina (Deposit Tebus),1141,1140 - Uang Muka & Deposit - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1142 - Uang Muka Pembelian Non-BBM - DEMO,Uang Muka Pembelian Non-BBM,1142,1140 - Uang Muka & Deposit - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1143 - Uang Muka Biaya & Sewa Dibayar Dimuka - DEMO,Uang Muka Biaya & Sewa Dibayar Dimuka,1143,1140 - Uang Muka & Deposit - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1144 - Uang Muka Dibayar ke Supplier - DEMO,Uang Muka Dibayar ke Supplier,1144,1140 - Uang Muka & Deposit - DEMO,0,Asset,Balance Sheet,Payable,IDR,SPBU Demo,0
+1150 - Persediaan - DEMO,Persediaan,1150,1100 - Aset Lancar - DEMO,1,Asset,Balance Sheet,Stock,IDR,SPBU Demo,0
+1151 - Persediaan BBM - DEMO,Persediaan BBM,1151,1150 - Persediaan - DEMO,0,Asset,Balance Sheet,Stock,IDR,SPBU Demo,0
+"1152 - Persediaan Non-BBM (Pelumas, LPG, Mitan) - DEMO","Persediaan Non-BBM (Pelumas, LPG, Mitan)",1152,1150 - Persediaan - DEMO,0,Asset,Balance Sheet,Stock,IDR,SPBU Demo,0
+1153 - Persediaan BBM Dalam Perjalanan - DEMO,Persediaan BBM Dalam Perjalanan,1153,1150 - Persediaan - DEMO,0,Asset,Balance Sheet,Stock,IDR,SPBU Demo,0
+1160 - Pajak Dibayar Dimuka - DEMO,Pajak Dibayar Dimuka,1160,1100 - Aset Lancar - DEMO,1,Asset,Balance Sheet,Current Asset,IDR,SPBU Demo,0
+1161 - PPN Masukan - DEMO,PPN Masukan,1161,1160 - Pajak Dibayar Dimuka - DEMO,0,Asset,Balance Sheet,Tax,IDR,SPBU Demo,0
+1162 - PPh Pasal 23 Dipotong Pihak Lain - DEMO,PPh Pasal 23 Dipotong Pihak Lain,1162,1160 - Pajak Dibayar Dimuka - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1163 - PPh Pasal 25 Dibayar Dimuka - DEMO,PPh Pasal 25 Dibayar Dimuka,1163,1160 - Pajak Dibayar Dimuka - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1200 - Aset Tetap - DEMO,Aset Tetap,1200,1000 - ASET - DEMO,1,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1210 - Tanah - DEMO,Tanah,1210,1200 - Aset Tetap - DEMO,0,Asset,Balance Sheet,Fixed Asset,IDR,SPBU Demo,0
+1220 - Bangunan & Kanopi - DEMO,Bangunan & Kanopi,1220,1200 - Aset Tetap - DEMO,1,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1221 - Harga Perolehan Bangunan & Kanopi - DEMO,Harga Perolehan Bangunan & Kanopi,1221,1220 - Bangunan & Kanopi - DEMO,0,Asset,Balance Sheet,Fixed Asset,IDR,SPBU Demo,0
+1222 - Akumulasi Penyusutan Bangunan & Kanopi - DEMO,Akumulasi Penyusutan Bangunan & Kanopi,1222,1220 - Bangunan & Kanopi - DEMO,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,SPBU Demo,0
+1230 - Tangki Pendam & Instalasi Pipa - DEMO,Tangki Pendam & Instalasi Pipa,1230,1200 - Aset Tetap - DEMO,1,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1231 - Harga Perolehan Tangki Pendam & Instalasi - DEMO,Harga Perolehan Tangki Pendam & Instalasi,1231,1230 - Tangki Pendam & Instalasi Pipa - DEMO,0,Asset,Balance Sheet,Fixed Asset,IDR,SPBU Demo,0
+1232 - Akumulasi Penyusutan Tangki Pendam & Instalasi - DEMO,Akumulasi Penyusutan Tangki Pendam & Instalasi,1232,1230 - Tangki Pendam & Instalasi Pipa - DEMO,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,SPBU Demo,0
+1240 - Dispenser & Pompa - DEMO,Dispenser & Pompa,1240,1200 - Aset Tetap - DEMO,1,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1241 - Harga Perolehan Dispenser & Pompa - DEMO,Harga Perolehan Dispenser & Pompa,1241,1240 - Dispenser & Pompa - DEMO,0,Asset,Balance Sheet,Fixed Asset,IDR,SPBU Demo,0
+1242 - Akumulasi Penyusutan Dispenser & Pompa - DEMO,Akumulasi Penyusutan Dispenser & Pompa,1242,1240 - Dispenser & Pompa - DEMO,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,SPBU Demo,0
+1250 - Mesin & Genset - DEMO,Mesin & Genset,1250,1200 - Aset Tetap - DEMO,1,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1251 - Harga Perolehan Mesin & Genset - DEMO,Harga Perolehan Mesin & Genset,1251,1250 - Mesin & Genset - DEMO,0,Asset,Balance Sheet,Fixed Asset,IDR,SPBU Demo,0
+1252 - Akumulasi Penyusutan Mesin & Genset - DEMO,Akumulasi Penyusutan Mesin & Genset,1252,1250 - Mesin & Genset - DEMO,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,SPBU Demo,0
+1260 - Kendaraan - DEMO,Kendaraan,1260,1200 - Aset Tetap - DEMO,1,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1261 - Harga Perolehan Kendaraan - DEMO,Harga Perolehan Kendaraan,1261,1260 - Kendaraan - DEMO,0,Asset,Balance Sheet,Fixed Asset,IDR,SPBU Demo,0
+1262 - Akumulasi Penyusutan Kendaraan - DEMO,Akumulasi Penyusutan Kendaraan,1262,1260 - Kendaraan - DEMO,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,SPBU Demo,0
+1270 - Inventaris Kantor & Peralatan - DEMO,Inventaris Kantor & Peralatan,1270,1200 - Aset Tetap - DEMO,1,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1271 - Harga Perolehan Inventaris Kantor & Peralatan - DEMO,Harga Perolehan Inventaris Kantor & Peralatan,1271,1270 - Inventaris Kantor & Peralatan - DEMO,0,Asset,Balance Sheet,Fixed Asset,IDR,SPBU Demo,0
+1272 - Akumulasi Penyusutan Inventaris Kantor & Peralatan - DEMO,Akumulasi Penyusutan Inventaris Kantor & Peralatan,1272,1270 - Inventaris Kantor & Peralatan - DEMO,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,SPBU Demo,0
+1280 - Aset Dalam Penyelesaian - DEMO,Aset Dalam Penyelesaian,1280,1200 - Aset Tetap - DEMO,0,Asset,Balance Sheet,Capital Work in Progress,IDR,SPBU Demo,0
+1300 - Aset Tak Berwujud - DEMO,Aset Tak Berwujud,1300,1000 - ASET - DEMO,1,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1310 - Perijinan SPBU & Hak Usaha - DEMO,Perijinan SPBU & Hak Usaha,1310,1300 - Aset Tak Berwujud - DEMO,1,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1311 - Harga Perolehan Perijinan SPBU - DEMO,Harga Perolehan Perijinan SPBU,1311,1310 - Perijinan SPBU & Hak Usaha - DEMO,0,Asset,Balance Sheet,Fixed Asset,IDR,SPBU Demo,0
+1312 - Akumulasi Amortisasi Perijinan SPBU - DEMO,Akumulasi Amortisasi Perijinan SPBU,1312,1310 - Perijinan SPBU & Hak Usaha - DEMO,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,SPBU Demo,0
+1900 - Akun Sementara - Aset - DEMO,Akun Sementara - Aset,1900,1000 - ASET - DEMO,1,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1910 - Saldo Pembuka Sementara (Temporary Opening) - DEMO,Saldo Pembuka Sementara (Temporary Opening),1910,1900 - Akun Sementara - Aset - DEMO,0,Asset,Balance Sheet,Temporary,IDR,SPBU Demo,0
+2000 - KEWAJIBAN - DEMO,KEWAJIBAN,2000,,1,Liability,Balance Sheet,,IDR,SPBU Demo,0
+2100 - Kewajiban Lancar - DEMO,Kewajiban Lancar,2100,2000 - KEWAJIBAN - DEMO,1,Liability,Balance Sheet,,IDR,SPBU Demo,0
+2110 - Hutang Usaha - DEMO,Hutang Usaha,2110,2100 - Kewajiban Lancar - DEMO,1,Liability,Balance Sheet,Payable,IDR,SPBU Demo,0
+2111 - Hutang Usaha - Pertamina - DEMO,Hutang Usaha - Pertamina,2111,2110 - Hutang Usaha - DEMO,0,Liability,Balance Sheet,Payable,IDR,SPBU Demo,0
+2112 - Hutang Usaha - Supplier Non-BBM - DEMO,Hutang Usaha - Supplier Non-BBM,2112,2110 - Hutang Usaha - DEMO,0,Liability,Balance Sheet,Payable,IDR,SPBU Demo,0
+2113 - Hutang Usaha - Umum - DEMO,Hutang Usaha - Umum,2113,2110 - Hutang Usaha - DEMO,0,Liability,Balance Sheet,Payable,IDR,SPBU Demo,0
+2120 - Hutang Biaya & Akrual - DEMO,Hutang Biaya & Akrual,2120,2100 - Kewajiban Lancar - DEMO,1,Liability,Balance Sheet,Current Liability,IDR,SPBU Demo,0
+2121 - Biaya Yang Masih Harus Dibayar - DEMO,Biaya Yang Masih Harus Dibayar,2121,2120 - Hutang Biaya & Akrual - DEMO,0,Liability,Balance Sheet,,IDR,SPBU Demo,0
+2122 - Hutang Gaji & Tunjangan - DEMO,Hutang Gaji & Tunjangan,2122,2120 - Hutang Biaya & Akrual - DEMO,0,Liability,Balance Sheet,Payable,IDR,SPBU Demo,0
+2123 - Hutang BPJS & Jaminan Sosial - DEMO,Hutang BPJS & Jaminan Sosial,2123,2120 - Hutang Biaya & Akrual - DEMO,0,Liability,Balance Sheet,,IDR,SPBU Demo,0
+2130 - Hutang Pajak - DEMO,Hutang Pajak,2130,2100 - Kewajiban Lancar - DEMO,1,Liability,Balance Sheet,Current Liability,IDR,SPBU Demo,0
+2131 - PPN Keluaran - DEMO,PPN Keluaran,2131,2130 - Hutang Pajak - DEMO,0,Liability,Balance Sheet,Tax,IDR,SPBU Demo,0
+2132 - Hutang PPh Pasal 21 - DEMO,Hutang PPh Pasal 21,2132,2130 - Hutang Pajak - DEMO,0,Liability,Balance Sheet,Tax,IDR,SPBU Demo,0
+2133 - Hutang PPh Pasal 23 - DEMO,Hutang PPh Pasal 23,2133,2130 - Hutang Pajak - DEMO,0,Liability,Balance Sheet,Tax,IDR,SPBU Demo,0
+2134 - Hutang PPh Pasal 4 Ayat 2 - DEMO,Hutang PPh Pasal 4 Ayat 2,2134,2130 - Hutang Pajak - DEMO,0,Liability,Balance Sheet,Tax,IDR,SPBU Demo,0
+2135 - Hutang PPh Badan (Pasal 29) - DEMO,Hutang PPh Badan (Pasal 29),2135,2130 - Hutang Pajak - DEMO,0,Liability,Balance Sheet,Tax,IDR,SPBU Demo,0
+2136 - Hutang Pajak Daerah & Retribusi - DEMO,Hutang Pajak Daerah & Retribusi,2136,2130 - Hutang Pajak - DEMO,0,Liability,Balance Sheet,Tax,IDR,SPBU Demo,0
+2140 - Titipan & Selisih - DEMO,Titipan & Selisih,2140,2100 - Kewajiban Lancar - DEMO,1,Liability,Balance Sheet,Current Liability,IDR,SPBU Demo,0
+2141 - Titipan Selisih Lebih Setor Shift - DEMO,Titipan Selisih Lebih Setor Shift,2141,2140 - Titipan & Selisih - DEMO,0,Liability,Balance Sheet,,IDR,SPBU Demo,0
+2142 - Pendapatan Sewa Diterima Dimuka - DEMO,Pendapatan Sewa Diterima Dimuka,2142,2140 - Titipan & Selisih - DEMO,0,Liability,Balance Sheet,,IDR,SPBU Demo,0
+2143 - Uang Muka Diterima dari Pelanggan - DEMO,Uang Muka Diterima dari Pelanggan,2143,2140 - Titipan & Selisih - DEMO,0,Liability,Balance Sheet,Receivable,IDR,SPBU Demo,0
+2150 - Kewajiban Stok & Aset Belum Ditagih - DEMO,Kewajiban Stok & Aset Belum Ditagih,2150,2100 - Kewajiban Lancar - DEMO,1,Liability,Balance Sheet,Current Liability,IDR,SPBU Demo,0
+2151 - Persediaan Diterima Belum Ditagih - DEMO,Persediaan Diterima Belum Ditagih,2151,2150 - Kewajiban Stok & Aset Belum Ditagih - DEMO,0,Liability,Balance Sheet,Stock Received But Not Billed,IDR,SPBU Demo,0
+2152 - Aset Tetap Diterima Belum Ditagih - DEMO,Aset Tetap Diterima Belum Ditagih,2152,2150 - Kewajiban Stok & Aset Belum Ditagih - DEMO,0,Liability,Balance Sheet,Asset Received But Not Billed,IDR,SPBU Demo,0
+2153 - Jasa Diterima Belum Ditagih - DEMO,Jasa Diterima Belum Ditagih,2153,2150 - Kewajiban Stok & Aset Belum Ditagih - DEMO,0,Liability,Balance Sheet,Service Received But Not Billed,IDR,SPBU Demo,0
+2160 - Hutang Bank Jangka Pendek - DEMO,Hutang Bank Jangka Pendek,2160,2100 - Kewajiban Lancar - DEMO,0,Liability,Balance Sheet,,IDR,SPBU Demo,0
+2170 - Laba Rugi Antar Perusahaan Belum Terealisasi - DEMO,Laba Rugi Antar Perusahaan Belum Terealisasi,2170,2100 - Kewajiban Lancar - DEMO,0,Liability,Balance Sheet,,IDR,SPBU Demo,0
+2200 - Kewajiban Jangka Panjang - DEMO,Kewajiban Jangka Panjang,2200,2000 - KEWAJIBAN - DEMO,1,Liability,Balance Sheet,,IDR,SPBU Demo,0
+2210 - Hutang Bank Jangka Panjang - DEMO,Hutang Bank Jangka Panjang,2210,2200 - Kewajiban Jangka Panjang - DEMO,0,Liability,Balance Sheet,,IDR,SPBU Demo,0
+2220 - Hutang Pemilik / Pihak Berelasi - DEMO,Hutang Pemilik / Pihak Berelasi,2220,2200 - Kewajiban Jangka Panjang - DEMO,0,Liability,Balance Sheet,,IDR,SPBU Demo,0
+3000 - EKUITAS - DEMO,EKUITAS,3000,,1,Equity,Balance Sheet,,IDR,SPBU Demo,0
+3100 - Modal Disetor - DEMO,Modal Disetor,3100,3000 - EKUITAS - DEMO,0,Equity,Balance Sheet,Equity,IDR,SPBU Demo,0
+3200 - Prive / Pengambilan Pemilik - DEMO,Prive / Pengambilan Pemilik,3200,3000 - EKUITAS - DEMO,0,Equity,Balance Sheet,Equity,IDR,SPBU Demo,0
+3300 - Laba Ditahan - DEMO,Laba Ditahan,3300,3000 - EKUITAS - DEMO,0,Equity,Balance Sheet,Equity,IDR,SPBU Demo,0
+3400 - Laba (Rugi) Tahun Berjalan - DEMO,Laba (Rugi) Tahun Berjalan,3400,3000 - EKUITAS - DEMO,0,Equity,Balance Sheet,Equity,IDR,SPBU Demo,0
+3900 - Ekuitas Saldo Pembuka (Opening Balance Equity) - DEMO,Ekuitas Saldo Pembuka (Opening Balance Equity),3900,3000 - EKUITAS - DEMO,0,Equity,Balance Sheet,Equity,IDR,SPBU Demo,0
+4000 - PENDAPATAN - DEMO,PENDAPATAN,4000,,1,Income,Profit and Loss,,IDR,SPBU Demo,0
+4100 - Pendapatan BBM - Objek PPh 22 Final - DEMO,Pendapatan BBM - Objek PPh 22 Final,4100,4000 - PENDAPATAN - DEMO,1,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+4101 - Penjualan Pertalite - DEMO,Penjualan Pertalite,4101,4100 - Pendapatan BBM - Objek PPh 22 Final - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+4102 - Penjualan Pertamax - DEMO,Penjualan Pertamax,4102,4100 - Pendapatan BBM - Objek PPh 22 Final - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+4103 - Penjualan Pertamax Turbo - DEMO,Penjualan Pertamax Turbo,4103,4100 - Pendapatan BBM - Objek PPh 22 Final - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+4104 - Penjualan Bio Solar / Solar - DEMO,Penjualan Bio Solar / Solar,4104,4100 - Pendapatan BBM - Objek PPh 22 Final - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+4105 - Penjualan Dexlite - DEMO,Penjualan Dexlite,4105,4100 - Pendapatan BBM - Objek PPh 22 Final - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+4106 - Penjualan Pertamina Dex - DEMO,Penjualan Pertamina Dex,4106,4100 - Pendapatan BBM - Objek PPh 22 Final - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+4107 - Penjualan Premium - DEMO,Penjualan Premium,4107,4100 - Pendapatan BBM - Objek PPh 22 Final - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+4108 - Penjualan Minyak Tanah / PLK - DEMO,Penjualan Minyak Tanah / PLK,4108,4100 - Pendapatan BBM - Objek PPh 22 Final - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+4200 - Pendapatan Non-BBM - Non Final - DEMO,Pendapatan Non-BBM - Non Final,4200,4000 - PENDAPATAN - DEMO,1,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+4201 - Penjualan Pelumas - DEMO,Penjualan Pelumas,4201,4200 - Pendapatan Non-BBM - Non Final - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+4202 - Penjualan LPG / Bright Gas - DEMO,Penjualan LPG / Bright Gas,4202,4200 - Pendapatan Non-BBM - Non Final - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+4203 - Penjualan Minimarket & Barang Lain - DEMO,Penjualan Minimarket & Barang Lain,4203,4200 - Pendapatan Non-BBM - Non Final - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+4300 - Pendapatan Jasa & Sewa - Non Final - DEMO,Pendapatan Jasa & Sewa - Non Final,4300,4000 - PENDAPATAN - DEMO,1,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+4301 - Pendapatan Sewa Lahan / Tenant - DEMO,Pendapatan Sewa Lahan / Tenant,4301,4300 - Pendapatan Jasa & Sewa - Non Final - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+4302 - Pendapatan Sewa ATM & Fasilitas - DEMO,Pendapatan Sewa ATM & Fasilitas,4302,4300 - Pendapatan Jasa & Sewa - Non Final - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+"4303 - Pendapatan Jasa Lain (Nitrogen, Toilet, Cuci) - DEMO","Pendapatan Jasa Lain (Nitrogen, Toilet, Cuci)",4303,4300 - Pendapatan Jasa & Sewa - Non Final - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+4400 - Potongan & Penyesuaian Penjualan - DEMO,Potongan & Penyesuaian Penjualan,4400,4000 - PENDAPATAN - DEMO,1,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+4401 - Diskon Penjualan / Konsumen - DEMO,Diskon Penjualan / Konsumen,4401,4400 - Potongan & Penyesuaian Penjualan - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+4402 - Penyesuaian Penjualan - DEMO,Penyesuaian Penjualan,4402,4400 - Potongan & Penyesuaian Penjualan - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+5000 - HARGA POKOK PENJUALAN - DEMO,HARGA POKOK PENJUALAN,5000,,1,Expense,Profit and Loss,,IDR,SPBU Demo,0
+5100 - HPP BBM - DEMO,HPP BBM,5100,5000 - HARGA POKOK PENJUALAN - DEMO,1,Expense,Profit and Loss,Cost of Goods Sold,IDR,SPBU Demo,0
+5101 - HPP Pertalite - DEMO,HPP Pertalite,5101,5100 - HPP BBM - DEMO,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,SPBU Demo,0
+5102 - HPP Pertamax - DEMO,HPP Pertamax,5102,5100 - HPP BBM - DEMO,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,SPBU Demo,0
+5103 - HPP Pertamax Turbo - DEMO,HPP Pertamax Turbo,5103,5100 - HPP BBM - DEMO,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,SPBU Demo,0
+5104 - HPP Bio Solar / Solar - DEMO,HPP Bio Solar / Solar,5104,5100 - HPP BBM - DEMO,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,SPBU Demo,0
+5105 - HPP Dexlite - DEMO,HPP Dexlite,5105,5100 - HPP BBM - DEMO,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,SPBU Demo,0
+5106 - HPP Pertamina Dex - DEMO,HPP Pertamina Dex,5106,5100 - HPP BBM - DEMO,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,SPBU Demo,0
+5107 - HPP Premium - DEMO,HPP Premium,5107,5100 - HPP BBM - DEMO,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,SPBU Demo,0
+5108 - HPP Minyak Tanah / PLK - DEMO,HPP Minyak Tanah / PLK,5108,5100 - HPP BBM - DEMO,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,SPBU Demo,0
+5200 - HPP Non-BBM - DEMO,HPP Non-BBM,5200,5000 - HARGA POKOK PENJUALAN - DEMO,1,Expense,Profit and Loss,Cost of Goods Sold,IDR,SPBU Demo,0
+5201 - HPP Pelumas - DEMO,HPP Pelumas,5201,5200 - HPP Non-BBM - DEMO,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,SPBU Demo,0
+5202 - HPP LPG / Bright Gas - DEMO,HPP LPG / Bright Gas,5202,5200 - HPP Non-BBM - DEMO,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,SPBU Demo,0
+5203 - HPP Minimarket & Barang Lain - DEMO,HPP Minimarket & Barang Lain,5203,5200 - HPP Non-BBM - DEMO,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,SPBU Demo,0
+5300 - Susut & Selisih Persediaan - DEMO,Susut & Selisih Persediaan,5300,5000 - HARGA POKOK PENJUALAN - DEMO,1,Expense,Profit and Loss,Stock Adjustment,IDR,SPBU Demo,0
+5301 - Susut Pengiriman BBM (DO vs Flowmeter) - DEMO,Susut Pengiriman BBM (DO vs Flowmeter),5301,5300 - Susut & Selisih Persediaan - DEMO,0,Expense,Profit and Loss,Stock Adjustment,IDR,SPBU Demo,0
+5302 - Susut Penguapan & Operasional Tangki - DEMO,Susut Penguapan & Operasional Tangki,5302,5300 - Susut & Selisih Persediaan - DEMO,0,Expense,Profit and Loss,Stock Adjustment,IDR,SPBU Demo,0
+5303 - Selisih Tera & Kalibrasi Dispenser - DEMO,Selisih Tera & Kalibrasi Dispenser,5303,5300 - Susut & Selisih Persediaan - DEMO,0,Expense,Profit and Loss,Stock Adjustment,IDR,SPBU Demo,0
+5304 - Selisih Stok Opname Non-BBM - DEMO,Selisih Stok Opname Non-BBM,5304,5300 - Susut & Selisih Persediaan - DEMO,0,Expense,Profit and Loss,Stock Adjustment,IDR,SPBU Demo,0
+5305 - Penyesuaian Persediaan - Umum - DEMO,Penyesuaian Persediaan - Umum,5305,5300 - Susut & Selisih Persediaan - DEMO,0,Expense,Profit and Loss,Stock Adjustment,IDR,SPBU Demo,0
+5400 - Beban Termasuk Dalam Penilaian Persediaan - DEMO,Beban Termasuk Dalam Penilaian Persediaan,5400,5000 - HARGA POKOK PENJUALAN - DEMO,1,Expense,Profit and Loss,,IDR,SPBU Demo,0
+5401 - Beban Angkut & Bongkar Masuk Persediaan - DEMO,Beban Angkut & Bongkar Masuk Persediaan,5401,5400 - Beban Termasuk Dalam Penilaian Persediaan - DEMO,0,Expense,Profit and Loss,Expenses Included In Valuation,IDR,SPBU Demo,0
+5402 - Beban Termasuk Dalam Penilaian Aset Tetap - DEMO,Beban Termasuk Dalam Penilaian Aset Tetap,5402,5400 - Beban Termasuk Dalam Penilaian Persediaan - DEMO,0,Expense,Profit and Loss,Expenses Included In Asset Valuation,IDR,SPBU Demo,0
+6000 - BEBAN OPERASIONAL - DEMO,BEBAN OPERASIONAL,6000,,1,Expense,Profit and Loss,,IDR,SPBU Demo,0
+6100 - Beban Pegawai - DEMO,Beban Pegawai,6100,6000 - BEBAN OPERASIONAL - DEMO,1,Expense,Profit and Loss,Indirect Expense,IDR,SPBU Demo,0
+6101 - Gaji & Upah Operator - DEMO,Gaji & Upah Operator,6101,6100 - Beban Pegawai - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6102 - Lembur - DEMO,Lembur,6102,6100 - Beban Pegawai - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6103 - Tunjangan & Bonus - DEMO,Tunjangan & Bonus,6103,6100 - Beban Pegawai - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6104 - BPJS & Jaminan Sosial - DEMO,BPJS & Jaminan Sosial,6104,6100 - Beban Pegawai - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6105 - Reward Prestasi Operator - DEMO,Reward Prestasi Operator,6105,6100 - Beban Pegawai - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6106 - Seragam & Perlengkapan Kerja - DEMO,Seragam & Perlengkapan Kerja,6106,6100 - Beban Pegawai - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6200 - Beban Utilitas & Pemeliharaan - DEMO,Beban Utilitas & Pemeliharaan,6200,6000 - BEBAN OPERASIONAL - DEMO,1,Expense,Profit and Loss,Indirect Expense,IDR,SPBU Demo,0
+6201 - Listrik (PLN) - DEMO,Listrik (PLN),6201,6200 - Beban Utilitas & Pemeliharaan - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6202 - Air (PDAM) & Pajak Air Bawah Tanah - DEMO,Air (PDAM) & Pajak Air Bawah Tanah,6202,6200 - Beban Utilitas & Pemeliharaan - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6203 - BBM & Pemeliharaan Genset - DEMO,BBM & Pemeliharaan Genset,6203,6200 - Beban Utilitas & Pemeliharaan - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6204 - Pemeliharaan Dispenser & Pompa - DEMO,Pemeliharaan Dispenser & Pompa,6204,6200 - Beban Utilitas & Pemeliharaan - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6205 - Pemeliharaan Tangki & Instalasi - DEMO,Pemeliharaan Tangki & Instalasi,6205,6200 - Beban Utilitas & Pemeliharaan - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6206 - Pemeliharaan Bangunan & Kanopi - DEMO,Pemeliharaan Bangunan & Kanopi,6206,6200 - Beban Utilitas & Pemeliharaan - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6207 - Biaya Tera & Kalibrasi (Metrologi) - DEMO,Biaya Tera & Kalibrasi (Metrologi),6207,6200 - Beban Utilitas & Pemeliharaan - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+"6208 - Kebersihan, Keamanan & K3 - DEMO","Kebersihan, Keamanan & K3",6208,6200 - Beban Utilitas & Pemeliharaan - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6209 - Pemeliharaan Kendaraan Dinas - DEMO,Pemeliharaan Kendaraan Dinas,6209,6200 - Beban Utilitas & Pemeliharaan - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6300 - Beban Kantor & Administrasi - DEMO,Beban Kantor & Administrasi,6300,6000 - BEBAN OPERASIONAL - DEMO,1,Expense,Profit and Loss,Indirect Expense,IDR,SPBU Demo,0
+6301 - ATK & Fotokopi - DEMO,ATK & Fotokopi,6301,6300 - Beban Kantor & Administrasi - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+"6302 - Telepon, Internet & Pulsa - DEMO","Telepon, Internet & Pulsa",6302,6300 - Beban Kantor & Administrasi - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6303 - Perjalanan Dinas & Transport - DEMO,Perjalanan Dinas & Transport,6303,6300 - Beban Kantor & Administrasi - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6304 - Transport Setoran ke Bank - DEMO,Transport Setoran ke Bank,6304,6300 - Beban Kantor & Administrasi - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+"6305 - Iuran, Retribusi & Perizinan Rutin - DEMO","Iuran, Retribusi & Perizinan Rutin",6305,6300 - Beban Kantor & Administrasi - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+"6306 - Jasa Profesional (Konsultan, Akuntan, Teknisi) - DEMO","Jasa Profesional (Konsultan, Akuntan, Teknisi)",6306,6300 - Beban Kantor & Administrasi - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6307 - Beban Kantor Lainnya - DEMO,Beban Kantor Lainnya,6307,6300 - Beban Kantor & Administrasi - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6308 - Beban Langganan Sistem & Hosting - DEMO,Beban Langganan Sistem & Hosting,6308,6300 - Beban Kantor & Administrasi - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6400 - Beban Bank & Transaksi Non-Tunai - DEMO,Beban Bank & Transaksi Non-Tunai,6400,6000 - BEBAN OPERASIONAL - DEMO,1,Expense,Profit and Loss,Indirect Expense,IDR,SPBU Demo,0
+6401 - Biaya Administrasi Bank - DEMO,Biaya Administrasi Bank,6401,6400 - Beban Bank & Transaksi Non-Tunai - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6402 - MDR / Fee EDC - DEMO,MDR / Fee EDC,6402,6400 - Beban Bank & Transaksi Non-Tunai - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6403 - MDR / Fee QRIS - DEMO,MDR / Fee QRIS,6403,6400 - Beban Bank & Transaksi Non-Tunai - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6500 - Beban Penyusutan & Amortisasi - DEMO,Beban Penyusutan & Amortisasi,6500,6000 - BEBAN OPERASIONAL - DEMO,1,Expense,Profit and Loss,Depreciation,IDR,SPBU Demo,0
+6501 - Penyusutan Bangunan & Kanopi - DEMO,Penyusutan Bangunan & Kanopi,6501,6500 - Beban Penyusutan & Amortisasi - DEMO,0,Expense,Profit and Loss,Depreciation,IDR,SPBU Demo,0
+6502 - Penyusutan Tangki Pendam & Instalasi - DEMO,Penyusutan Tangki Pendam & Instalasi,6502,6500 - Beban Penyusutan & Amortisasi - DEMO,0,Expense,Profit and Loss,Depreciation,IDR,SPBU Demo,0
+6503 - Penyusutan Dispenser & Pompa - DEMO,Penyusutan Dispenser & Pompa,6503,6500 - Beban Penyusutan & Amortisasi - DEMO,0,Expense,Profit and Loss,Depreciation,IDR,SPBU Demo,0
+6504 - Penyusutan Mesin & Genset - DEMO,Penyusutan Mesin & Genset,6504,6500 - Beban Penyusutan & Amortisasi - DEMO,0,Expense,Profit and Loss,Depreciation,IDR,SPBU Demo,0
+6505 - Penyusutan Kendaraan - DEMO,Penyusutan Kendaraan,6505,6500 - Beban Penyusutan & Amortisasi - DEMO,0,Expense,Profit and Loss,Depreciation,IDR,SPBU Demo,0
+6506 - Penyusutan Inventaris Kantor & Peralatan - DEMO,Penyusutan Inventaris Kantor & Peralatan,6506,6500 - Beban Penyusutan & Amortisasi - DEMO,0,Expense,Profit and Loss,Depreciation,IDR,SPBU Demo,0
+6507 - Amortisasi Perijinan SPBU - DEMO,Amortisasi Perijinan SPBU,6507,6500 - Beban Penyusutan & Amortisasi - DEMO,0,Expense,Profit and Loss,Depreciation,IDR,SPBU Demo,0
+6600 - Beban Operasional Lainnya - DEMO,Beban Operasional Lainnya,6600,6000 - BEBAN OPERASIONAL - DEMO,1,Expense,Profit and Loss,Indirect Expense,IDR,SPBU Demo,0
+6601 - Selisih Kurang Setor Ditanggung Perusahaan - DEMO,Selisih Kurang Setor Ditanggung Perusahaan,6601,6600 - Beban Operasional Lainnya - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6602 - Beban Penghapusan Piutang (Write Off) - DEMO,Beban Penghapusan Piutang (Write Off),6602,6600 - Beban Operasional Lainnya - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+6603 - Pembulatan - DEMO,Pembulatan,6603,6600 - Beban Operasional Lainnya - DEMO,0,Expense,Profit and Loss,Round Off,IDR,SPBU Demo,0
+6604 - Pembulatan Saldo Pembuka - DEMO,Pembulatan Saldo Pembuka,6604,6600 - Beban Operasional Lainnya - DEMO,0,Expense,Profit and Loss,Round Off for Opening,IDR,SPBU Demo,0
+6605 - Beban Operasional Lain-lain - DEMO,Beban Operasional Lain-lain,6605,6600 - Beban Operasional Lainnya - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+7000 - PAJAK FINAL & POS NON-DEDUCTIBLE - DEMO,PAJAK FINAL & POS NON-DEDUCTIBLE,7000,,1,Expense,Profit and Loss,,IDR,SPBU Demo,0
+7100 - PPh Pasal 22 Final atas Penebusan BBM - DEMO,PPh Pasal 22 Final atas Penebusan BBM,7100,7000 - PAJAK FINAL & POS NON-DEDUCTIBLE - DEMO,1,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+7101 - PPh 22 Final - Pertalite - DEMO,PPh 22 Final - Pertalite,7101,7100 - PPh Pasal 22 Final atas Penebusan BBM - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+7102 - PPh 22 Final - Pertamax - DEMO,PPh 22 Final - Pertamax,7102,7100 - PPh Pasal 22 Final atas Penebusan BBM - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+7103 - PPh 22 Final - Pertamax Turbo - DEMO,PPh 22 Final - Pertamax Turbo,7103,7100 - PPh Pasal 22 Final atas Penebusan BBM - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+7104 - PPh 22 Final - Bio Solar / Solar - DEMO,PPh 22 Final - Bio Solar / Solar,7104,7100 - PPh Pasal 22 Final atas Penebusan BBM - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+7105 - PPh 22 Final - Dexlite - DEMO,PPh 22 Final - Dexlite,7105,7100 - PPh Pasal 22 Final atas Penebusan BBM - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+7106 - PPh 22 Final - Pertamina Dex - DEMO,PPh 22 Final - Pertamina Dex,7106,7100 - PPh Pasal 22 Final atas Penebusan BBM - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+7107 - PPh 22 Final - Premium - DEMO,PPh 22 Final - Premium,7107,7100 - PPh Pasal 22 Final atas Penebusan BBM - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+7108 - PPh 22 Final - Minyak Tanah / PLK - DEMO,PPh 22 Final - Minyak Tanah / PLK,7108,7100 - PPh Pasal 22 Final atas Penebusan BBM - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+7200 - Beban Non-Deductible (Koreksi Fiskal) - DEMO,Beban Non-Deductible (Koreksi Fiskal),7200,7000 - PAJAK FINAL & POS NON-DEDUCTIBLE - DEMO,1,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+7201 - Sumbangan & Representasi - DEMO,Sumbangan & Representasi,7201,7200 - Beban Non-Deductible (Koreksi Fiskal) - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+7202 - Entertainment & Insentif Tanpa Bukti Formal - DEMO,Entertainment & Insentif Tanpa Bukti Formal,7202,7200 - Beban Non-Deductible (Koreksi Fiskal) - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+7203 - Sanksi & Denda Pajak - DEMO,Sanksi & Denda Pajak,7203,7200 - Beban Non-Deductible (Koreksi Fiskal) - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+7204 - Beban Non-Deductible Lainnya - DEMO,Beban Non-Deductible Lainnya,7204,7200 - Beban Non-Deductible (Koreksi Fiskal) - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+7300 - Pajak Final Lainnya - DEMO,Pajak Final Lainnya,7300,7000 - PAJAK FINAL & POS NON-DEDUCTIBLE - DEMO,1,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+7301 - PPh Final atas Bunga & Jasa Giro Bank - DEMO,PPh Final atas Bunga & Jasa Giro Bank,7301,7300 - Pajak Final Lainnya - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+7302 - PPh Final atas Sewa Ditanggung Perusahaan - DEMO,PPh Final atas Sewa Ditanggung Perusahaan,7302,7300 - Pajak Final Lainnya - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+8000 - PENDAPATAN LAIN-LAIN - DEMO,PENDAPATAN LAIN-LAIN,8000,,1,Income,Profit and Loss,,IDR,SPBU Demo,0
+8100 - Jasa Giro & Bunga Bank - DEMO,Jasa Giro & Bunga Bank,8100,8000 - PENDAPATAN LAIN-LAIN - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+8200 - Laba Penjualan / Pelepasan Aset Tetap - DEMO,Laba Penjualan / Pelepasan Aset Tetap,8200,8000 - PENDAPATAN LAIN-LAIN - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+8300 - Selisih Lebih Setor Tidak Teridentifikasi - DEMO,Selisih Lebih Setor Tidak Teridentifikasi,8300,8000 - PENDAPATAN LAIN-LAIN - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+8400 - Keuntungan Selisih Kurs - DEMO,Keuntungan Selisih Kurs,8400,8000 - PENDAPATAN LAIN-LAIN - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+8500 - Keuntungan Selisih Kurs Belum Terealisasi - DEMO,Keuntungan Selisih Kurs Belum Terealisasi,8500,8000 - PENDAPATAN LAIN-LAIN - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+8700 - Pendapatan Lain-lain - DEMO,Pendapatan Lain-lain,8700,8000 - PENDAPATAN LAIN-LAIN - DEMO,0,Income,Profit and Loss,Income Account,IDR,SPBU Demo,0
+9000 - BEBAN LAIN-LAIN - DEMO,BEBAN LAIN-LAIN,9000,,1,Expense,Profit and Loss,,IDR,SPBU Demo,0
+9100 - Beban Bunga Pinjaman Bank - DEMO,Beban Bunga Pinjaman Bank,9100,9000 - BEBAN LAIN-LAIN - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+9200 - Rugi Penjualan / Pelepasan Aset Tetap - DEMO,Rugi Penjualan / Pelepasan Aset Tetap,9200,9000 - BEBAN LAIN-LAIN - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+9300 - Kerugian Selisih Kurs - DEMO,Kerugian Selisih Kurs,9300,9000 - BEBAN LAIN-LAIN - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
+9400 - Beban Lain-lain - DEMO,Beban Lain-lain,9400,9000 - BEBAN LAIN-LAIN - DEMO,0,Expense,Profit and Loss,Expense Account,IDR,SPBU Demo,0
