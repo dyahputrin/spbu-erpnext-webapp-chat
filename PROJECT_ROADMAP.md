@@ -15,6 +15,16 @@
 
 ## Pentahapan Implementasi (Wajib Berurutan)
 
+> **Catatan Trial Frappe Cloud:** Site trial dibuka pada **Minggu, 6 Desember 2026** (estimasi masa trial ~14 hari $\rightarrow$ berakhir sekitar **20 Desember 2026**). **Batas aman backup & pindah/upgrade ke paket berbayar: 18–19 Desember 2026.**
+
+### Timeline Detail Menuju Go-Live (8 Desember 2026 – 7 Januari 2027)
+1. **8–14 Des 2026 — Fondasi & Master Data di PT Dummy (Site Trial):** validasi COA Standar SPBU Indonesia, buat 1 PT Dummy + tangki pendam + item BBM/Non-BBM + template pajak, simpan seluruh master data sebagai CSV/Excel di repo.
+2. **15–18 Des 2026 — Uji Transaksi & Web Form di PT Dummy (Site Trial):** hubungkan Web Form Google Apps Script ke ERPNext API (PT Dummy), simulasi transaksi lengkap, cocokkan Neraca/Laba Rugi/Stok Liter, lalu **Download Backup & amankan master data sebelum trial berakhir**.
+3. **19–26 Des 2026 — Upgrade Frappe Berbayar & Input PT Asli:** aktifkan Frappe Cloud berbayar ($5–$10/bulan), masukkan seluruh **PT Asli (Multi-Company)**, COA final, tangki asli, item, customer/supplier, user, dan arahkan Web Form produksi ke PT Asli.
+4. **27–31 Des 2026 — Latihan Operator & Persiapan Tutup Buku:** latihan operator pakai **PT Dummy** (PT Asli tetap bersih), siapkan draf posisi akhir MYOB v12 per 31 Des 2026.
+5. **1 Jan 2027 — Go-Live Serentak Semua PT:** input harian resmi masuk ke **PT Asli**.
+6. **2–7 Jan 2027 — Finalisasi Saldo Awal Tutup Buku MYOB:** input Saldo Awal Final bertanggal **31 Desember 2026** ke PT Asli dan verifikasi 100% cocok dengan MYOB v12.
+
 ### Tahap 1 — Fondasi Akuntansi, Migrasi MYOB & Input Form Manual *(Target Go-Live Serentak Semua PT: 1 Januari 2027)*
 - Setup Frappe Cloud + Multi-Company (semua PT/SPBU siap untuk tutup/buka buku 1 Januari).
 - Susun COA Standar SPBU Indonesia (kompatibel mapping MYOB v12, patuh SAK & Coretax, siap untuk Tahap 2–3), daftar tangki pendam, dan produk BBM/Non-BBM.

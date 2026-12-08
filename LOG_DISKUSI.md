@@ -4,6 +4,21 @@
 
 ---
 
+## 2026-12-08 18:57 WIB — Strategi PT Dummy, Timeline Go-Live & Catatan Batas Trial Frappe
+- **Pihak yang Mengerjakan:** User (`papiye`) + Antigravity
+- **Ringkasan Diskusi & Keputusan:**
+  - Sinkronisasi GitHub dicek: belum ada commit/file baru dari Pak Guru (`798c9fb` masih terbaru), namun info dari Pak Guru menyebut beliau sudah meng-upload COA dan setup site **Frappe Cloud Trial**.
+  - Disepakati strategi **PT Dummy + COA Asli**: seluruh uji coba transaksi & Web Form dilakukan di PT Dummy agar **PT Asli** tetap bersih saat go-live **1 Januari 2027**.
+  - **Catatan Kritis Trial:** Site Frappe Cloud Trial dibuka pada **Minggu, 6 Desember 2026** (estimasi berakhir ~**20 Desember 2026**). Batas aman untuk **backup & upgrade/pindah ke paket berbayar** ditetapkan **18–19 Desember 2026**.
+  - Master data **PT Asli** dijadwalkan masuk **19–26 Desember 2026** setelah upgrade berbayar, sedangkan **Saldo Awal Final per 31 Des 2026** dari MYOB v12 disusulkan **2–7 Januari 2027**.
+- **File yang Diubah:**
+  - `PROJECT_ROADMAP.md` (menambahkan timeline detail 8 Des 2026 – 7 Jan 2027 & pengingat batas trial Frappe)
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - Menunggu URL site Frappe Trial & file COA dari Pak Guru (atau akses ERPNext) untuk mulai validasi COA dan setup PT Dummy.
+
+---
+
 ## 2026-12-05 09:50 WIB — Setup Kolaborasi GitHub & Auto-Sync
 - **Peserta:** User + Antigravity
 - **Ringkasan & Keputusan:**
