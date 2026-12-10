@@ -13,6 +13,7 @@
     - `Default Cost of Goods Sold Account` pada Company `SPBU Demo` masih tercatat `5203 - HPP Minimarket & Barang Lain - DEMO`, sehingga 2 faktur uji `01/12/2026` (`ACC-SINV-2026-00003` & `00004`) sebelum perbaikan `hppMap` masuk ke `5203` (`Rp 222.309.722,60`), sedangkan `ACC-SINV-2026-00001` masuk ke `5101 - HPP Pertalite - DEMO` (`Rp 40.488.000,00`).
     - `Code.gs` sudah mengirim `expense_account` `5101–5106` secara eksplisit untuk transaksi baru dari Web Form.
   - Mengambil backup database Frappe Trial terbaru (`20261211_063944-erpnext-wuk-iyt_v_frappe_cloud-database.sql.gz`, ~1,2 MB) sebelum uji entry massal oleh bendahara dan mengunggahnya ke Google Drive folder `03_Backup_Frappe_Trial` (ID: `1v7Kzw7KE72IqB5E29kfJkDz2wVhJB5fb`).
+  - **Keputusan Arsitektur Multi-SPBU:** Disepakati menggunakan **1 Web Form terpusat** dengan parameter link/PIN terkunci per PT (bukan 3 project terpisah), karena entri manual Tahap 1 bersifat sementara sebelum menuju otomatisasi pembacaan totalisator/teller (Tahap 2). `SPBU Demo 2` & `SPBU Demo 3` akan dibuat setelah User menyiapkan COA masing-masing SPBU.
 - **File yang Diubah:**
   - `webapp_gas/Index.html`
   - `LOG_DISKUSI.md`
