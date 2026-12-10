@@ -19,8 +19,8 @@
   - `webapp_gas/Code.gs`
   - `webapp_gas/Index.html`
   - `LOG_DISKUSI.md`
+  - *(Update 22:49 WIB)* **Web Form Live Berhasil Diperbarui ke Version 2:** `Code.gs` & `Index.html` terbaru sudah di-deploy ke Apps Script, `setupSheetsAndProperties` sudah dijalankan (sheet `Mutasi_Kas_Bank` aktif), dan URL Web App tetap sama.
 - **Langkah Selanjutnya:**
-  - Copy-paste kode terbaru `webapp_gas/Code.gs` dan `webapp_gas/Index.html` ke Google Apps Script lalu *Deploy -> New deployment* (atau *Manage deployments -> Edit -> New version*) agar Web Form live ikut ter-update.
   - Siapkan **Backup & Upgrade Frappe Cloud berbayar** sebelum batas aman **18–19 Desember 2026**.
 
 ---
