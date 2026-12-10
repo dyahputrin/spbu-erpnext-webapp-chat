@@ -4,6 +4,25 @@
 
 ---
 
+## 2026-12-11 06:46 WIB — Tambah Pop-up Konfirmasi Web Form (Version 4), Audit HPP BBM & Backup Awal Frappe Trial
+- **Pihak yang Mengerjakan:** User (`email.airlangga@gmail.com`) + Antigravity
+- **Ringkasan Diskusi & Keputusan:**
+  - Menambahkan pop-up konfirmasi (`#confirmModal`) pada `webapp_gas/Index.html` untuk seluruh 4 tab (`1. Penjualan BBM`, `2. Pembelian / Tebus DO`, `3. Mutasi Kas & Bank`, `4. Biaya & Kas`) sehingga bendahara wajib memeriksa rincian item, akun, tanggal, dan total nominal lalu klik **`Setuju & Simpan`** sebelum data dikirim ke Google Sheets & ERPNext (atau klik **`Periksa Lagi`** untuk mengedit).
+  - Memperbarui `Index.html` di Google Apps Script dan men-deploy **Version 4** (`Version 4 - Pop-up Konfirmasi Input`, akses `Anyone`, URL tetap sama) serta menguji tampilan modal konfirmasi pada halaman live.
+  - Mengaudit `SPBU Demo` (`https://spbu-erpnext-test.v.frappe.cloud`):
+    - `Default Cost of Goods Sold Account` pada Company `SPBU Demo` masih tercatat `5203 - HPP Minimarket & Barang Lain - DEMO`, sehingga 2 faktur uji `01/12/2026` (`ACC-SINV-2026-00003` & `00004`) sebelum perbaikan `hppMap` masuk ke `5203` (`Rp 222.309.722,60`), sedangkan `ACC-SINV-2026-00001` masuk ke `5101 - HPP Pertalite - DEMO` (`Rp 40.488.000,00`).
+    - `Code.gs` sudah mengirim `expense_account` `5101–5106` secara eksplisit untuk transaksi baru dari Web Form.
+  - Mengambil backup database Frappe Trial terbaru (`20261211_063944-erpnext-wuk-iyt_v_frappe_cloud-database.sql.gz`, ~1,2 MB) sebelum uji entry massal oleh bendahara dan mengunggahnya ke Google Drive folder `03_Backup_Frappe_Trial` (ID: `1v7Kzw7KE72IqB5E29kfJkDz2wVhJB5fb`).
+- **File yang Diubah:**
+  - `webapp_gas/Index.html`
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - User & para bendahara melakukan latihan entry data asli (mode dummy di `SPBU Demo`) melalui Web Form Version 4.
+  - Verifikasi faktur baru hasil Web Form Version 4 masuk ke HPP BBM `5101–5106` di `SPBU Demo`.
+  - Lakukan **Upgrade Frappe Cloud ke paket berbayar** (serta ambil backup final sebelum upgrade) sebelum batas aman **18–19 Desember 2026**.
+
+---
+
 ## 2026-12-10 23:08 WIB — Penyempurnaan Web Form Versi Bendahara (Mirip MYOB) & Deploy Version 3
 - **Pihak yang Mengerjakan:** User (`email.airlangga@gmail.com`) + Antigravity
 - **Ringkasan Diskusi & Keputusan:**

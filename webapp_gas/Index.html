@@ -139,6 +139,109 @@
     }
     .alert.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .alert.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+      border: 1px solid #cbd5e1;
+    }
+    .modal-header {
+      padding: 16px 20px;
+      background: #eff6ff;
+      border-bottom: 1px solid #bfdbfe;
+    }
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: #1e3a8a;
+    }
+    .modal-header p {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: #475569;
+    }
+    .modal-body {
+      padding: 16px 20px;
+      font-size: 0.92rem;
+    }
+    .confirm-kv {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 10px;
+      margin-bottom: 12px;
+    }
+    .confirm-kv .k { color: #64748b; font-weight: 600; }
+    .confirm-kv .v { color: #0f172a; font-weight: 600; word-break: break-word; }
+    .confirm-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 12px;
+      font-size: 0.86rem;
+    }
+    .confirm-table th, .confirm-table td {
+      border: 1px solid #e2e8f0;
+      padding: 7px 8px;
+      text-align: left;
+    }
+    .confirm-table th { background: #f8fafc; color: #334155; }
+    .confirm-table td.num, .confirm-table th.num { text-align: right; }
+    .modal-total {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: #166534;
+      font-size: 1rem;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+    .btn-cancel {
+      flex: 1;
+      padding: 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: #334155;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-cancel:hover { background: #f1f5f9; }
+    .btn-confirm {
+      flex: 1.4;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: #16a34a;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-confirm:hover { background: #15803d; }
+    .btn-confirm:disabled { opacity: 0.6; cursor: not-allowed; }
   </style>
 </head>
 <body>
@@ -394,6 +497,20 @@
     </div>
   </div>
 
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="confirmTitle">Konfirmasi Data Input</h2>
+        <p>Periksa kembali rincian berikut sebelum disimpan ke Google Sheets &amp; ERPNext.</p>
+      </div>
+      <div class="modal-body" id="confirmBody"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="btnCancelConfirm" onclick="closeConfirmModal()">Periksa Lagi</button>
+        <button type="button" class="btn-confirm" id="btnOkConfirm" onclick="executeConfirmedSubmit()">Setuju &amp; Simpan</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     let APP_CFG = null;
     const fmt = (n) => new Intl.NumberFormat('id-ID').format(Math.round(n || 0));
@@ -576,97 +693,220 @@
       });
     }
 
+    let pendingConfirmAction = null;
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function openConfirmModal(title, htmlBody, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmBody').innerHTML = htmlBody;
+      pendingConfirmAction = onConfirm;
+      const btnOk = document.getElementById('btnOkConfirm');
+      const btnCancel = document.getElementById('btnCancelConfirm');
+      btnOk.disabled = false;
+      btnOk.textContent = 'Setuju & Simpan';
+      btnCancel.disabled = false;
+      document.getElementById('confirmModal').classList.add('open');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.remove('open');
+      pendingConfirmAction = null;
+    }
+
+    function executeConfirmedSubmit() {
+      if (!pendingConfirmAction) return;
+      const action = pendingConfirmAction;
+      const btnOk = document.getElementById('btnOkConfirm');
+      const btnCancel = document.getElementById('btnCancelConfirm');
+      btnOk.disabled = true;
+      btnOk.textContent = 'Menyimpan...';
+      btnCancel.disabled = true;
+      action(() => {
+        closeConfirmModal();
+      });
+    }
+
     async function handleShiftSubmit(e) {
       e.preventDefault();
-      const btn = document.getElementById('btnShift');
-      btn.disabled = true;
-      try {
-        const foto = await readFileBase64('sFoto');
-        const items = [];
-        const count = Math.min(5, APP_CFG.fuelItems.length);
-        for (let i = 0; i < count; i++) {
-          const elQty = document.getElementById('sQty_' + i);
-          const q = Number(elQty.value || 0);
-          if (q > 0) {
-            items.push({
-              itemCode: elQty.getAttribute('data-code'),
-              liter: q,
-              harga: document.getElementById('sPrice_' + i).value,
-              tangki: document.getElementById('sTank_' + i).value
-            });
-          }
+      const operator = document.getElementById('globalOperator').value;
+      const pin = document.getElementById('globalPin').value.trim();
+      if (!pin) { showErr('PIN Operator wajib diisi.'); return; }
+
+      const items = [];
+      const summaryRows = [];
+      let totalLiter = 0;
+      let totalRp = 0;
+      const count = Math.min(5, APP_CFG.fuelItems.length);
+      for (let i = 0; i < count; i++) {
+        const elQty = document.getElementById('sQty_' + i);
+        const q = Number(elQty.value || 0);
+        if (q > 0) {
+          const code = elQty.getAttribute('data-code');
+          const label = APP_CFG.fuelItems[i].label;
+          const harga = Number(document.getElementById('sPrice_' + i).value || 0);
+          const tangki = document.getElementById('sTank_' + i).value;
+          const sub = Math.round(q * harga);
+          totalLiter += q;
+          totalRp += sub;
+          items.push({ itemCode: code, liter: q, harga: harga, tangki: tangki });
+          summaryRows.push({ label, tangki, liter: q, harga, sub });
         }
-        const payload = {
-          operator: document.getElementById('globalOperator').value,
-          pin: document.getElementById('globalPin').value,
-          tanggal: document.getElementById('sTanggal').value,
-          paymentType: document.getElementById('sPayType').value,
-          shift: 'Harian',
-          items: items,
-          catatan: document.getElementById('sCatatan').value,
-          fotoBase64: foto
-        };
+      }
+      if (!items.length) { showErr('Isi minimal 1 jenis BBM dengan liter > 0.'); return; }
+
+      const btn = document.getElementById('btnShift');
+      const foto = await readFileBase64('sFoto');
+      const tanggal = document.getElementById('sTanggal').value;
+      const payType = document.getElementById('sPayType').value;
+      const catatan = document.getElementById('sCatatan').value;
+
+      const payload = {
+        operator, pin, tanggal, paymentType: payType, shift: 'Harian',
+        items, catatan, fotoBase64: foto
+      };
+
+      const rowsHtml = summaryRows.map((r) =>
+        `<tr><td>${escapeHtml(r.label)}<br><small style="color:#64748b">${escapeHtml(r.tangki)}</small></td>` +
+        `<td class="num">${fmt(r.liter)} L</td><td class="num">Rp ${fmt(r.harga)}</td><td class="num">Rp ${fmt(r.sub)}</td></tr>`
+      ).join('');
+
+      const htmlBody = `
+        <div class="confirm-kv">
+          <div class="k">Petugas</div><div class="v">${escapeHtml(operator)}</div>
+          <div class="k">Tanggal</div><div class="v">${escapeHtml(tanggal)}</div>
+          <div class="k">Pembayaran</div><div class="v">${payType === 'piutang' ? 'Piutang Pelanggan (Non-Tunai)' : 'Tunai (Masuk Brankas)'}</div>
+          <div class="k">Catatan</div><div class="v">${escapeHtml(catatan || '-')}</div>
+          <div class="k">Lampiran Foto</div><div class="v">${foto ? 'Ada' : 'Tidak ada'}</div>
+        </div>
+        <table class="confirm-table">
+          <thead><tr><th>BBM / Tangki</th><th class="num">Liter</th><th class="num">Harga</th><th class="num">Subtotal</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <div class="modal-total"><span>Total (${fmt(totalLiter)} L)</span><span>Rp ${fmt(totalRp)}</span></div>
+      `;
+
+      openConfirmModal('Konfirmasi Simpan Penjualan BBM', htmlBody, (doneModal) => {
+        btn.disabled = true;
         google.script.run
           .withSuccessHandler((res) => {
             btn.disabled = false;
+            doneModal();
             showOk('Penjualan tersimpan (' + res.itemCount + ' item, ' + res.liter + ' L, Rp ' + fmt(res.totalRp) + '). Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
             for (let i = 0; i < count; i++) { document.getElementById('sQty_' + i).value = ''; }
             document.getElementById('sCatatan').value = '';
             document.getElementById('sFoto').value = '';
             calcShiftTable();
           })
-          .withFailureHandler((err) => { btn.disabled = false; showErr(err); })
+          .withFailureHandler((err) => { btn.disabled = false; doneModal(); showErr(err); })
           .submitShiftSale(payload);
-      } catch (err) {
-        btn.disabled = false;
-        showErr(err);
-      }
+      });
     }
 
     async function handleReceiptSubmit(e) {
       e.preventDefault();
+      const operator = document.getElementById('globalOperator').value;
+      const pin = document.getElementById('globalPin').value.trim();
+      if (!pin) { showErr('PIN Operator wajib diisi.'); return; }
+
       const btn = document.getElementById('btnReceipt');
-      btn.disabled = true;
-      try {
-        const foto = await readFileBase64('rFoto');
-        const isTebus = document.getElementById('rType').value === 'tebus_do';
-        const payload = {
-          operator: document.getElementById('globalOperator').value,
-          pin: document.getElementById('globalPin').value,
-          receiptType: document.getElementById('rType').value,
-          tanggal: document.getElementById('rTanggal').value,
-          noDo: document.getElementById('rNoDo').value,
-          bankAccount: document.getElementById('rBank').value,
-          catatan: document.getElementById('rCatatan').value,
-          fotoBase64: foto
-        };
-        if (isTebus) {
-          const items = [];
-          const count = Math.min(5, APP_CFG.fuelItems.length);
-          for (let i = 0; i < count; i++) {
-            const elQty = document.getElementById('rQty_' + i);
-            const q = Number(elQty.value || 0);
-            if (q > 0) {
-              items.push({
-                itemCode: elQty.getAttribute('data-code'),
-                literDo: q,
-                hargaBeli: document.getElementById('rBuy_' + i).value
-              });
-            }
+      const foto = await readFileBase64('rFoto');
+      const isTebus = document.getElementById('rType').value === 'tebus_do';
+      const tanggal = document.getElementById('rTanggal').value;
+      const noDo = document.getElementById('rNoDo').value;
+      const bankAccount = document.getElementById('rBank').value;
+      const catatan = document.getElementById('rCatatan').value;
+
+      const payload = {
+        operator, pin, receiptType: document.getElementById('rType').value,
+        tanggal, noDo, bankAccount, catatan, fotoBase64: foto
+      };
+
+      let detailHtml = '';
+      let totalRp = 0;
+
+      if (isTebus) {
+        const items = [];
+        const rows = [];
+        const count = Math.min(5, APP_CFG.fuelItems.length);
+        for (let i = 0; i < count; i++) {
+          const elQty = document.getElementById('rQty_' + i);
+          const q = Number(elQty.value || 0);
+          if (q > 0) {
+            const hargaBeli = Number(document.getElementById('rBuy_' + i).value || 0);
+            const sub = Math.round(q * hargaBeli);
+            totalRp += sub;
+            items.push({ itemCode: elQty.getAttribute('data-code'), literDo: q, hargaBeli });
+            rows.push({ label: APP_CFG.fuelItems[i].label, q, hargaBeli, sub });
           }
-          payload.items = items;
-        } else {
-          payload.itemCode = document.getElementById('rItem').value;
-          payload.tangki = document.getElementById('rTangki').value;
-          payload.literDo = document.getElementById('rLiterDo').value;
-          payload.literFlow = document.getElementById('rLiterFlow').value || document.getElementById('rLiterDo').value;
-          payload.hargaBeli = document.getElementById('rHargaBeli').value;
-          payload.nopol = document.getElementById('rNopol').value;
-          payload.awak = document.getElementById('rAwak').value;
         }
+        if (!items.length) { showErr('Isi minimal 1 jenis BBM dengan liter DO > 0.'); return; }
+        payload.items = items;
+        detailHtml = `
+          <div class="confirm-kv">
+            <div class="k">Proses</div><div class="v">Tebus DO (Bayar Bank, Belum Bongkar)</div>
+            <div class="k">Bank Pembayar</div><div class="v">${escapeHtml(bankAccount)}</div>
+          </div>
+          <table class="confirm-table">
+            <thead><tr><th>Jenis BBM</th><th class="num">Liter DO</th><th class="num">Harga Tebus</th><th class="num">Subtotal</th></tr></thead>
+            <tbody>${rows.map((r) => `<tr><td>${escapeHtml(r.label)}</td><td class="num">${fmt(r.q)} L</td><td class="num">Rp ${fmt(r.hargaBeli)}</td><td class="num">Rp ${fmt(r.sub)}</td></tr>`).join('')}</tbody>
+          </table>
+        `;
+      } else {
+        const itemCode = document.getElementById('rItem').value;
+        const itemObj = APP_CFG.fuelItems.find((f) => f.code === itemCode);
+        const tangki = document.getElementById('rTangki').value;
+        const literDo = Number(document.getElementById('rLiterDo').value || 0);
+        const literFlow = Number(document.getElementById('rLiterFlow').value || literDo);
+        const hargaBeli = Number(document.getElementById('rHargaBeli').value || 0);
+        const nopol = document.getElementById('rNopol').value;
+        const awak = document.getElementById('rAwak').value;
+        if (literDo <= 0) { showErr('Liter DO harus > 0.'); return; }
+        totalRp = Math.round(literFlow * hargaBeli);
+        payload.itemCode = itemCode;
+        payload.tangki = tangki;
+        payload.literDo = literDo;
+        payload.literFlow = literFlow;
+        payload.hargaBeli = hargaBeli;
+        payload.nopol = nopol;
+        payload.awak = awak;
+        detailHtml = `
+          <div class="confirm-kv">
+            <div class="k">Proses</div><div class="v">Bongkar ke Tangki (Stok Masuk)</div>
+            <div class="k">Jenis BBM</div><div class="v">${escapeHtml(itemObj ? itemObj.label : itemCode)}</div>
+            <div class="k">Tangki Tujuan</div><div class="v">${escapeHtml(tangki)}</div>
+            <div class="k">Liter DO / Aktual</div><div class="v">${fmt(literDo)} L / ${fmt(literFlow)} L (Susut: ${fmt(literDo - literFlow)} L)</div>
+            <div class="k">Harga Beli</div><div class="v">Rp ${fmt(hargaBeli)} / L</div>
+            <div class="k">No. Polisi / Awak</div><div class="v">${escapeHtml(nopol || '-')} / ${escapeHtml(awak || '-')}</div>
+          </div>
+        `;
+      }
+
+      const htmlBody = `
+        <div class="confirm-kv">
+          <div class="k">Petugas</div><div class="v">${escapeHtml(operator)}</div>
+          <div class="k">Tanggal</div><div class="v">${escapeHtml(tanggal)}</div>
+          <div class="k">Nomor DO / LO</div><div class="v">${escapeHtml(noDo)}</div>
+          <div class="k">Catatan</div><div class="v">${escapeHtml(catatan || '-')}</div>
+          <div class="k">Lampiran Foto</div><div class="v">${foto ? 'Ada' : 'Tidak ada'}</div>
+        </div>
+        ${detailHtml}
+        <div class="modal-total"><span>Total Nilai</span><span>Rp ${fmt(totalRp)}</span></div>
+      `;
+
+      openConfirmModal('Konfirmasi Simpan Pembelian / Tebus DO', htmlBody, (doneModal) => {
+        btn.disabled = true;
         google.script.run
           .withSuccessHandler((res) => {
             btn.disabled = false;
+            doneModal();
             showOk('Transaksi BBM tersimpan (Rp ' + fmt(res.totalBeli) + '). Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
             if (isTebus) {
               const count = Math.min(5, APP_CFG.fuelItems.length);
@@ -680,75 +920,102 @@
             document.getElementById('rFoto').value = '';
             calcReceipt();
           })
-          .withFailureHandler((err) => { btn.disabled = false; showErr(err); })
+          .withFailureHandler((err) => { btn.disabled = false; doneModal(); showErr(err); })
           .submitFuelReceipt(payload);
-      } catch (err) {
-        btn.disabled = false;
-        showErr(err);
-      }
+      });
     }
 
     async function handleTransferSubmit(e) {
       e.preventDefault();
+      const operator = document.getElementById('globalOperator').value;
+      const pin = document.getElementById('globalPin').value.trim();
+      const nominal = Number(document.getElementById('tNominal').value || 0);
+      if (!pin) { showErr('PIN Operator wajib diisi.'); return; }
+      if (nominal <= 0) { showErr('Nominal mutasi harus > 0.'); return; }
+
       const btn = document.getElementById('btnTransfer');
-      btn.disabled = true;
-      try {
-        const foto = await readFileBase64('tFoto');
-        const payload = {
-          operator: document.getElementById('globalOperator').value,
-          pin: document.getElementById('globalPin').value,
-          tanggal: document.getElementById('tTanggal').value,
-          nominal: document.getElementById('tNominal').value,
-          dariAkun: document.getElementById('tDari').value,
-          keAkun: document.getElementById('tKe').value,
-          keterangan: document.getElementById('tKet').value,
-          fotoBase64: foto
-        };
+      const foto = await readFileBase64('tFoto');
+      const tanggal = document.getElementById('tTanggal').value;
+      const dariAkun = document.getElementById('tDari').value;
+      const keAkun = document.getElementById('tKe').value;
+      const keterangan = document.getElementById('tKet').value;
+
+      const payload = {
+        operator, pin, tanggal, nominal, dariAkun, keAkun, keterangan, fotoBase64: foto
+      };
+
+      const htmlBody = `
+        <div class="confirm-kv">
+          <div class="k">Petugas</div><div class="v">${escapeHtml(operator)}</div>
+          <div class="k">Tanggal</div><div class="v">${escapeHtml(tanggal)}</div>
+          <div class="k">Dari Akun</div><div class="v">${escapeHtml(dariAkun)}</div>
+          <div class="k">Ke Akun</div><div class="v">${escapeHtml(keAkun)}</div>
+          <div class="k">Keterangan</div><div class="v">${escapeHtml(keterangan)}</div>
+          <div class="k">Lampiran Foto</div><div class="v">${foto ? 'Ada' : 'Tidak ada'}</div>
+        </div>
+        <div class="modal-total"><span>Nominal Mutasi</span><span>Rp ${fmt(nominal)}</span></div>
+      `;
+
+      openConfirmModal('Konfirmasi Simpan Mutasi Kas & Bank', htmlBody, (doneModal) => {
+        btn.disabled = true;
         google.script.run
           .withSuccessHandler((res) => {
             btn.disabled = false;
+            doneModal();
             showOk('Mutasi Rp ' + fmt(res.nominal) + ' tersimpan. Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
             document.getElementById('tNominal').value = '';
             document.getElementById('tFoto').value = '';
           })
-          .withFailureHandler((err) => { btn.disabled = false; showErr(err); })
+          .withFailureHandler((err) => { btn.disabled = false; doneModal(); showErr(err); })
           .submitCashTransfer(payload);
-      } catch (err) {
-        btn.disabled = false;
-        showErr(err);
-      }
+      });
     }
 
     async function handleExpenseSubmit(e) {
       e.preventDefault();
+      const operator = document.getElementById('globalOperator').value;
+      const pin = document.getElementById('globalPin').value.trim();
+      const nominal = Number(document.getElementById('eNominal').value || 0);
+      if (!pin) { showErr('PIN Operator wajib diisi.'); return; }
+      if (nominal <= 0) { showErr('Nominal biaya harus > 0.'); return; }
+
       const btn = document.getElementById('btnExpense');
-      btn.disabled = true;
-      try {
-        const foto = await readFileBase64('eFoto');
-        const payload = {
-          operator: document.getElementById('globalOperator').value,
-          pin: document.getElementById('globalPin').value,
-          tanggal: document.getElementById('eTanggal').value,
-          nominal: document.getElementById('eNominal').value,
-          akunBeban: document.getElementById('eAkun').value,
-          sumberDana: document.getElementById('eSumber').value,
-          keterangan: document.getElementById('eKet').value,
-          fotoBase64: foto
-        };
+      const foto = await readFileBase64('eFoto');
+      const tanggal = document.getElementById('eTanggal').value;
+      const akunBeban = document.getElementById('eAkun').value;
+      const sumberDana = document.getElementById('eSumber').value;
+      const keterangan = document.getElementById('eKet').value;
+
+      const payload = {
+        operator, pin, tanggal, nominal, akunBeban, sumberDana, keterangan, fotoBase64: foto
+      };
+
+      const htmlBody = `
+        <div class="confirm-kv">
+          <div class="k">Petugas</div><div class="v">${escapeHtml(operator)}</div>
+          <div class="k">Tanggal</div><div class="v">${escapeHtml(tanggal)}</div>
+          <div class="k">Akun Beban</div><div class="v">${escapeHtml(akunBeban)}</div>
+          <div class="k">Sumber Dana</div><div class="v">${escapeHtml(sumberDana)}</div>
+          <div class="k">Keterangan</div><div class="v">${escapeHtml(keterangan)}</div>
+          <div class="k">Lampiran Foto</div><div class="v">${foto ? 'Ada' : 'Tidak ada'}</div>
+        </div>
+        <div class="modal-total"><span>Nominal Biaya</span><span>Rp ${fmt(nominal)}</span></div>
+      `;
+
+      openConfirmModal('Konfirmasi Simpan Biaya Operasional', htmlBody, (doneModal) => {
+        btn.disabled = true;
         google.script.run
           .withSuccessHandler((res) => {
             btn.disabled = false;
+            doneModal();
             showOk('Biaya Rp ' + fmt(res.nominal) + ' tersimpan. Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
             document.getElementById('eNominal').value = '';
             document.getElementById('eKet').value = '';
             document.getElementById('eFoto').value = '';
           })
-          .withFailureHandler((err) => { btn.disabled = false; showErr(err); })
+          .withFailureHandler((err) => { btn.disabled = false; doneModal(); showErr(err); })
           .submitExpense(payload);
-      } catch (err) {
-        btn.disabled = false;
-        showErr(err);
-      }
+      });
     }
 
     function showOk(msg) {
