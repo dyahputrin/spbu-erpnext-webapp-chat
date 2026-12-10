@@ -62,8 +62,9 @@ function setupSheetsAndProperties() {
 
   const opSheet = ensureSheet(ss, SHEET_NAMES.OPERATOR, ['Nama_Operator', 'PIN', 'Role', 'Aktif']);
   if (opSheet.getLastRow() === 1) {
-    opSheet.appendRow(['Operator Demo 1', '1234', 'Operator', 'YA']);
     opSheet.appendRow(['Admin Pembukuan', '9999', 'Admin', 'YA']);
+    opSheet.appendRow(['Supervisor / Pengawas', '8888', 'Supervisor', 'YA']);
+    opSheet.appendRow(['Operator Demo 1', '1234', 'Operator', 'YA']);
   }
 
   const props = PropertiesService.getScriptProperties();

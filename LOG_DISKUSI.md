@@ -14,6 +14,7 @@
     - Tab **3. Mutasi Kas & Bank**: ditambah tombol cepat (`Setor Tunai Brankas -> Bank` dan `Tarik Brankas -> Kas Kecil`).
     - Tab **4. Biaya & Kas**: pengeluaran operasional dari Kas Kecil / Brankas.
   - Memperbaiki hak akses deployment Web App menjadi **`Anyone`** (agar dapat dibuka dari semua profil Chrome / HP tanpa error akses) dan men-deploy **Version 3** di Apps Script.
+  - Menambahkan akun **`Supervisor / Pengawas`** (PIN default `8888`, Role `Supervisor`) di `Master_Operator` pada Google Sheet Log dan `Code.gs`.
 - **File yang Diubah:**
   - `webapp_gas/Code.gs`
   - `webapp_gas/Index.html`
