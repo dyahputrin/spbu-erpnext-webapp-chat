@@ -4,6 +4,23 @@
 
 ---
 
+## 2026-12-10 08:51 WIB — Setup Folder Kolaborasi Google Drive (`SPBU_ERPNext_Project`)
+- **Pihak yang Mengerjakan:** User (`email.airlangga@gmail.com`) + Antigravity
+- **Ringkasan Diskusi & Keputusan:**
+  - Menyiapkan ruang kerja cloud di Google Drive agar proyek dapat dilanjutkan dari HP/tablet tanpa bergantung pada laptop lokal, serta untuk menyimpan file ekspor MYOB v12, data uji coba, dan backup site trial Frappe (tidak disimpan di GitHub).
+  - Membuat folder induk **`SPBU_ERPNext_Project`** (ID: `1D0qogtSySE9AjNXLUqUYc1fIXWXxXQRg`) beserta 3 subfolder:
+    - `01_Data_Uji_Coba` (ID: `1Bk9tY6tRs8lPromu1Xq660SwMcWK54MH`)
+    - `02_Ekspor_MYOB_PT_Asli` (ID: `1pxXu81UoeCQFw2cvswkSvBRC_GIXs7zE`)
+    - `03_Backup_Frappe_Trial` (ID: `1mk6hPKMYobm7-tiTjfLo--sajTtx4JWC`)
+  - Mengatur hak akses **Editor (`writer`)** untuk Pak Guru (`putri.nariswari@gmail.com`).
+- **File yang Diubah:**
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - User mengunggah 1 set data uji coba nyata & hasil ekspor MYOB v12 (Excel/CSV/PDF) ke folder Google Drive terkait.
+  - Uji coba input 1 set data nyata lewat Web Form (Penjualan Shift, Penerimaan BBM DO/Flowmeter, Biaya & Kas Kecil) dan verifikasi Neraca, Laba Rugi, serta stok tangki di `SPBU Demo`.
+
+---
+
 ## 2026-12-08 20:37 WIB — Deploy Web Form Apps Script & Uji Coba End-to-End ke SPBU Demo (BERHASIL)
 - **Pihak yang Mengerjakan:** User (`papiye`) + Antigravity
 - **Ringkasan Diskusi & Keputusan:**
