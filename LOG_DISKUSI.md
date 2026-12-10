@@ -18,6 +18,7 @@
 - **File yang Diubah:**
   - `webapp_gas/Code.gs`
   - `webapp_gas/Index.html`
+  - `master_data/Template_Input_Harian_SPBU.xlsx` *(juga diunggah ke Drive `01_Data_Uji_Coba`)*
   - `LOG_DISKUSI.md`
   - *(Update 22:49 WIB)* **Web Form Live Berhasil Diperbarui ke Version 2:** `Code.gs` & `Index.html` terbaru sudah di-deploy ke Apps Script, `setupSheetsAndProperties` sudah dijalankan (sheet `Mutasi_Kas_Bank` aktif), dan URL Web App tetap sama.
 - **Langkah Selanjutnya:**
