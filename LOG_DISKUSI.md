@@ -4,6 +4,26 @@
 
 ---
 
+## 2026-12-10 23:08 WIB — Penyempurnaan Web Form Versi Bendahara (Mirip MYOB) & Deploy Version 3
+- **Pihak yang Mengerjakan:** User (`email.airlangga@gmail.com`) + Antigravity
+- **Ringkasan Diskusi & Keputusan:**
+  - Menyempurnakan tampilan & alur Web Form khusus untuk **Bendahara (Tahap 1)** agar semirip mungkin dengan input harian MYOB (`LAP HARIAN`):
+    - Label diubah menjadi `Petugas Input (Bendahara)` dengan default `Admin Pembukuan` di urutan teratas (PIN `9999`).
+    - Tab **1. Penjualan BBM**: tabel multi-baris 5 jenis BBM sekaligus (isi liter untuk BBM yang terjual -> 1 klik Simpan membentuk 1 Sales Invoice di ERPNext).
+    - Tab **2. Pembelian / Tebus DO**: multi-baris BBM untuk Tebus DO (Payment Entry Advance) & mode Bongkar ke Tangki (Purchase Receipt).
+    - Tab **3. Mutasi Kas & Bank**: ditambah tombol cepat (`Setor Tunai Brankas -> Bank` dan `Tarik Brankas -> Kas Kecil`).
+    - Tab **4. Biaya & Kas**: pengeluaran operasional dari Kas Kecil / Brankas.
+  - Memperbaiki hak akses deployment Web App menjadi **`Anyone`** (agar dapat dibuka dari semua profil Chrome / HP tanpa error akses) dan men-deploy **Version 3** di Apps Script.
+- **File yang Diubah:**
+  - `webapp_gas/Code.gs`
+  - `webapp_gas/Index.html`
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - User menyiapkan data uji coba berikutnya menggunakan `master_data/Template_Input_Harian_SPBU.xlsx` lalu menguji input lewat Web Form Version 3.
+  - Siapkan **Backup & Upgrade Frappe Cloud berbayar** sebelum batas aman **18–19 Desember 2026**.
+
+---
+
 ## 2026-12-10 22:22 WIB — Uji Transaksi Data Nyata (01/12/2026) & Pembaruan Web Form
 - **Pihak yang Mengerjakan:** User (`email.airlangga@gmail.com`) + Antigravity
 - **Ringkasan Diskusi & Keputusan:**

@@ -110,16 +110,21 @@ function getInitialConfig() {
     const rows = opSheet.getRange(2, 1, opSheet.getLastRow() - 1, 4).getValues();
     rows.forEach(function (r) {
       if (String(r[3]).toUpperCase() === 'YA' && r[0]) {
-        operators.push(String(r[0]));
+        operators.push({ name: String(r[0]), role: String(r[2] || '') });
       }
     });
   }
+  operators.sort(function (a, b) {
+    const aIsAdmin = a.role.toLowerCase() === 'admin' || a.name.toLowerCase().indexOf('admin') >= 0;
+    const bIsAdmin = b.role.toLowerCase() === 'admin' || b.name.toLowerCase().indexOf('admin') >= 0;
+    return (aIsAdmin === bIsAdmin) ? 0 : (aIsAdmin ? -1 : 1);
+  });
 
   return {
     company: company,
     abbr: abbr,
     erpConfigured: erpConfigured,
-    operators: operators,
+    operators: operators.map(function (o) { return o.name; }),
     fuelItems: [
       { code: 'BBM-PERTALITE', label: 'Pertalite', price: 10000, buyPrice: 9640, defaultTank: 'Tangki 1 Pertalite - ' + abbr, income: '4101 - Penjualan Pertalite - ' + abbr, expense: '5101 - HPP Pertalite - ' + abbr },
       { code: 'BBM-PERTAMAX', label: 'Pertamax', price: 15950, buyPrice: 15310, defaultTank: 'Tangki 3 Pertamax - ' + abbr, income: '4102 - Penjualan Pertamax - ' + abbr, expense: '5102 - HPP Pertamax - ' + abbr },
@@ -196,35 +201,65 @@ function savePhotoToDrive(base64Data, filename) {
 function submitShiftSale(data) {
   verifyOperatorPin(data.operator, data.pin);
 
-  const mode = data.inputMode || 'rekap';
-  let meterAwal = 0;
-  let meterAkhir = 0;
-  let liter = 0;
+  const abbr = PropertiesService.getScriptProperties().getProperty('ERPNEXT_COMPANY_ABBR') || 'DEMO';
+  const company = PropertiesService.getScriptProperties().getProperty('ERPNEXT_COMPANY') || 'SPBU Demo';
+  const hppMap = {
+    'BBM-PERTALITE': '5101 - HPP Pertalite - ' + abbr,
+    'BBM-PERTAMAX': '5102 - HPP Pertamax - ' + abbr,
+    'BBM-PERTAMAX-TURBO': '5103 - HPP Pertamax Turbo - ' + abbr,
+    'BBM-BIOSOLAR': '5104 - HPP Bio Solar / Solar - ' + abbr,
+    'BBM-DEXLITE': '5105 - HPP Dexlite - ' + abbr,
+    'BBM-PERTAMINA-DEX': '5106 - HPP Pertamina Dex - ' + abbr
+  };
 
-  if (mode === 'rekap') {
-    liter = Number(Number(data.literLangsung || 0).toFixed(3));
-    if (liter <= 0) {
-      throw new Error('Total Liter harus lebih dari 0.');
-    }
-    meterAkhir = liter;
-  } else {
-    meterAwal = Number(data.meterAwal || 0);
-    meterAkhir = Number(data.meterAkhir || 0);
-    if (meterAkhir < meterAwal) {
-      throw new Error('Meter Akhir tidak boleh lebih kecil dari Meter Awal.');
-    }
-    liter = Number((meterAkhir - meterAwal).toFixed(3));
+  // Mendukung multi-baris BBM sekaligus (versi Bendahara) maupun 1 baris
+  const rawItems = Array.isArray(data.items) && data.items.length > 0
+    ? data.items
+    : [{
+        itemCode: data.itemCode,
+        tangki: data.tangki,
+        liter: data.inputMode === 'teller'
+          ? Number((Number(data.meterAkhir || 0) - Number(data.meterAwal || 0)).toFixed(3))
+          : Number(data.literLangsung || 0),
+        harga: Number(data.harga || 0)
+      }];
+
+  const validItems = rawItems
+    .map(function (it) {
+      const liter = Number(Number(it.liter || 0).toFixed(3));
+      const harga = Number(it.harga || 0);
+      return {
+        itemCode: it.itemCode,
+        tangki: it.tangki,
+        liter: liter,
+        harga: harga,
+        subtotal: Math.round(liter * harga)
+      };
+    })
+    .filter(function (it) { return it.liter > 0; });
+
+  if (validItems.length === 0) {
+    throw new Error('Isi minimal 1 jenis BBM dengan liter lebih dari 0.');
   }
 
-  const harga = Number(data.harga);
-  const totalRp = Math.round(liter * harga);
-  const tipeBayar = data.paymentType || 'tunai';
-  const tunai = tipeBayar === 'tunai' ? totalRp : Number(data.tunai || 0);
-  const nonTunai = tipeBayar === 'piutang' ? totalRp : Number(data.nonTunai || 0);
-  const selisih = (tunai + nonTunai) - totalRp;
+  let totalLiter = 0;
+  let totalRp = 0;
+  const erpItems = validItems.map(function (it) {
+    totalLiter += it.liter;
+    totalRp += it.subtotal;
+    return {
+      item_code: it.itemCode,
+      qty: it.liter,
+      rate: it.harga,
+      warehouse: it.tangki,
+      expense_account: hppMap[it.itemCode] || ('5101 - HPP Pertalite - ' + abbr)
+    };
+  });
+  totalLiter = Number(totalLiter.toFixed(3));
 
+  const tipeBayar = data.paymentType || 'tunai';
   const fotoUrl = data.fotoBase64
-    ? savePhotoToDrive(data.fotoBase64, 'SHIFT_' + data.tanggal + '_' + (data.nozzle || 'REKAP') + '.jpg')
+    ? savePhotoToDrive(data.fotoBase64, 'PENJUALAN_' + data.tanggal + '_' + tipeBayar.toUpperCase() + '.jpg')
     : '';
 
   let erpStatus = 'QUEUED (API belum diisi)';
@@ -232,32 +267,14 @@ function submitShiftSale(data) {
 
   const props = PropertiesService.getScriptProperties();
   if (props.getProperty('ERPNEXT_API_KEY') && props.getProperty('ERPNEXT_API_SECRET')) {
-    const abbr = props.getProperty('ERPNEXT_COMPANY_ABBR') || 'DEMO';
-    const company = props.getProperty('ERPNEXT_COMPANY') || 'SPBU Demo';
-    const hppMap = {
-      'BBM-PERTALITE': '5101 - HPP Pertalite - ' + abbr,
-      'BBM-PERTAMAX': '5102 - HPP Pertamax - ' + abbr,
-      'BBM-PERTAMAX-TURBO': '5103 - HPP Pertamax Turbo - ' + abbr,
-      'BBM-BIOSOLAR': '5104 - HPP Bio Solar / Solar - ' + abbr,
-      'BBM-DEXLITE': '5105 - HPP Dexlite - ' + abbr,
-      'BBM-PERTAMINA-DEX': '5106 - HPP Pertamina Dex - ' + abbr
-    };
     const invPayload = {
       company: company,
       customer: 'Pelanggan Umum SPBU',
       posting_date: data.tanggal,
       set_posting_time: 1,
       update_stock: 1,
-      remarks: 'Mode: ' + mode + ' | Pembayaran: ' + tipeBayar.toUpperCase() + ' | Shift ' + data.shift + ' | Operator: ' + data.operator + (fotoUrl ? ' | Foto: ' + fotoUrl : ''),
-      items: [
-        {
-          item_code: data.itemCode,
-          qty: liter,
-          rate: harga,
-          warehouse: data.tangki,
-          expense_account: hppMap[data.itemCode] || ('5101 - HPP Pertalite - ' + abbr)
-        }
-      ]
+      remarks: 'Pembayaran: ' + tipeBayar.toUpperCase() + ' | Input: ' + data.operator + (data.catatan ? ' | ' + data.catatan : '') + (fotoUrl ? ' | Foto: ' + fotoUrl : ''),
+      items: erpItems
     };
 
     if (tipeBayar === 'tunai') {
@@ -281,24 +298,26 @@ function submitShiftSale(data) {
   }
 
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  ss.getSheetByName(SHEET_NAMES.SHIFT).appendRow([
-    new Date(), data.tanggal, data.shift, data.operator, data.nozzle || 'REKAP', data.itemCode, data.tangki,
-    meterAwal, meterAkhir, liter, harga, totalRp, tunai, nonTunai, selisih,
-    fotoUrl, erpStatus, erpDoc, data.catatan || ''
-  ]);
+  const shiftSheet = ss.getSheetByName(SHEET_NAMES.SHIFT);
+  validItems.forEach(function (it) {
+    const tunai = tipeBayar === 'tunai' ? it.subtotal : 0;
+    const nonTunai = tipeBayar === 'piutang' ? it.subtotal : 0;
+    shiftSheet.appendRow([
+      new Date(), data.tanggal, data.shift || 'Harian', data.operator, 'REKAP', it.itemCode, it.tangki,
+      0, it.liter, it.liter, it.harga, it.subtotal, tunai, nonTunai, 0,
+      fotoUrl, erpStatus, erpDoc, data.catatan || ''
+    ]);
+  });
 
-  return { ok: true, liter: liter, totalRp: totalRp, selisih: selisih, erpStatus: erpStatus, erpDoc: erpDoc };
+  return { ok: true, liter: totalLiter, totalRp: totalRp, itemCount: validItems.length, erpStatus: erpStatus, erpDoc: erpDoc };
 }
 
 function submitFuelReceipt(data) {
   verifyOperatorPin(data.operator, data.pin);
 
-  const actionType = data.receiptType || 'bongkar';
-  const literDo = Number(data.literDo);
-  const literFlow = actionType === 'tebus_do' ? literDo : Number(data.literFlow || literDo);
-  const susut = Number((literDo - literFlow).toFixed(3));
-  const hargaBeli = Number(data.hargaBeli);
-  const totalBeli = Math.round(literFlow * hargaBeli);
+  const actionType = data.receiptType || 'tebus_do';
+  const abbr = PropertiesService.getScriptProperties().getProperty('ERPNEXT_COMPANY_ABBR') || 'DEMO';
+  const company = PropertiesService.getScriptProperties().getProperty('ERPNEXT_COMPANY') || 'SPBU Demo';
 
   const fotoUrl = data.fotoBase64
     ? savePhotoToDrive(data.fotoBase64, 'DO_' + data.tanggal + '_' + data.noDo + '.jpg')
@@ -306,16 +325,31 @@ function submitFuelReceipt(data) {
 
   let erpStatus = 'QUEUED (API belum diisi)';
   let erpDoc = '';
-
   const props = PropertiesService.getScriptProperties();
-  if (props.getProperty('ERPNEXT_API_KEY') && props.getProperty('ERPNEXT_API_SECRET')) {
-    const abbr = props.getProperty('ERPNEXT_COMPANY_ABBR') || 'DEMO';
-    const company = props.getProperty('ERPNEXT_COMPANY') || 'SPBU Demo';
-    let res;
+  const hasApi = Boolean(props.getProperty('ERPNEXT_API_KEY') && props.getProperty('ERPNEXT_API_SECRET'));
 
-    if (actionType === 'tebus_do') {
+  if (actionType === 'tebus_do') {
+    const rawItems = Array.isArray(data.items) && data.items.length > 0
+      ? data.items
+      : [{ itemCode: data.itemCode, literDo: data.literDo, hargaBeli: data.hargaBeli }];
+    const validItems = rawItems
+      .map(function (it) {
+        const l = Number(it.literDo || 0);
+        const h = Number(it.hargaBeli || 0);
+        return { itemCode: it.itemCode, literDo: l, hargaBeli: h, subtotal: Math.round(l * h) };
+      })
+      .filter(function (it) { return it.literDo > 0; });
+
+    if (validItems.length === 0) {
+      throw new Error('Isi minimal 1 jenis BBM yang ditebus DO.');
+    }
+
+    const totalBeli = validItems.reduce(function (s, it) { return s + it.subtotal; }, 0);
+    const ringkasan = validItems.map(function (it) { return it.itemCode + ' ' + it.literDo + 'L'; }).join(', ');
+
+    if (hasApi) {
       const bankAccount = data.bankAccount || ('1121 - Bank Operasional 1 - ' + abbr);
-      res = postToErpNext('/api/resource/Payment Entry', {
+      const res = postToErpNext('/api/resource/Payment Entry', {
         company: company,
         payment_type: 'Pay',
         party_type: 'Supplier',
@@ -327,26 +361,52 @@ function submitFuelReceipt(data) {
         received_amount: totalBeli,
         reference_no: data.noDo,
         reference_date: data.tanggal,
-        remarks: 'Tebus DO (Belum Bongkar): ' + data.itemCode + ' ' + literDo + ' L @ ' + hargaBeli + ' | DO: ' + data.noDo + (fotoUrl ? ' | Foto: ' + fotoUrl : '')
+        remarks: 'Tebus DO (Belum Bongkar): ' + ringkasan + ' | DO: ' + data.noDo + (fotoUrl ? ' | Foto: ' + fotoUrl : '')
       });
-    } else {
-      res = postToErpNext('/api/resource/Purchase Receipt', {
-        company: company,
-        supplier: 'PT Pertamina Patra Niaga',
-        posting_date: data.tanggal,
-        set_posting_time: 1,
-        remarks: 'DO/LO: ' + data.noDo + ' | Nopol: ' + (data.nopol || '-') + ' | Susut: ' + susut + ' L' + (fotoUrl ? ' | Foto: ' + fotoUrl : ''),
-        items: [
-          {
-            item_code: data.itemCode,
-            qty: literFlow,
-            rate: hargaBeli,
-            warehouse: data.tangki
-          }
-        ]
-      });
+      if (res.ok) {
+        erpStatus = 'DRAFT_ERPNEXT';
+        erpDoc = res.name || '';
+      } else {
+        erpStatus = 'ERROR: ' + res.error;
+      }
     }
 
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const recSheet = ss.getSheetByName(SHEET_NAMES.RECEIPT);
+    validItems.forEach(function (it) {
+      recSheet.appendRow([
+        new Date(), data.tanggal, data.noDo, it.itemCode, 'BELUM BONGKAR (TEBUS DO)',
+        it.literDo, it.literDo, 0, it.hargaBeli, it.subtotal,
+        '', '', fotoUrl, erpStatus, erpDoc, data.catatan || ''
+      ]);
+    });
+
+    return { ok: true, susut: 0, totalBeli: totalBeli, erpStatus: erpStatus, erpDoc: erpDoc };
+  }
+
+  // Mode Bongkar ke Tangki
+  const literDo = Number(data.literDo);
+  const literFlow = Number(data.literFlow || literDo);
+  const susut = Number((literDo - literFlow).toFixed(3));
+  const hargaBeli = Number(data.hargaBeli);
+  const totalBeli = Math.round(literFlow * hargaBeli);
+
+  if (hasApi) {
+    const res = postToErpNext('/api/resource/Purchase Receipt', {
+      company: company,
+      supplier: 'PT Pertamina Patra Niaga',
+      posting_date: data.tanggal,
+      set_posting_time: 1,
+      remarks: 'DO/LO: ' + data.noDo + ' | Nopol: ' + (data.nopol || '-') + ' | Susut: ' + susut + ' L' + (fotoUrl ? ' | Foto: ' + fotoUrl : ''),
+      items: [
+        {
+          item_code: data.itemCode,
+          qty: literFlow,
+          rate: hargaBeli,
+          warehouse: data.tangki
+        }
+      ]
+    });
     if (res.ok) {
       erpStatus = 'DRAFT_ERPNEXT';
       erpDoc = res.name || '';
@@ -357,7 +417,7 @@ function submitFuelReceipt(data) {
 
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   ss.getSheetByName(SHEET_NAMES.RECEIPT).appendRow([
-    new Date(), data.tanggal, data.noDo, data.itemCode, actionType === 'tebus_do' ? 'BELUM BONGKAR (TEBUS DO)' : data.tangki,
+    new Date(), data.tanggal, data.noDo, data.itemCode, data.tangki,
     literDo, literFlow, susut, hargaBeli, totalBeli,
     data.nopol || '', data.awak || '', fotoUrl, erpStatus, erpDoc, data.catatan || ''
   ]);
