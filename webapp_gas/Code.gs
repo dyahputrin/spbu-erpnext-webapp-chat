@@ -7,6 +7,7 @@
 const SHEET_NAMES = {
   SHIFT: 'Penjualan_Shift',
   RECEIPT: 'Penerimaan_BBM',
+  TRANSFER: 'Mutasi_Kas_Bank',
   EXPENSE: 'Biaya_Operasional',
   OPERATOR: 'Master_Operator'
 };
@@ -51,6 +52,11 @@ function setupSheetsAndProperties() {
 
   ensureSheet(ss, SHEET_NAMES.EXPENSE, [
     'Timestamp', 'Tanggal', 'Operator_Kasir', 'Akun_Beban', 'Sumber_Dana',
+    'Nominal_Rp', 'Keterangan', 'Foto_URL', 'Status_ERPNext', 'ERPNext_Doc'
+  ]);
+
+  ensureSheet(ss, SHEET_NAMES.TRANSFER, [
+    'Timestamp', 'Tanggal', 'Operator_Kasir', 'Dari_Akun', 'Ke_Akun',
     'Nominal_Rp', 'Keterangan', 'Foto_URL', 'Status_ERPNext', 'ERPNext_Doc'
   ]);
 
@@ -115,19 +121,20 @@ function getInitialConfig() {
     erpConfigured: erpConfigured,
     operators: operators,
     fuelItems: [
-      { code: 'BBM-PERTALITE', label: 'Pertalite', price: 10000, income: '4101 - Penjualan Pertalite - ' + abbr },
-      { code: 'BBM-PERTAMAX', label: 'Pertamax', price: 12100, income: '4102 - Penjualan Pertamax - ' + abbr },
-      { code: 'BBM-PERTAMAX-TURBO', label: 'Pertamax Turbo', price: 13500, income: '4103 - Penjualan Pertamax Turbo - ' + abbr },
-      { code: 'BBM-BIOSOLAR', label: 'Bio Solar / Solar', price: 6800, income: '4104 - Penjualan Bio Solar / Solar - ' + abbr },
-      { code: 'BBM-DEXLITE', label: 'Dexlite', price: 13050, income: '4105 - Penjualan Dexlite - ' + abbr },
-      { code: 'BBM-PERTAMINA-DEX', label: 'Pertamina Dex', price: 13800, income: '4106 - Penjualan Pertamina Dex - ' + abbr }
+      { code: 'BBM-PERTALITE', label: 'Pertalite', price: 10000, buyPrice: 9640, defaultTank: 'Tangki 1 Pertalite - ' + abbr, income: '4101 - Penjualan Pertalite - ' + abbr, expense: '5101 - HPP Pertalite - ' + abbr },
+      { code: 'BBM-PERTAMAX', label: 'Pertamax', price: 15950, buyPrice: 15310, defaultTank: 'Tangki 3 Pertamax - ' + abbr, income: '4102 - Penjualan Pertamax - ' + abbr, expense: '5102 - HPP Pertamax - ' + abbr },
+      { code: 'BBM-PERTAMAX-TURBO', label: 'Pertamax Turbo', price: 19600, buyPrice: 18870, defaultTank: 'Tangki 6 Pertamax Turbo - ' + abbr, income: '4103 - Penjualan Pertamax Turbo - ' + abbr, expense: '5103 - HPP Pertamax Turbo - ' + abbr },
+      { code: 'BBM-BIOSOLAR', label: 'Bio Solar / Solar', price: 6800, buyPrice: 6538, defaultTank: 'Tangki 4 Bio Solar - ' + abbr, income: '4104 - Penjualan Bio Solar / Solar - ' + abbr, expense: '5104 - HPP Bio Solar / Solar - ' + abbr },
+      { code: 'BBM-DEXLITE', label: 'Dexlite', price: 23700, buyPrice: 23085, defaultTank: 'Tangki 5 Dexlite - ' + abbr, income: '4105 - Penjualan Dexlite - ' + abbr, expense: '5105 - HPP Dexlite - ' + abbr },
+      { code: 'BBM-PERTAMINA-DEX', label: 'Pertamina Dex', price: 24500, buyPrice: 23800, defaultTank: 'Tangki 5 Dexlite - ' + abbr, income: '4106 - Penjualan Pertamina Dex - ' + abbr, expense: '5106 - HPP Pertamina Dex - ' + abbr }
     ],
     tanks: [
       'Tangki 1 Pertalite - ' + abbr,
       'Tangki 2 Pertalite - ' + abbr,
       'Tangki 3 Pertamax - ' + abbr,
       'Tangki 4 Bio Solar - ' + abbr,
-      'Tangki 5 Dexlite - ' + abbr
+      'Tangki 5 Dexlite - ' + abbr,
+      'Tangki 6 Pertamax Turbo - ' + abbr
     ],
     expenseAccounts: [
       '6101 - Gaji & Upah Operator - ' + abbr,
@@ -143,7 +150,10 @@ function getInitialConfig() {
     cashSources: [
       '1112 - Kas Kecil (Petty Cash) - ' + abbr,
       '1111 - Brankas (Kas Besar) - ' + abbr,
-      '1114 - Kas Non-BBM (Oli & LPG) - ' + abbr
+      '1113 - Kas Shift - Transit Setoran Operator - ' + abbr,
+      '1114 - Kas Non-BBM (Oli & LPG) - ' + abbr,
+      '1121 - Bank Operasional 1 - ' + abbr,
+      '1123 - Bank Penebusan DO Pertamina - ' + abbr
     ]
   };
 }
@@ -186,20 +196,35 @@ function savePhotoToDrive(base64Data, filename) {
 function submitShiftSale(data) {
   verifyOperatorPin(data.operator, data.pin);
 
-  const meterAwal = Number(data.meterAwal);
-  const meterAkhir = Number(data.meterAkhir);
-  if (meterAkhir < meterAwal) {
-    throw new Error('Meter Akhir tidak boleh lebih kecil dari Meter Awal.');
+  const mode = data.inputMode || 'rekap';
+  let meterAwal = 0;
+  let meterAkhir = 0;
+  let liter = 0;
+
+  if (mode === 'rekap') {
+    liter = Number(Number(data.literLangsung || 0).toFixed(3));
+    if (liter <= 0) {
+      throw new Error('Total Liter harus lebih dari 0.');
+    }
+    meterAkhir = liter;
+  } else {
+    meterAwal = Number(data.meterAwal || 0);
+    meterAkhir = Number(data.meterAkhir || 0);
+    if (meterAkhir < meterAwal) {
+      throw new Error('Meter Akhir tidak boleh lebih kecil dari Meter Awal.');
+    }
+    liter = Number((meterAkhir - meterAwal).toFixed(3));
   }
-  const liter = Number((meterAkhir - meterAwal).toFixed(3));
+
   const harga = Number(data.harga);
   const totalRp = Math.round(liter * harga);
-  const tunai = Number(data.tunai || 0);
-  const nonTunai = Number(data.nonTunai || 0);
+  const tipeBayar = data.paymentType || 'tunai';
+  const tunai = tipeBayar === 'tunai' ? totalRp : Number(data.tunai || 0);
+  const nonTunai = tipeBayar === 'piutang' ? totalRp : Number(data.nonTunai || 0);
   const selisih = (tunai + nonTunai) - totalRp;
 
   const fotoUrl = data.fotoBase64
-    ? savePhotoToDrive(data.fotoBase64, 'SHIFT_' + data.tanggal + '_' + data.nozzle + '.jpg')
+    ? savePhotoToDrive(data.fotoBase64, 'SHIFT_' + data.tanggal + '_' + (data.nozzle || 'REKAP') + '.jpg')
     : '';
 
   let erpStatus = 'QUEUED (API belum diisi)';
@@ -209,22 +234,44 @@ function submitShiftSale(data) {
   if (props.getProperty('ERPNEXT_API_KEY') && props.getProperty('ERPNEXT_API_SECRET')) {
     const abbr = props.getProperty('ERPNEXT_COMPANY_ABBR') || 'DEMO';
     const company = props.getProperty('ERPNEXT_COMPANY') || 'SPBU Demo';
-    const res = postToErpNext('/api/resource/Sales Invoice', {
+    const hppMap = {
+      'BBM-PERTALITE': '5101 - HPP Pertalite - ' + abbr,
+      'BBM-PERTAMAX': '5102 - HPP Pertamax - ' + abbr,
+      'BBM-PERTAMAX-TURBO': '5103 - HPP Pertamax Turbo - ' + abbr,
+      'BBM-BIOSOLAR': '5104 - HPP Bio Solar / Solar - ' + abbr,
+      'BBM-DEXLITE': '5105 - HPP Dexlite - ' + abbr,
+      'BBM-PERTAMINA-DEX': '5106 - HPP Pertamina Dex - ' + abbr
+    };
+    const invPayload = {
       company: company,
       customer: 'Pelanggan Umum SPBU',
       posting_date: data.tanggal,
       set_posting_time: 1,
       update_stock: 1,
-      remarks: 'Shift ' + data.shift + ' | Nozzle ' + data.nozzle + ' | Operator: ' + data.operator + (fotoUrl ? ' | Foto: ' + fotoUrl : ''),
+      remarks: 'Mode: ' + mode + ' | Pembayaran: ' + tipeBayar.toUpperCase() + ' | Shift ' + data.shift + ' | Operator: ' + data.operator + (fotoUrl ? ' | Foto: ' + fotoUrl : ''),
       items: [
         {
           item_code: data.itemCode,
           qty: liter,
           rate: harga,
-          warehouse: data.tangki
+          warehouse: data.tangki,
+          expense_account: hppMap[data.itemCode] || ('5101 - HPP Pertalite - ' + abbr)
         }
       ]
-    });
+    };
+
+    if (tipeBayar === 'tunai') {
+      invPayload.is_pos = 1;
+      invPayload.payments = [
+        {
+          mode_of_payment: 'Cash',
+          account: '1111 - Brankas (Kas Besar) - ' + abbr,
+          amount: totalRp
+        }
+      ];
+    }
+
+    const res = postToErpNext('/api/resource/Sales Invoice', invPayload);
     if (res.ok) {
       erpStatus = 'DRAFT_ERPNEXT';
       erpDoc = res.name || '';
@@ -235,7 +282,7 @@ function submitShiftSale(data) {
 
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   ss.getSheetByName(SHEET_NAMES.SHIFT).appendRow([
-    new Date(), data.tanggal, data.shift, data.operator, data.nozzle, data.itemCode, data.tangki,
+    new Date(), data.tanggal, data.shift, data.operator, data.nozzle || 'REKAP', data.itemCode, data.tangki,
     meterAwal, meterAkhir, liter, harga, totalRp, tunai, nonTunai, selisih,
     fotoUrl, erpStatus, erpDoc, data.catatan || ''
   ]);
@@ -246,8 +293,9 @@ function submitShiftSale(data) {
 function submitFuelReceipt(data) {
   verifyOperatorPin(data.operator, data.pin);
 
+  const actionType = data.receiptType || 'bongkar';
   const literDo = Number(data.literDo);
-  const literFlow = Number(data.literFlow);
+  const literFlow = actionType === 'tebus_do' ? literDo : Number(data.literFlow || literDo);
   const susut = Number((literDo - literFlow).toFixed(3));
   const hargaBeli = Number(data.hargaBeli);
   const totalBeli = Math.round(literFlow * hargaBeli);
@@ -261,20 +309,91 @@ function submitFuelReceipt(data) {
 
   const props = PropertiesService.getScriptProperties();
   if (props.getProperty('ERPNEXT_API_KEY') && props.getProperty('ERPNEXT_API_SECRET')) {
+    const abbr = props.getProperty('ERPNEXT_COMPANY_ABBR') || 'DEMO';
     const company = props.getProperty('ERPNEXT_COMPANY') || 'SPBU Demo';
-    const res = postToErpNext('/api/resource/Purchase Receipt', {
+    let res;
+
+    if (actionType === 'tebus_do') {
+      const bankAccount = data.bankAccount || ('1121 - Bank Operasional 1 - ' + abbr);
+      res = postToErpNext('/api/resource/Payment Entry', {
+        company: company,
+        payment_type: 'Pay',
+        party_type: 'Supplier',
+        party: 'PT Pertamina Patra Niaga',
+        posting_date: data.tanggal,
+        paid_from: bankAccount,
+        paid_to: '2111 - Hutang Usaha - Pertamina - ' + abbr,
+        paid_amount: totalBeli,
+        received_amount: totalBeli,
+        reference_no: data.noDo,
+        reference_date: data.tanggal,
+        remarks: 'Tebus DO (Belum Bongkar): ' + data.itemCode + ' ' + literDo + ' L @ ' + hargaBeli + ' | DO: ' + data.noDo + (fotoUrl ? ' | Foto: ' + fotoUrl : '')
+      });
+    } else {
+      res = postToErpNext('/api/resource/Purchase Receipt', {
+        company: company,
+        supplier: 'PT Pertamina Patra Niaga',
+        posting_date: data.tanggal,
+        set_posting_time: 1,
+        remarks: 'DO/LO: ' + data.noDo + ' | Nopol: ' + (data.nopol || '-') + ' | Susut: ' + susut + ' L' + (fotoUrl ? ' | Foto: ' + fotoUrl : ''),
+        items: [
+          {
+            item_code: data.itemCode,
+            qty: literFlow,
+            rate: hargaBeli,
+            warehouse: data.tangki
+          }
+        ]
+      });
+    }
+
+    if (res.ok) {
+      erpStatus = 'DRAFT_ERPNEXT';
+      erpDoc = res.name || '';
+    } else {
+      erpStatus = 'ERROR: ' + res.error;
+    }
+  }
+
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  ss.getSheetByName(SHEET_NAMES.RECEIPT).appendRow([
+    new Date(), data.tanggal, data.noDo, data.itemCode, actionType === 'tebus_do' ? 'BELUM BONGKAR (TEBUS DO)' : data.tangki,
+    literDo, literFlow, susut, hargaBeli, totalBeli,
+    data.nopol || '', data.awak || '', fotoUrl, erpStatus, erpDoc, data.catatan || ''
+  ]);
+
+  return { ok: true, susut: susut, totalBeli: totalBeli, erpStatus: erpStatus, erpDoc: erpDoc };
+}
+
+function submitCashTransfer(data) {
+  verifyOperatorPin(data.operator, data.pin);
+
+  const nominal = Number(data.nominal);
+  if (nominal <= 0) {
+    throw new Error('Nominal mutasi harus lebih dari 0.');
+  }
+  if (data.dariAkun === data.keAkun) {
+    throw new Error('Akun asal dan akun tujuan tidak boleh sama.');
+  }
+
+  const fotoUrl = data.fotoBase64
+    ? savePhotoToDrive(data.fotoBase64, 'MUTASI_' + data.tanggal + '.jpg')
+    : '';
+
+  let erpStatus = 'QUEUED (API belum diisi)';
+  let erpDoc = '';
+
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty('ERPNEXT_API_KEY') && props.getProperty('ERPNEXT_API_SECRET')) {
+    const company = props.getProperty('ERPNEXT_COMPANY') || 'SPBU Demo';
+    const res = postToErpNext('/api/resource/Journal Entry', {
       company: company,
-      supplier: 'PT Pertamina Patra Niaga',
       posting_date: data.tanggal,
-      set_posting_time: 1,
-      remarks: 'DO/LO: ' + data.noDo + ' | Nopol: ' + (data.nopol || '-') + ' | Susut: ' + susut + ' L' + (fotoUrl ? ' | Foto: ' + fotoUrl : ''),
-      items: [
-        {
-          item_code: data.itemCode,
-          qty: literFlow,
-          rate: hargaBeli,
-          warehouse: data.tangki
-        }
+      voucher_type: 'Contra Entry',
+      user_remark: data.keterangan + ' | Input: ' + data.operator + (fotoUrl ? ' | Bukti: ' + fotoUrl : ''),
+      accounts: [
+        { account: data.keAkun, debit_in_account_currency: nominal },
+        { account: data.dariAkun, credit_in_account_currency: nominal }
       ]
     });
     if (res.ok) {
@@ -286,13 +405,12 @@ function submitFuelReceipt(data) {
   }
 
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  ss.getSheetByName(SHEET_NAMES.RECEIPT).appendRow([
-    new Date(), data.tanggal, data.noDo, data.itemCode, data.tangki,
-    literDo, literFlow, susut, hargaBeli, totalBeli,
-    data.nopol || '', data.awak || '', fotoUrl, erpStatus, erpDoc, data.catatan || ''
+  ss.getSheetByName(SHEET_NAMES.TRANSFER).appendRow([
+    new Date(), data.tanggal, data.operator, data.dariAkun, data.keAkun,
+    nominal, data.keterangan, fotoUrl, erpStatus, erpDoc
   ]);
 
-  return { ok: true, susut: susut, totalBeli: totalBeli, erpStatus: erpStatus, erpDoc: erpDoc };
+  return { ok: true, nominal: nominal, erpStatus: erpStatus, erpDoc: erpDoc };
 }
 
 function submitExpense(data) {

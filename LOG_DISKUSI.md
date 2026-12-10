@@ -4,6 +4,27 @@
 
 ---
 
+## 2026-12-10 22:22 WIB — Uji Transaksi Data Nyata (01/12/2026) & Pembaruan Web Form
+- **Pihak yang Mengerjakan:** User (`email.airlangga@gmail.com`) + Antigravity
+- **Ringkasan Diskusi & Keputusan:**
+  - Memverifikasi silang sheet `TELLER` vs `LAP HARIAN` tgl `01/12/2026`: seluruh angka liter cocok 100% (Pertalite `12.974 L`, Dexlite `2.375,4 L`, Pertamax Turbo `149,2 L`, Bio Solar `3.536,7 L`, Pertamax `1.075,5 L`).
+  - Menyesuaikan Web Form (`webapp_gas/Code.gs` & `webapp_gas/Index.html`) agar sesuai alur harian bendahara:
+    - Tab **Penjualan BBM**: Mode Rekap Langsung (Total Liter) sebagai default + Mode Teller Awal–Akhir, pilihan **Tunai (Brankas)** vs **Piutang Pelanggan (Non-Tunai)**, serta harga BBM sesuai `LAP HARIAN`.
+    - Tab **Tebus DO / Bongkar**: memisahkan **Tebus DO (Bayar Bank, Belum Bongkar)** via Payment Entry Advance vs **Bongkar ke Tangki** via Purchase Receipt.
+    - Tab baru **Mutasi Kas & Bank**: untuk Setor Tunai ke Bank & Tarik Brankas ke Kas Kecil (`Kas Insidentil` digabung ke `1112 - Kas Kecil`).
+  - Menambahkan `Tangki 6 Pertamax Turbo - DEMO` & saldo awal dummy per `30/11/2026` di `SPBU Demo` (`MAT-RECO-2026-00001`, `ACC-JV-2026-00005`).
+  - Menginput & men-*submit* seluruh 6 transaksi `01/12/2026` ke `SPBU Demo`: `ACC-SINV-2026-00003` (Tunai `Rp 173.911.431`), `ACC-SINV-2026-00004` (Piutang `Rp 56.253.654`), `ACC-JV-2026-00006` (Setor Bank Mandiri `Rp 173.911.431`), `ACC-PAY-2026-00002` (Tebus DO `Rp 199.600.000`), `ACC-JV-2026-00007` (Tarik Brankas ke Kas Kecil `Rp 37.509.682`), `ACC-JV-2026-00008` (Gaji `Rp 49.479.218` + Insentif `Rp 9.832.350` ke `6605`).
+  - **Hasil Verifikasi Laporan:** Stok liter 5 tangki & saldo Brankas (`Rp 62.490.318`), Kas Kecil (`Rp 28.198.114`), serta Piutang (`Rp 56.253.654`) **cocok 100%**. Ditemukan 1 bug konfigurasi di ERPNext: HPP BBM pada `Sales Invoice` sempat masuk ke `5203 - HPP Minimarket & Barang Lain` (sudah diperbaiki di `Code.gs` dengan mengirim `expense_account` eksplisit `5101..5106`; di ERPNext Company Default COGS juga perlu disesuaikan saat setup PT Asli nanti).
+- **File yang Diubah:**
+  - `webapp_gas/Code.gs`
+  - `webapp_gas/Index.html`
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - Copy-paste kode terbaru `webapp_gas/Code.gs` dan `webapp_gas/Index.html` ke Google Apps Script lalu *Deploy -> New deployment* (atau *Manage deployments -> Edit -> New version*) agar Web Form live ikut ter-update.
+  - Siapkan **Backup & Upgrade Frappe Cloud berbayar** sebelum batas aman **18–19 Desember 2026**.
+
+---
+
 ## 2026-12-10 08:51 WIB — Setup Folder Kolaborasi Google Drive (`SPBU_ERPNext_Project`)
 - **Pihak yang Mengerjakan:** User (`email.airlangga@gmail.com`) + Antigravity
 - **Ringkasan Diskusi & Keputusan:**

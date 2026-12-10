@@ -125,9 +125,10 @@
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('shift', this)">Penjualan Shift</button>
-      <button class="tab-btn" onclick="switchTab('receipt', this)">Penerimaan BBM</button>
-      <button class="tab-btn" onclick="switchTab('expense', this)">Biaya & Kas</button>
+      <button class="tab-btn active" onclick="switchTab('shift', this)">Penjualan BBM</button>
+      <button class="tab-btn" onclick="switchTab('receipt', this)">Tebus DO / Bongkar</button>
+      <button class="tab-btn" onclick="switchTab('transfer', this)">Mutasi Kas &amp; Bank</button>
+      <button class="tab-btn" onclick="switchTab('expense', this)">Biaya &amp; Kas</button>
     </div>
 
     <div class="card">
@@ -142,16 +143,34 @@
         </div>
       </div>
 
-      <!-- TAB 1: PENJUALAN SHIFT -->
+      <!-- TAB 1: PENJUALAN BBM -->
       <form id="formShift" class="panel active" onsubmit="handleShiftSubmit(event)">
+        <div class="row">
+          <div class="field">
+            <label>Mode Input</label>
+            <select id="sMode" onchange="toggleShiftMode()">
+              <option value="rekap">Rekap Langsung (Total Liter)</option>
+              <option value="teller">Teller Awal - Akhir</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Jenis Pembayaran</label>
+            <select id="sPayType" onchange="calcShift()">
+              <option value="tunai">Tunai (Masuk Brankas)</option>
+              <option value="piutang">Piutang Pelanggan (Non-Tunai)</option>
+            </select>
+          </div>
+        </div>
+
         <div class="row">
           <div class="field">
             <label>Tanggal</label>
             <input type="date" id="sTanggal" required />
           </div>
           <div class="field">
-            <label>Shift</label>
+            <label>Shift / Keterangan</label>
             <select id="sShift">
+              <option value="Harian">Rekap Harian (All Shift)</option>
               <option value="1">Shift 1 (Pagi)</option>
               <option value="2">Shift 2 (Siang)</option>
               <option value="3">Shift 3 (Malam)</option>
@@ -161,19 +180,19 @@
 
         <div class="row">
           <div class="field">
-            <label>No. Pompa / Nozzle</label>
-            <input type="text" id="sNozzle" placeholder="Contoh: P1-N1" required />
-          </div>
-          <div class="field">
             <label>Jenis BBM</label>
             <select id="sItem" onchange="onFuelChange()"></select>
           </div>
-        </div>
-
-        <div class="row">
           <div class="field">
             <label>Tangki Sumber</label>
             <select id="sTangki"></select>
+          </div>
+        </div>
+
+        <div class="row" id="rowRekapLiter">
+          <div class="field">
+            <label>Total Liter Terjual</label>
+            <input type="number" step="0.01" id="sLiterLangsung" oninput="calcShift()" placeholder="Contoh: 12963" required />
           </div>
           <div class="field">
             <label>Harga / Liter (Rp)</label>
@@ -181,34 +200,35 @@
           </div>
         </div>
 
-        <div class="row">
-          <div class="field">
-            <label>Meter Awal (Totalisator)</label>
-            <input type="number" step="0.001" id="sMeterAwal" oninput="calcShift()" required />
+        <div id="rowTellerFields" style="display:none;">
+          <div class="row">
+            <div class="field">
+              <label>No. Pompa / Nozzle</label>
+              <input type="text" id="sNozzle" placeholder="Contoh: Pl-1" value="REKAP" />
+            </div>
+            <div class="field">
+              <label>Meter Awal (Totalisator)</label>
+              <input type="number" step="0.001" id="sMeterAwal" value="0" oninput="calcShift()" />
+            </div>
           </div>
-          <div class="field">
-            <label>Meter Akhir (Totalisator)</label>
-            <input type="number" step="0.001" id="sMeterAkhir" oninput="calcShift()" required />
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="field">
-            <label>Setoran Tunai (Rp)</label>
-            <input type="number" id="sTunai" value="0" oninput="calcShift()" />
-          </div>
-          <div class="field">
-            <label>Non-Tunai EDC / QRIS (Rp)</label>
-            <input type="number" id="sNonTunai" value="0" oninput="calcShift()" />
+          <div class="row">
+            <div class="field">
+              <label>Meter Akhir (Totalisator)</label>
+              <input type="number" step="0.001" id="sMeterAkhir" value="0" oninput="calcShift()" />
+            </div>
+            <div class="field">
+              <label>Harga / Liter (Rp)</label>
+              <input type="number" id="sHargaTeller" oninput="syncHargaFromTeller()" />
+            </div>
           </div>
         </div>
 
         <div class="summary-box" id="sSummary">
-          Liter Terjual: <strong>0 L</strong> | Total Penjualan: <strong>Rp 0</strong> | Selisih Setor: <strong>Rp 0</strong>
+          Liter Terjual: <strong>0 L</strong> | Total Penjualan: <strong>Rp 0</strong>
         </div>
 
         <div class="field">
-          <label>Foto Totalisator (Opsional Tahap 1)</label>
+          <label>Foto Bukti / Totalisator (Opsional Tahap 1)</label>
           <input type="file" id="sFoto" accept="image/*" />
         </div>
         <div class="field">
@@ -216,66 +236,79 @@
           <input type="text" id="sCatatan" placeholder="Keterangan tambahan (opsional)" />
         </div>
 
-        <button type="submit" class="btn-submit" id="btnShift">Simpan Penjualan Shift</button>
+        <button type="submit" class="btn-submit" id="btnShift">Simpan Penjualan BBM</button>
       </form>
 
-      <!-- TAB 2: PENERIMAAN BBM -->
+      <!-- TAB 2: TEBUS DO & PENERIMAAN BBM -->
       <form id="formReceipt" class="panel" onsubmit="handleReceiptSubmit(event)">
         <div class="row">
           <div class="field">
-            <label>Tanggal Bongkar</label>
+            <label>Jenis Proses</label>
+            <select id="rType" onchange="toggleReceiptType()">
+              <option value="tebus_do">Tebus DO (Bayar Bank, Belum Bongkar)</option>
+              <option value="bongkar">Bongkar ke Tangki (DO / ATG)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Tanggal</label>
             <input type="date" id="rTanggal" required />
           </div>
+        </div>
+
+        <div class="row">
           <div class="field">
             <label>Nomor DO / LO Pertamina</label>
             <input type="text" id="rNoDo" placeholder="Nomor DO/LO" required />
           </div>
+          <div class="field">
+            <label>Jenis BBM</label>
+            <select id="rItem" onchange="onReceiptFuelChange()"></select>
+          </div>
         </div>
 
         <div class="row">
-          <div class="field">
-            <label>Jenis BBM</label>
-            <select id="rItem"></select>
+          <div class="field" id="fieldRBanks">
+            <label>Bank Pembayar (Online)</label>
+            <select id="rBank"></select>
           </div>
-          <div class="field">
+          <div class="field" id="fieldRTangki" style="display:none;">
             <label>Tangki Tujuan</label>
             <select id="rTangki"></select>
           </div>
-        </div>
-
-        <div class="row">
           <div class="field">
             <label>Liter di DO / LO</label>
             <input type="number" step="0.01" id="rLiterDo" oninput="calcReceipt()" required />
           </div>
-          <div class="field">
-            <label>Liter Flowmeter Aktual</label>
-            <input type="number" step="0.01" id="rLiterFlow" oninput="calcReceipt()" required />
-          </div>
         </div>
 
         <div class="row">
+          <div class="field" id="fieldRFlow" style="display:none;">
+            <label>Liter Aktual (DO Bulat / ATG)</label>
+            <input type="number" step="0.01" id="rLiterFlow" oninput="calcReceipt()" />
+          </div>
           <div class="field">
             <label>Harga Tebus / Liter (Rp)</label>
             <input type="number" id="rHargaBeli" oninput="calcReceipt()" required />
           </div>
+        </div>
+
+        <div class="row" id="fieldRArmada" style="display:none;">
           <div class="field">
             <label>No. Polisi Mobil Tangki</label>
-            <input type="text" id="rNopol" placeholder="Contoh: B 9123 XXX" />
+            <input type="text" id="rNopol" placeholder="Contoh: L 9123 XXX" />
+          </div>
+          <div class="field">
+            <label>Awak Mobil Tangki</label>
+            <input type="text" id="rAwak" placeholder="Nama sopir / awak tangki" />
           </div>
         </div>
 
-        <div class="field">
-          <label>Awak Mobil Tangki (Sopir / Kernet)</label>
-          <input type="text" id="rAwak" placeholder="Nama sopir / awak tangki" />
-        </div>
-
         <div class="summary-box" id="rSummary">
-          Susut Pengiriman: <strong>0 L</strong> | Estimasi Nilai Masuk: <strong>Rp 0</strong>
+          Total Tebus DO: <strong>Rp 0</strong>
         </div>
 
         <div class="field">
-          <label>Foto DO / Flowmeter (Opsional Tahap 1)</label>
+          <label>Foto Bukti Transfer / DO (Opsional Tahap 1)</label>
           <input type="file" id="rFoto" accept="image/*" />
         </div>
         <div class="field">
@@ -283,7 +316,44 @@
           <input type="text" id="rCatatan" />
         </div>
 
-        <button type="submit" class="btn-submit" id="btnReceipt">Simpan Penerimaan BBM</button>
+        <button type="submit" class="btn-submit" id="btnReceipt">Simpan Tebus DO / Penerimaan</button>
+      </form>
+
+      <!-- TAB 3: MUTASI KAS & BANK -->
+      <form id="formTransfer" class="panel" onsubmit="handleTransferSubmit(event)">
+        <div class="row">
+          <div class="field">
+            <label>Tanggal</label>
+            <input type="date" id="tTanggal" required />
+          </div>
+          <div class="field">
+            <label>Nominal (Rp)</label>
+            <input type="number" id="tNominal" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label>Dari Akun (Sumber Dana)</label>
+            <select id="tDari"></select>
+          </div>
+          <div class="field">
+            <label>Ke Akun (Tujuan Dana)</label>
+            <select id="tKe"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Keterangan Mutasi</label>
+          <input type="text" id="tKet" placeholder="Contoh: Setor Tunai ke Bank Mandiri / Tarik Brankas ke Kas Kecil" required />
+        </div>
+
+        <div class="field">
+          <label>Foto Bukti Setor / Transfer (Opsional)</label>
+          <input type="file" id="tFoto" accept="image/*" />
+        </div>
+
+        <button type="submit" class="btn-submit" id="btnTransfer">Simpan Mutasi Kas / Bank</button>
       </form>
 
       <!-- TAB 3: BIAYA OPERASIONAL & KAS KECIL -->
@@ -332,7 +402,7 @@
 
     window.onload = function () {
       const today = new Date().toISOString().slice(0, 10);
-      ['sTanggal', 'rTanggal', 'eTanggal'].forEach((id) => { document.getElementById(id).value = today; });
+      ['sTanggal', 'rTanggal', 'tTanggal', 'eTanggal'].forEach((id) => { document.getElementById(id).value = today; });
       google.script.run.withSuccessHandler(initForm).withFailureHandler(showErr).getInitialConfig();
     };
 
@@ -350,10 +420,17 @@
       fillSelect('sTangki', tankOpts);
       fillSelect('rTangki', tankOpts);
 
+      const cashOpts = cfg.cashSources.map((c) => ({ value: c, text: c }));
       fillSelect('eAkun', cfg.expenseAccounts.map((a) => ({ value: a, text: a })));
-      fillSelect('eSumber', cfg.cashSources.map((c) => ({ value: c, text: c })));
+      fillSelect('eSumber', cashOpts);
+      fillSelect('tDari', cashOpts);
+      fillSelect('tKe', cashOpts);
+      fillSelect('rBank', cashOpts.filter((c) => c.value.includes('Bank')));
 
       onFuelChange();
+      onReceiptFuelChange();
+      toggleShiftMode();
+      toggleReceiptType();
     }
 
     function fillSelect(id, items) {
@@ -371,41 +448,85 @@
       document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
-      const map = { shift: 'formShift', receipt: 'formReceipt', expense: 'formExpense' };
+      const map = { shift: 'formShift', receipt: 'formReceipt', transfer: 'formTransfer', expense: 'formExpense' };
       document.getElementById(map[name]).classList.add('active');
       document.getElementById('statusAlert').className = 'alert';
+    }
+
+    function toggleShiftMode() {
+      const mode = document.getElementById('sMode').value;
+      const isRekap = mode === 'rekap';
+      document.getElementById('rowRekapLiter').style.display = isRekap ? 'grid' : 'none';
+      document.getElementById('rowTellerFields').style.display = isRekap ? 'none' : 'block';
+      document.getElementById('sLiterLangsung').required = isRekap;
+      calcShift();
+    }
+
+    function syncHargaFromTeller() {
+      document.getElementById('sHarga').value = document.getElementById('sHargaTeller').value;
+      calcShift();
     }
 
     function onFuelChange() {
       if (!APP_CFG) return;
       const code = document.getElementById('sItem').value;
       const found = APP_CFG.fuelItems.find((f) => f.code === code);
-      if (found) document.getElementById('sHarga').value = found.price;
+      if (found) {
+        document.getElementById('sHarga').value = found.price;
+        document.getElementById('sHargaTeller').value = found.price;
+        if (found.defaultTank) document.getElementById('sTangki').value = found.defaultTank;
+      }
       calcShift();
     }
 
+    function onReceiptFuelChange() {
+      if (!APP_CFG) return;
+      const code = document.getElementById('rItem').value;
+      const found = APP_CFG.fuelItems.find((f) => f.code === code);
+      if (found) {
+        document.getElementById('rHargaBeli').value = found.buyPrice || '';
+        if (found.defaultTank) document.getElementById('rTangki').value = found.defaultTank;
+      }
+      calcReceipt();
+    }
+
+    function toggleReceiptType() {
+      const isTebus = document.getElementById('rType').value === 'tebus_do';
+      document.getElementById('fieldRBanks').style.display = isTebus ? 'block' : 'none';
+      document.getElementById('fieldRTangki').style.display = isTebus ? 'none' : 'block';
+      document.getElementById('fieldRFlow').style.display = isTebus ? 'none' : 'block';
+      document.getElementById('fieldRArmada').style.display = isTebus ? 'none' : 'grid';
+      calcReceipt();
+    }
+
     function calcShift() {
-      const a = Number(document.getElementById('sMeterAwal').value || 0);
-      const b = Number(document.getElementById('sMeterAkhir').value || 0);
+      const mode = document.getElementById('sMode').value;
       const h = Number(document.getElementById('sHarga').value || 0);
-      const t = Number(document.getElementById('sTunai').value || 0);
-      const nt = Number(document.getElementById('sNonTunai').value || 0);
-      const liter = Math.max(0, b - a);
+      let liter = 0;
+      if (mode === 'rekap') {
+        liter = Number(document.getElementById('sLiterLangsung').value || 0);
+      } else {
+        const a = Number(document.getElementById('sMeterAwal').value || 0);
+        const b = Number(document.getElementById('sMeterAkhir').value || 0);
+        liter = Math.max(0, b - a);
+      }
       const total = Math.round(liter * h);
-      const selisih = (t + nt) - total;
+      const payLabel = document.getElementById('sPayType').value === 'tunai' ? 'Tunai (Brankas)' : 'Piutang Pelanggan';
       document.getElementById('sSummary').innerHTML =
         'Liter Terjual: <strong>' + liter.toFixed(2) + ' L</strong> | Total Penjualan: <strong>Rp ' +
-        fmt(total) + '</strong> | Selisih Setor: <strong>Rp ' + fmt(selisih) + '</strong>';
+        fmt(total) + '</strong> | Masuk: <strong>' + payLabel + '</strong>';
     }
 
     function calcReceipt() {
+      const isTebus = document.getElementById('rType').value === 'tebus_do';
       const doL = Number(document.getElementById('rLiterDo').value || 0);
-      const fl = Number(document.getElementById('rLiterFlow').value || 0);
+      const fl = isTebus ? doL : Number(document.getElementById('rLiterFlow').value || doL);
       const hb = Number(document.getElementById('rHargaBeli').value || 0);
       const susut = doL - fl;
       const total = Math.round(fl * hb);
-      document.getElementById('rSummary').innerHTML =
-        'Susut Pengiriman: <strong>' + susut.toFixed(2) + ' L</strong> | Nilai Masuk: <strong>Rp ' + fmt(total) + '</strong>';
+      document.getElementById('rSummary').innerHTML = isTebus
+        ? 'Total Tebus DO (Uang Muka): <strong>Rp ' + fmt(total) + '</strong>'
+        : 'Susut Pengiriman: <strong>' + susut.toFixed(2) + ' L</strong> | Nilai Masuk: <strong>Rp ' + fmt(total) + '</strong>';
     }
 
     function readFileBase64(inputId) {
@@ -427,16 +548,17 @@
         const payload = {
           operator: document.getElementById('globalOperator').value,
           pin: document.getElementById('globalPin').value,
+          inputMode: document.getElementById('sMode').value,
+          paymentType: document.getElementById('sPayType').value,
           tanggal: document.getElementById('sTanggal').value,
           shift: document.getElementById('sShift').value,
           nozzle: document.getElementById('sNozzle').value,
           itemCode: document.getElementById('sItem').value,
           tangki: document.getElementById('sTangki').value,
           harga: document.getElementById('sHarga').value,
+          literLangsung: document.getElementById('sLiterLangsung').value,
           meterAwal: document.getElementById('sMeterAwal').value,
           meterAkhir: document.getElementById('sMeterAkhir').value,
-          tunai: document.getElementById('sTunai').value,
-          nonTunai: document.getElementById('sNonTunai').value,
           catatan: document.getElementById('sCatatan').value,
           fotoBase64: foto
         };
@@ -463,12 +585,14 @@
         const payload = {
           operator: document.getElementById('globalOperator').value,
           pin: document.getElementById('globalPin').value,
+          receiptType: document.getElementById('rType').value,
           tanggal: document.getElementById('rTanggal').value,
           noDo: document.getElementById('rNoDo').value,
           itemCode: document.getElementById('rItem').value,
+          bankAccount: document.getElementById('rBank').value,
           tangki: document.getElementById('rTangki').value,
           literDo: document.getElementById('rLiterDo').value,
-          literFlow: document.getElementById('rLiterFlow').value,
+          literFlow: document.getElementById('rLiterFlow').value || document.getElementById('rLiterDo').value,
           hargaBeli: document.getElementById('rHargaBeli').value,
           nopol: document.getElementById('rNopol').value,
           awak: document.getElementById('rAwak').value,
@@ -478,11 +602,43 @@
         google.script.run
           .withSuccessHandler((res) => {
             btn.disabled = false;
-            showOk('Penerimaan BBM tersimpan (Susut: ' + res.susut + ' L). Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
+            showOk('Transaksi BBM tersimpan (Rp ' + fmt(res.totalBeli) + '). Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
             document.getElementById('formReceipt').reset();
+            onReceiptFuelChange();
+            toggleReceiptType();
           })
           .withFailureHandler((err) => { btn.disabled = false; showErr(err); })
           .submitFuelReceipt(payload);
+      } catch (err) {
+        btn.disabled = false;
+        showErr(err);
+      }
+    }
+
+    async function handleTransferSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnTransfer');
+      btn.disabled = true;
+      try {
+        const foto = await readFileBase64('tFoto');
+        const payload = {
+          operator: document.getElementById('globalOperator').value,
+          pin: document.getElementById('globalPin').value,
+          tanggal: document.getElementById('tTanggal').value,
+          nominal: document.getElementById('tNominal').value,
+          dariAkun: document.getElementById('tDari').value,
+          keAkun: document.getElementById('tKe').value,
+          keterangan: document.getElementById('tKet').value,
+          fotoBase64: foto
+        };
+        google.script.run
+          .withSuccessHandler((res) => {
+            btn.disabled = false;
+            showOk('Mutasi Rp ' + fmt(res.nominal) + ' tersimpan. Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
+            document.getElementById('formTransfer').reset();
+          })
+          .withFailureHandler((err) => { btn.disabled = false; showErr(err); })
+          .submitCashTransfer(payload);
       } catch (err) {
         btn.disabled = false;
         showErr(err);
