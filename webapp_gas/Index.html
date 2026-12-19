@@ -242,6 +242,30 @@
     }
     .btn-confirm:hover { background: #15803d; }
     .btn-confirm:disabled { opacity: 0.6; cursor: not-allowed; }
+    .report-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .report-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .report-card .rc-label { font-size: 0.78rem; color: #64748b; font-weight: 600; }
+    .report-card .rc-val { font-size: 0.98rem; font-weight: 700; color: #0f172a; margin-top: 3px; }
+    .report-table-wrap { overflow-x: auto; margin-top: 10px; }
+    .report-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .report-table th, .report-table td { border: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; }
+    .report-table th { background: #eff6ff; color: #1e3a8a; }
+    .report-table td.num, .report-table th.num { text-align: right; white-space: nowrap; }
+    @media print {
+      .tabs, .common-auth, .no-print, .alert { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card { box-shadow: none; border: none; padding: 0; }
+    }
   </style>
 </head>
 <body>
@@ -253,9 +277,11 @@
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('shift', this)">1. Penjualan BBM</button>
-      <button class="tab-btn" onclick="switchTab('receipt', this)">2. Pembelian / Tebus DO</button>
-      <button class="tab-btn" onclick="switchTab('transfer', this)">3. Mutasi Kas &amp; Bank</button>
-      <button class="tab-btn" onclick="switchTab('expense', this)">4. Biaya &amp; Kas</button>
+      <button class="tab-btn" onclick="switchTab('nonbbm', this)">2. Penjualan Oli / Non-BBM</button>
+      <button class="tab-btn" onclick="switchTab('receipt', this)">3. Pembelian / Tebus DO</button>
+      <button class="tab-btn" onclick="switchTab('transfer', this)">4. Mutasi Kas &amp; Bank</button>
+      <button class="tab-btn" onclick="switchTab('expense', this)">5. Biaya &amp; Kas</button>
+      <button class="tab-btn" onclick="switchTab('report', this)">6. Rekap Laporan</button>
     </div>
 
     <div class="card">
@@ -317,7 +343,58 @@
         <button type="submit" class="btn-submit" id="btnShift">Simpan Penjualan BBM</button>
       </form>
 
-      <!-- TAB 2: PEMBELIAN / TEBUS DO & BONGKAR -->
+      <!-- TAB 2: PENJUALAN OLI / NON-BBM -->
+      <form id="formNonBbm" class="panel" onsubmit="handleNonBbmSubmit(event)">
+        <div class="row">
+          <div class="field">
+            <label>Tanggal Transaksi</label>
+            <input type="date" id="nTanggal" required />
+          </div>
+          <div class="field">
+            <label>Jenis Pembayaran</label>
+            <select id="nPayType" onchange="toggleNonBbmCash()">
+              <option value="tunai">Tunai (Masuk Kas Non-BBM / Brankas)</option>
+              <option value="piutang">Non-Tunai (Piutang Pelanggan)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" id="nCashWrap">
+          <label>Masuk ke Akun Kas</label>
+          <select id="nCashAcc"></select>
+        </div>
+
+        <table class="fuel-table">
+          <thead>
+            <tr>
+              <th>Produk Oli / Non-BBM</th>
+              <th style="width:110px">Qty (Unit)</th>
+              <th style="width:130px">Harga / Unit (Rp)</th>
+              <th style="text-align:right;width:135px">Total (Rp)</th>
+            </tr>
+          </thead>
+          <tbody id="nRows"></tbody>
+        </table>
+
+        <div class="summary-box" id="nSummary">
+          Total Qty: <strong>0 Unit</strong> | Total Penjualan Oli/Non-BBM: <strong>Rp 0,00</strong>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label>Catatan (Opsional)</label>
+            <input type="text" id="nCatatan" placeholder="Contoh: Penjualan Oli Mesran &amp; Bright Gas" />
+          </div>
+          <div class="field">
+            <label>Foto Bukti (Opsional)</label>
+            <input type="file" id="nFoto" accept="image/*" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btnNonBbm">Simpan Penjualan Oli / Non-BBM</button>
+      </form>
+
+      <!-- TAB 3: PEMBELIAN / TEBUS DO & BONGKAR -->
       <form id="formReceipt" class="panel" onsubmit="handleReceiptSubmit(event)">
         <div class="row">
           <div class="field">
@@ -350,9 +427,10 @@
             <thead>
               <tr>
                 <th>Jenis BBM</th>
-                <th style="width:130px">Liter DO</th>
-                <th style="width:125px">Harga Beli / L (Rp)</th>
-                <th style="text-align:right;width:130px">Total (Rp)</th>
+                <th style="width:100px">Liter DO</th>
+                <th style="width:110px">Harga Beli / L (Rp)</th>
+                <th style="width:115px">PPh 22 (Rp)</th>
+                <th style="text-align:right;width:125px">Total Tebus (Rp)</th>
               </tr>
             </thead>
             <tbody id="rFuelRows"></tbody>
@@ -493,6 +571,40 @@
         <button type="submit" class="btn-submit" id="btnExpense">Simpan Biaya Operasional</button>
       </form>
 
+      <!-- TAB 6: REKAP LAPORAN ENTRY BENDAHARA -->
+      <div id="panelReport" class="panel">
+        <div class="row no-print">
+          <div class="field">
+            <label>Dari Tanggal</label>
+            <input type="date" id="repStart" />
+          </div>
+          <div class="field">
+            <label>Sampai Tanggal</label>
+            <input type="date" id="repEnd" />
+          </div>
+        </div>
+        <div class="row no-print">
+          <div class="field">
+            <label>Filter Jenis Transaksi</label>
+            <select id="repType">
+              <option value="all">Semua Transaksi</option>
+              <option value="shift">1. Penjualan BBM</option>
+              <option value="non_bbm">2. Penjualan Oli / Non-BBM</option>
+              <option value="receipt">3. Pembelian / Tebus DO</option>
+              <option value="transfer">4. Mutasi Kas &amp; Bank</option>
+              <option value="expense">5. Biaya &amp; Kas</option>
+            </select>
+          </div>
+          <div class="field" style="display:flex;align-items:flex-end;gap:8px;">
+            <button type="button" class="btn-submit" id="btnLoadReport" onclick="loadEntryReport()">Tampilkan Rekap</button>
+            <button type="button" class="btn-cancel" style="flex:0.6;padding:13px;" onclick="window.print()">Cetak</button>
+          </div>
+        </div>
+        <div id="reportOutput">
+          <div class="summary-box">Masukkan PIN di atas, pilih rentang tanggal, lalu klik <strong>Tampilkan Rekap</strong>.</div>
+        </div>
+      </div>
+
       <div id="statusAlert" class="alert"></div>
     </div>
   </div>
@@ -513,11 +625,18 @@
 
   <script>
     let APP_CFG = null;
+    const round2 = (n) => Math.round((Number(n || 0) + Number.EPSILON) * 100) / 100;
     const fmt = (n) => new Intl.NumberFormat('id-ID').format(Math.round(n || 0));
+    const fmtRp = (n) => new Intl.NumberFormat('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(n || 0));
 
     window.onload = function () {
       const today = new Date().toISOString().slice(0, 10);
-      ['sTanggal', 'rTanggal', 'tTanggal', 'eTanggal'].forEach((id) => { document.getElementById(id).value = today; });
+      const monthStart = today.slice(0, 8) + '01';
+      ['sTanggal', 'nTanggal', 'rTanggal', 'tTanggal', 'eTanggal', 'repEnd'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = today;
+      });
+      if (document.getElementById('repStart')) document.getElementById('repStart').value = monthStart;
       google.script.run.withSuccessHandler(initForm).withFailureHandler(showErr).getInitialConfig();
     };
 
@@ -533,12 +652,16 @@
       const cashOpts = cfg.cashSources.map((c) => ({ value: c, text: c }));
       fillSelect('eAkun', cfg.expenseAccounts.map((a) => ({ value: a, text: a })));
       fillSelect('eSumber', cashOpts);
+      fillSelect('nCashAcc', cashOpts);
+      const nonBbmCash = cashOpts.find((c) => c.value.includes('1114'));
+      if (nonBbmCash) document.getElementById('nCashAcc').value = nonBbmCash.value;
       fillSelect('tDari', cashOpts);
       fillSelect('tKe', cashOpts);
       const bankOpts = cashOpts.filter((c) => c.value.includes('Bank'));
       fillSelect('rBank', bankOpts.length ? bankOpts : cashOpts);
 
       buildShiftTable();
+      buildNonBbmTable();
       buildReceiptTable();
       onReceiptFuelChange();
       toggleReceiptType();
@@ -587,18 +710,58 @@
           <td class="fuel-name">${f.label}</td>
           <td><input type="number" step="0.01" min="0" id="rQty_${idx}" data-code="${f.code}" placeholder="0" oninput="calcReceipt()" /></td>
           <td><input type="number" min="0" id="rBuy_${idx}" value="${f.buyPrice || 0}" oninput="calcReceipt()" /></td>
-          <td class="sub-rp" id="rSub_${idx}">Rp 0</td>
+          <td><input type="number" step="0.01" min="0" id="rPph_${idx}" placeholder="0" oninput="calcReceipt()" /></td>
+          <td class="sub-rp" id="rSub_${idx}">Rp 0,00</td>
         `;
         tbody.appendChild(tr);
       });
       calcReceipt();
     }
 
+    function buildNonBbmTable() {
+      const tbody = document.getElementById('nRows');
+      tbody.innerHTML = '';
+      const items = APP_CFG.nonBbmItems || [];
+      items.forEach((it, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="fuel-name">${it.label}</td>
+          <td><input type="number" step="1" min="0" id="nQty_${idx}" data-code="${it.code}" placeholder="0" oninput="calcNonBbmTable()" /></td>
+          <td><input type="number" step="0.01" min="0" id="nPrice_${idx}" value="${it.price || 0}" oninput="calcNonBbmTable()" /></td>
+          <td class="sub-rp" id="nSub_${idx}">Rp 0,00</td>
+        `;
+        tbody.appendChild(tr);
+      });
+      calcNonBbmTable();
+    }
+
+    function toggleNonBbmCash() {
+      const isTunai = document.getElementById('nPayType').value === 'tunai';
+      document.getElementById('nCashWrap').style.display = isTunai ? 'block' : 'none';
+    }
+
+    function calcNonBbmTable() {
+      if (!APP_CFG) return;
+      const items = APP_CFG.nonBbmItems || [];
+      let totalQty = 0;
+      let totalRp = 0;
+      items.forEach((it, i) => {
+        const q = Number(document.getElementById('nQty_' + i).value || 0);
+        const p = Number(document.getElementById('nPrice_' + i).value || 0);
+        const sub = round2(q * p);
+        totalQty += q;
+        totalRp = round2(totalRp + sub);
+        document.getElementById('nSub_' + i).textContent = 'Rp ' + fmtRp(sub);
+      });
+      document.getElementById('nSummary').innerHTML =
+        'Total Qty: <strong>' + fmt(totalQty) + ' Unit</strong> | Total Penjualan Oli/Non-BBM: <strong>Rp ' + fmtRp(totalRp) + '</strong>';
+    }
+
     function switchTab(name, btn) {
       document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
-      const map = { shift: 'formShift', receipt: 'formReceipt', transfer: 'formTransfer', expense: 'formExpense' };
+      const map = { shift: 'formShift', nonbbm: 'formNonBbm', receipt: 'formReceipt', transfer: 'formTransfer', expense: 'formExpense', report: 'panelReport' };
       document.getElementById(map[name]).classList.add('active');
       document.getElementById('statusAlert').className = 'alert';
     }
@@ -611,15 +774,15 @@
       for (let i = 0; i < count; i++) {
         const q = Number(document.getElementById('sQty_' + i).value || 0);
         const p = Number(document.getElementById('sPrice_' + i).value || 0);
-        const sub = Math.round(q * p);
+        const sub = round2(q * p);
         totalL += q;
-        totalRp += sub;
-        document.getElementById('sSub_' + i).textContent = 'Rp ' + fmt(sub);
+        totalRp = round2(totalRp + sub);
+        document.getElementById('sSub_' + i).textContent = 'Rp ' + fmtRp(sub);
       }
       const payLabel = document.getElementById('sPayType').value === 'tunai' ? 'Tunai (Brankas)' : 'Piutang Pelanggan';
       document.getElementById('sSummary').innerHTML =
         'Total Liter: <strong>' + totalL.toFixed(2) + ' L</strong> | Total Penjualan: <strong>Rp ' +
-        fmt(totalRp) + '</strong> | Masuk: <strong>' + payLabel + '</strong>';
+        fmtRp(totalRp) + '</strong> | Masuk: <strong>' + payLabel + '</strong>';
     }
 
     function onReceiptFuelChange() {
@@ -647,17 +810,21 @@
       if (isTebus) {
         let totalL = 0;
         let totalRp = 0;
+        let totalPph = 0;
         const count = Math.min(5, APP_CFG.fuelItems.length);
         for (let i = 0; i < count; i++) {
           const q = Number(document.getElementById('rQty_' + i).value || 0);
           const p = Number(document.getElementById('rBuy_' + i).value || 0);
-          const sub = Math.round(q * p);
+          const pph = Number(document.getElementById('rPph_' + i).value || 0);
+          const sub = round2(q * p);
           totalL += q;
-          totalRp += sub;
-          document.getElementById('rSub_' + i).textContent = 'Rp ' + fmt(sub);
+          totalRp = round2(totalRp + sub);
+          totalPph = round2(totalPph + pph);
+          document.getElementById('rSub_' + i).textContent = 'Rp ' + fmtRp(sub);
         }
         document.getElementById('rSummary').innerHTML =
-          'Total Liter DO: <strong>' + totalL.toFixed(0) + ' L</strong> | Total Tebus DO: <strong>Rp ' + fmt(totalRp) + '</strong>';
+          'Total Liter DO: <strong>' + totalL.toFixed(0) + ' L</strong> | Tebus DO: <strong>Rp ' + fmtRp(totalRp) +
+          '</strong> | PPh 22: <strong>Rp ' + fmtRp(totalPph) + '</strong> | Total Bayar: <strong>Rp ' + fmtRp(round2(totalRp + totalPph)) + '</strong>';
       } else {
         const doL = Number(document.getElementById('rLiterDo').value || 0);
         const fl = Number(document.getElementById('rLiterFlow').value || doL);
@@ -753,9 +920,9 @@
           const label = APP_CFG.fuelItems[i].label;
           const harga = Number(document.getElementById('sPrice_' + i).value || 0);
           const tangki = document.getElementById('sTank_' + i).value;
-          const sub = Math.round(q * harga);
+          const sub = round2(q * harga);
           totalLiter += q;
-          totalRp += sub;
+          totalRp = round2(totalRp + sub);
           items.push({ itemCode: code, liter: q, harga: harga, tangki: tangki });
           summaryRows.push({ label, tangki, liter: q, harga, sub });
         }
@@ -775,7 +942,7 @@
 
       const rowsHtml = summaryRows.map((r) =>
         `<tr><td>${escapeHtml(r.label)}<br><small style="color:#64748b">${escapeHtml(r.tangki)}</small></td>` +
-        `<td class="num">${fmt(r.liter)} L</td><td class="num">Rp ${fmt(r.harga)}</td><td class="num">Rp ${fmt(r.sub)}</td></tr>`
+        `<td class="num">${r.liter.toFixed(2)} L</td><td class="num">Rp ${fmtRp(r.harga)}</td><td class="num">Rp ${fmtRp(r.sub)}</td></tr>`
       ).join('');
 
       const htmlBody = `
@@ -790,7 +957,7 @@
           <thead><tr><th>BBM / Tangki</th><th class="num">Liter</th><th class="num">Harga</th><th class="num">Subtotal</th></tr></thead>
           <tbody>${rowsHtml}</tbody>
         </table>
-        <div class="modal-total"><span>Total (${fmt(totalLiter)} L)</span><span>Rp ${fmt(totalRp)}</span></div>
+        <div class="modal-total"><span>Total (${totalLiter.toFixed(2)} L)</span><span>Rp ${fmtRp(totalRp)}</span></div>
       `;
 
       openConfirmModal('Konfirmasi Simpan Penjualan BBM', htmlBody, (doneModal) => {
@@ -799,7 +966,7 @@
           .withSuccessHandler((res) => {
             btn.disabled = false;
             doneModal();
-            showOk('Penjualan tersimpan (' + res.itemCount + ' item, ' + res.liter + ' L, Rp ' + fmt(res.totalRp) + '). Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
+            showOk('Penjualan tersimpan (' + res.itemCount + ' item, ' + res.liter + ' L, Rp ' + fmtRp(res.totalRp) + '). Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
             for (let i = 0; i < count; i++) { document.getElementById('sQty_' + i).value = ''; }
             document.getElementById('sCatatan').value = '';
             document.getElementById('sFoto').value = '';
@@ -831,6 +998,7 @@
 
       let detailHtml = '';
       let totalRp = 0;
+      let totalPph = 0;
 
       if (isTebus) {
         const items = [];
@@ -841,10 +1009,12 @@
           const q = Number(elQty.value || 0);
           if (q > 0) {
             const hargaBeli = Number(document.getElementById('rBuy_' + i).value || 0);
-            const sub = Math.round(q * hargaBeli);
-            totalRp += sub;
-            items.push({ itemCode: elQty.getAttribute('data-code'), literDo: q, hargaBeli });
-            rows.push({ label: APP_CFG.fuelItems[i].label, q, hargaBeli, sub });
+            const pph22 = round2(document.getElementById('rPph_' + i).value || 0);
+            const sub = round2(q * hargaBeli);
+            totalRp = round2(totalRp + sub);
+            totalPph = round2(totalPph + pph22);
+            items.push({ itemCode: elQty.getAttribute('data-code'), literDo: q, hargaBeli, pph22 });
+            rows.push({ label: APP_CFG.fuelItems[i].label, q, hargaBeli, pph22, sub });
           }
         }
         if (!items.length) { showErr('Isi minimal 1 jenis BBM dengan liter DO > 0.'); return; }
@@ -855,8 +1025,8 @@
             <div class="k">Bank Pembayar</div><div class="v">${escapeHtml(bankAccount)}</div>
           </div>
           <table class="confirm-table">
-            <thead><tr><th>Jenis BBM</th><th class="num">Liter DO</th><th class="num">Harga Tebus</th><th class="num">Subtotal</th></tr></thead>
-            <tbody>${rows.map((r) => `<tr><td>${escapeHtml(r.label)}</td><td class="num">${fmt(r.q)} L</td><td class="num">Rp ${fmt(r.hargaBeli)}</td><td class="num">Rp ${fmt(r.sub)}</td></tr>`).join('')}</tbody>
+            <thead><tr><th>Jenis BBM</th><th class="num">Liter DO</th><th class="num">Harga</th><th class="num">PPh 22</th><th class="num">Subtotal</th></tr></thead>
+            <tbody>${rows.map((r) => `<tr><td>${escapeHtml(r.label)}</td><td class="num">${fmt(r.q)} L</td><td class="num">Rp ${fmtRp(r.hargaBeli)}</td><td class="num">Rp ${fmtRp(r.pph22)}</td><td class="num">Rp ${fmtRp(r.sub)}</td></tr>`).join('')}</tbody>
           </table>
         `;
       } else {
@@ -898,7 +1068,7 @@
           <div class="k">Lampiran Foto</div><div class="v">${foto ? 'Ada' : 'Tidak ada'}</div>
         </div>
         ${detailHtml}
-        <div class="modal-total"><span>Total Nilai</span><span>Rp ${fmt(totalRp)}</span></div>
+        <div class="modal-total"><span>Total Nilai${totalPph > 0 ? ' (+ PPh 22 Rp ' + fmtRp(totalPph) + ')' : ''}</span><span>Rp ${fmtRp(round2(totalRp + totalPph))}</span></div>
       `;
 
       openConfirmModal('Konfirmasi Simpan Pembelian / Tebus DO', htmlBody, (doneModal) => {
@@ -907,10 +1077,13 @@
           .withSuccessHandler((res) => {
             btn.disabled = false;
             doneModal();
-            showOk('Transaksi BBM tersimpan (Rp ' + fmt(res.totalBeli) + '). Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
+            showOk('Transaksi BBM tersimpan (Rp ' + fmtRp(res.totalBeli) + (res.totalPph > 0 ? ', PPh 22: Rp ' + fmtRp(res.totalPph) : '') + '). Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
             if (isTebus) {
               const count = Math.min(5, APP_CFG.fuelItems.length);
-              for (let i = 0; i < count; i++) { document.getElementById('rQty_' + i).value = ''; }
+              for (let i = 0; i < count; i++) {
+                document.getElementById('rQty_' + i).value = '';
+                document.getElementById('rPph_' + i).value = '';
+              }
             } else {
               document.getElementById('rLiterDo').value = '';
               document.getElementById('rLiterFlow').value = '';
@@ -1016,6 +1189,137 @@
           .withFailureHandler((err) => { btn.disabled = false; doneModal(); showErr(err); })
           .submitExpense(payload);
       });
+    }
+
+    async function handleNonBbmSubmit(e) {
+      e.preventDefault();
+      const operator = document.getElementById('globalOperator').value;
+      const pin = document.getElementById('globalPin').value.trim();
+      if (!pin) { showErr('PIN Operator wajib diisi.'); return; }
+
+      const cfgItems = APP_CFG.nonBbmItems || [];
+      const items = [];
+      const summaryRows = [];
+      let totalQty = 0;
+      let totalRp = 0;
+      cfgItems.forEach((it, i) => {
+        const q = Number(document.getElementById('nQty_' + i).value || 0);
+        if (q > 0) {
+          const harga = Number(document.getElementById('nPrice_' + i).value || 0);
+          const sub = round2(q * harga);
+          totalQty += q;
+          totalRp = round2(totalRp + sub);
+          items.push({ itemCode: it.code, qty: q, harga: harga, warehouse: it.defaultWarehouse });
+          summaryRows.push({ label: it.label, qty: q, harga, sub });
+        }
+      });
+      if (!items.length) { showErr('Isi minimal 1 produk Oli / Non-BBM dengan Qty > 0.'); return; }
+
+      const btn = document.getElementById('btnNonBbm');
+      const foto = await readFileBase64('nFoto');
+      const tanggal = document.getElementById('nTanggal').value;
+      const payType = document.getElementById('nPayType').value;
+      const cashAccount = document.getElementById('nCashAcc').value;
+      const catatan = document.getElementById('nCatatan').value;
+
+      const payload = { operator, pin, tanggal, paymentType: payType, cashAccount, items, catatan, fotoBase64: foto };
+      const rowsHtml = summaryRows.map((r) =>
+        `<tr><td>${escapeHtml(r.label)}</td><td class="num">${fmt(r.qty)} Unit</td><td class="num">Rp ${fmtRp(r.harga)}</td><td class="num">Rp ${fmtRp(r.sub)}</td></tr>`
+      ).join('');
+      const htmlBody = `
+        <div class="confirm-kv">
+          <div class="k">Petugas</div><div class="v">${escapeHtml(operator)}</div>
+          <div class="k">Tanggal</div><div class="v">${escapeHtml(tanggal)}</div>
+          <div class="k">Pembayaran</div><div class="v">${payType === 'piutang' ? 'Piutang Pelanggan' : escapeHtml(cashAccount)}</div>
+          <div class="k">Catatan</div><div class="v">${escapeHtml(catatan || '-')}</div>
+          <div class="k">Lampiran Foto</div><div class="v">${foto ? 'Ada' : 'Tidak ada'}</div>
+        </div>
+        <table class="confirm-table">
+          <thead><tr><th>Produk</th><th class="num">Qty</th><th class="num">Harga</th><th class="num">Subtotal</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <div class="modal-total"><span>Total (${fmt(totalQty)} Unit)</span><span>Rp ${fmtRp(totalRp)}</span></div>
+      `;
+
+      openConfirmModal('Konfirmasi Simpan Penjualan Oli / Non-BBM', htmlBody, (doneModal) => {
+        btn.disabled = true;
+        google.script.run
+          .withSuccessHandler((res) => {
+            btn.disabled = false;
+            doneModal();
+            showOk('Penjualan Oli/Non-BBM tersimpan (' + res.totalQty + ' Unit, Rp ' + fmtRp(res.totalRp) + '). Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
+            cfgItems.forEach((_, i) => { document.getElementById('nQty_' + i).value = ''; });
+            document.getElementById('nCatatan').value = '';
+            document.getElementById('nFoto').value = '';
+            calcNonBbmTable();
+          })
+          .withFailureHandler((err) => { btn.disabled = false; doneModal(); showErr(err); })
+          .submitNonBbmSale(payload);
+      });
+    }
+
+    function loadEntryReport() {
+      const operator = document.getElementById('globalOperator').value;
+      const pin = document.getElementById('globalPin').value.trim();
+      if (!pin) { showErr('Masukkan PIN Operator di atas untuk membuka Rekap Laporan.'); return; }
+
+      const startDate = document.getElementById('repStart').value;
+      const endDate = document.getElementById('repEnd').value;
+      const txType = document.getElementById('repType').value;
+      const btn = document.getElementById('btnLoadReport');
+      const out = document.getElementById('reportOutput');
+      btn.disabled = true;
+      btn.textContent = 'Memuat...';
+      document.getElementById('statusAlert').className = 'alert';
+
+      google.script.run
+        .withSuccessHandler((res) => {
+          btn.disabled = false;
+          btn.textContent = 'Tampilkan Rekap';
+          const s = res.summary || {};
+          const scopeLabel = res.isPrivileged ? 'Semua Petugas (' + escapeHtml(res.role) + ')' : 'Khusus Petugas: ' + escapeHtml(operator);
+          const cardsHtml = `
+            <div class="summary-box">Periode: <strong>${escapeHtml(res.startDate)}</strong> s/d <strong>${escapeHtml(res.endDate)}</strong> | Cakupan: <strong>${scopeLabel}</strong> | Total Baris: <strong>${res.totalRows}</strong></div>
+            <div class="report-cards">
+              <div class="report-card"><div class="rc-label">Penjualan BBM (${Number(s.shiftLiter || 0).toFixed(2)} L)</div><div class="rc-val">Rp ${fmtRp(s.shiftRp)}</div></div>
+              <div class="report-card"><div class="rc-label">Penjualan Oli / Non-BBM</div><div class="rc-val">Rp ${fmtRp(s.nonBbmRp)}</div></div>
+              <div class="report-card"><div class="rc-label">Tebus DO / Bongkar</div><div class="rc-val">Rp ${fmtRp(s.receiptRp)}</div></div>
+              <div class="report-card"><div class="rc-label">PPh 22 Penebusan</div><div class="rc-val">Rp ${fmtRp(s.pphRp)}</div></div>
+              <div class="report-card"><div class="rc-label">Mutasi Kas &amp; Bank</div><div class="rc-val">Rp ${fmtRp(s.transferRp)}</div></div>
+              <div class="report-card"><div class="rc-label">Biaya Operasional</div><div class="rc-val">Rp ${fmtRp(s.expenseRp)}</div></div>
+            </div>
+          `;
+          const rowsHtml = (res.rows || []).length
+            ? (res.rows || []).map((r) => `
+                <tr>
+                  <td style="white-space:nowrap">${escapeHtml(r.tanggal)}</td>
+                  <td>${escapeHtml(r.jenis)}</td>
+                  <td>${escapeHtml(r.operator)}</td>
+                  <td>${escapeHtml(r.detail)}${r.catatan ? '<br><small style="color:#64748b">' + escapeHtml(r.catatan) + '</small>' : ''}</td>
+                  <td class="num">Rp ${fmtRp(r.nominal)}</td>
+                  <td>${escapeHtml(r.status)}</td>
+                  <td>${escapeHtml(r.doc || '-')}</td>
+                </tr>
+              `).join('')
+            : '<tr><td colspan="7" style="text-align:center;color:#64748b;padding:16px;">Tidak ada data transaksi pada periode ini.</td></tr>';
+
+          out.innerHTML = cardsHtml + `
+            <div class="report-table-wrap">
+              <table class="report-table">
+                <thead>
+                  <tr><th>Tanggal</th><th>Jenis</th><th>Petugas</th><th>Rincian</th><th class="num">Nominal (Rp)</th><th>Status</th><th>Dokumen ERPNext</th></tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          `;
+        })
+        .withFailureHandler((err) => {
+          btn.disabled = false;
+          btn.textContent = 'Tampilkan Rekap';
+          showErr(err);
+        })
+        .getEntryReport({ operator, pin, startDate, endDate, txType });
     }
 
     function showOk(msg) {

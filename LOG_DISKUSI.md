@@ -4,6 +4,24 @@
 
 ---
 
+## 2026-12-20 00:58 WIB — 5 Perbaikan Web Form (2 Desimal, PPh 22 DO, Oli/Non-BBM, 8 Pos Biaya & Tab Rekap Laporan)
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Diskusi & Keputusan:**
+  - Menerapkan 5 perbaikan yang diminta user pada `webapp_gas/Code.gs` dan `webapp_gas/Index.html` (siap deploy **Version 5**):
+    1. **Penjualan BBM 2 Digit Desimal:** Format rupiah menggunakan 2 angka di belakang koma (`fmtRp` & `round2`) pada kalkulasi tabel, pop-up konfirmasi, log Sheets, dan `Sales Invoice` ERPNext.
+    2. **PPh 22 Penebusan DO:** Menambahkan kolom input `PPh 22 (Rp)` per jenis BBM pada tab `3. Pembelian / Tebus DO` (mode Tebus DO), yang otomatis membuat `Journal Entry` (`Voucher Type: Bank Entry`) mendebit `7101–7106 - PPh 22 Final - <BBM> - DEMO` dan mengkredit bank pembayar.
+    3. **Tab Baru `2. Penjualan Oli / Non-BBM`:** Mendukung `NBBM-PELUMAS` (`4201`/`5201`) dan `NBBM-LPG-BRIGHTGAS` (`4202`/`5202`) dari `Gudang Non-BBM - DEMO` ke `1114 - Kas Non-BBM (Oli & LPG)` / `1111 - Brankas` / `Piutang`, tercatat di sheet `Penjualan_NonBBM`.
+    4. **Penambahan 8 Pos Biaya & Kas:** Menambahkan ke `expenseAccounts` di `Code.gs`: `6103 - Tunjangan & Bonus`, `6206 - Pemeliharaan Bangunan & Kanopi` (Material Gedung), `6303 - Perjalanan Dinas & Transport`, `6307 - Beban Kantor Lainnya`, `6401 - Biaya Administrasi Bank`, `7201 - Sumbangan & Representasi`, `7202 - Entertainment & Insentif Tanpa Bukti Formal`, serta membuat 2 akun COA baru di `SPBU Demo` (`sistem-spbu-arjuna.j.frappe.cloud`): **`6309 - Iuran & Retribusi Lingkungan - DEMO`** dan **`6606 - Biaya Pelanggan & Promosi - DEMO`**.
+    5. **Tab Baru `6. Rekap Laporan`:** Bendahara (berdasarkan PIN) dapat melihat ringkasan & rincian seluruh transaksi yang diinput pada rentang tanggal bebas (`Dari Tanggal` s/d `Sampai Tanggal`), lengkap dengan filter jenis transaksi & tombol **Cetak**.
+- **File yang Diubah:**
+  - `webapp_gas/Code.gs`
+  - `webapp_gas/Index.html`
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - Tempel `Code.gs` & `Index.html` terbaru ke editor Google Apps Script, deploy **Version 5**, dan uji tab `6. Rekap Laporan` sebelum masuk ke entry COA `SPBU Demo 2` & `SPBU Demo 3`.
+
+---
+
 ## 2026-12-20 00:12 WIB — Migrasi Site Berbayar Frappe Cloud (`sistem-spbu-arjuna.j.frappe.cloud`), Backup Final Trial & Koneksi Web Form
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Diskusi & Keputusan:**
