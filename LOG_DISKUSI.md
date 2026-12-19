@@ -19,7 +19,8 @@
   - `webapp_gas/Index.html`
   - `LOG_DISKUSI.md`
 - **Langkah Selanjutnya:**
-  - Tempel `Code.gs` & `Index.html` ke Apps Script Editor dan deploy **Version 6**, lalu uji 1x pemindahan/input untuk masing-masing SPBU (`Kenjeran`, `Malang`, `Rangkah`).
+  - *(Update 01:30 WIB)* **Web Form Version 7 Live & Terverifikasi Multi-SPBU:** `doGet` & `getInitialConfig` `Completed`, penguncian otomatis & daftar Bank/Tangki untuk `SPBU Kenjeran (DEMO)` (`1111`), `SPBU Malang (DEMO)` (`2222`), `SPBU Rangkah (DEMO)` (`3333`), serta akses lintas-PT `Supervisor / Pengawas` (`8888`) lolos uji 100%.
+  - Latihan entry ketiga bendahara menggunakan link masing-masing SPBU (`?pt=DEMO`, `?pt=MLG`, `?pt=RNG`) atau pilih petugas, lalu lanjut ke persiapan **PT Asli** (sesuai jadwal `19–26 Des 2026`).
 
 ---
 
