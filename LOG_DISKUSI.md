@@ -4,6 +4,20 @@
 
 ---
 
+## 2026-12-20 01:36 WIB — Tambah Menu Kelola PIN Khusus Admin (`7. Kelola PIN`)
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Diskusi & Keputusan:**
+  - Menambahkan otoritas khusus **`Admin`** (`Admin Pembukuan`) pada `webapp_gas/Code.gs` (`requireAdminAuth`, `getOperatorPinsForAdmin`, `updateOperatorPinByAdmin`) dan tab **`7. Kelola PIN`** pada `webapp_gas/Index.html`.
+  - Tab `7. Kelola PIN` hanya tampil saat petugas ber-role `Admin` dipilih, dan backend memvalidasi ulang bahwa hanya `Admin` yang dapat melihat, mengaktifkan/menonaktifkan, maupun mengubah PIN seluruh Bendahara / Pengawas / Operator (4–8 digit angka).
+- **File yang Diubah:**
+  - `webapp_gas/Code.gs`
+  - `webapp_gas/Index.html`
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - Tempel `Code.gs` & `Index.html` ke Apps Script Editor, deploy **Version 8**, dan uji tab `7. Kelola PIN`.
+
+---
+
 ## 2026-12-20 01:18 WIB — Setup 3 SPBU Demo (Kenjeran, Malang, Rangkah) & Web Form Terpusat Multi-SPBU
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Diskusi & Keputusan:**

@@ -950,6 +950,69 @@ function getEntryReport(data) {
   };
 }
 
+function requireAdminAuth(data) {
+  verifyOperatorPin(data.operator, data.pin);
+  const role = getOperatorRole(data.operator);
+  if (role.toLowerCase() !== 'admin') {
+    throw new Error('Akses ditolak: hanya Admin yang memiliki otoritas melihat dan mengubah PIN.');
+  }
+}
+
+function getOperatorPinsForAdmin(data) {
+  requireAdminAuth(data);
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const opSheet = ensureMultiSpbuOperators(ss);
+  const rows = opSheet.getLastRow() > 1
+    ? opSheet.getRange(2, 1, opSheet.getLastRow() - 1, 4).getValues()
+    : [];
+  const operators = rows
+    .filter(function (r) { return Boolean(r[0]); })
+    .map(function (r, idx) {
+      return {
+        rowNum: idx + 2,
+        name: String(r[0]),
+        pin: String(r[1] || ''),
+        role: String(r[2] || ''),
+        active: String(r[3] || 'YA')
+      };
+    });
+  return { ok: true, operators: operators };
+}
+
+function updateOperatorPinByAdmin(data) {
+  requireAdminAuth(data);
+  const targetName = String(data.targetOperator || '').trim();
+  const newPin = String(data.newPin || '').trim();
+  const newActive = data.active ? String(data.active).toUpperCase() : '';
+  if (!targetName) {
+    throw new Error('Nama petugas wajib dipilih.');
+  }
+  if (!/^\d{4,8}$/.test(newPin)) {
+    throw new Error('PIN baru harus berupa 4–8 digit angka.');
+  }
+
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const opSheet = ensureMultiSpbuOperators(ss);
+  const lastRow = opSheet.getLastRow();
+  if (lastRow <= 1) {
+    throw new Error('Data Master_Operator kosong.');
+  }
+  const names = opSheet.getRange(2, 1, lastRow - 1, 1).getValues();
+  for (let i = 0; i < names.length; i++) {
+    if (String(names[i][0]) === targetName) {
+      const rowIdx = i + 2;
+      const pinCell = opSheet.getRange(rowIdx, 2);
+      pinCell.setNumberFormat('@');
+      pinCell.setValue(newPin);
+      if (newActive === 'YA' || newActive === 'TIDAK') {
+        opSheet.getRange(rowIdx, 4).setValue(newActive);
+      }
+      return { ok: true, targetOperator: targetName, newPin: newPin };
+    }
+  }
+  throw new Error('Petugas "' + targetName + '" tidak ditemukan di Master_Operator.');
+}
+
 function postToErpNext(endpoint, payload) {
   const props = PropertiesService.getScriptProperties();
   const baseUrl = (props.getProperty('ERPNEXT_URL') || '').replace(/\/+$/, '');

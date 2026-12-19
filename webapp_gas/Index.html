@@ -282,6 +282,7 @@
       <button class="tab-btn" onclick="switchTab('transfer', this)">4. Mutasi Kas &amp; Bank</button>
       <button class="tab-btn" onclick="switchTab('expense', this)">5. Biaya &amp; Kas</button>
       <button class="tab-btn" onclick="switchTab('report', this)">6. Rekap Laporan</button>
+      <button class="tab-btn" id="tabBtnPins" style="display:none;" onclick="switchTab('pins', this)">7. Kelola PIN</button>
     </div>
 
     <div class="card">
@@ -609,6 +610,17 @@
         </div>
       </div>
 
+      <!-- TAB 7: KELOLA PIN (KHUSUS ADMIN) -->
+      <div id="panelPins" class="panel">
+        <div class="summary-box">
+          Menu khusus <strong>Admin</strong> untuk melihat dan mengubah PIN seluruh Bendahara / Pengawas / Operator.
+        </div>
+        <div class="no-print" style="margin-bottom:12px;">
+          <button type="button" class="btn-submit" id="btnLoadPins" onclick="loadAdminPins()">Lihat Semua PIN Petugas</button>
+        </div>
+        <div id="pinsOutput"></div>
+      </div>
+
       <div id="statusAlert" class="alert"></div>
     </div>
   </div>
@@ -678,6 +690,15 @@
         compSel.disabled = false;
         ACTIVE_ABBR = compSel.value || 'DEMO';
       }
+      const isAdmin = Boolean(opInfo && opInfo.role && opInfo.role.toLowerCase() === 'admin');
+      const pinTabBtn = document.getElementById('tabBtnPins');
+      if (pinTabBtn) {
+        pinTabBtn.style.display = isAdmin ? '' : 'none';
+        if (!isAdmin && document.getElementById('panelPins').classList.contains('active')) {
+          switchTab('shift', document.querySelector('.tab-btn'));
+        }
+      }
+      document.getElementById('pinsOutput').innerHTML = '';
       applyCompanyConfig(ACTIVE_ABBR);
     }
 
@@ -815,7 +836,7 @@
       document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
-      const map = { shift: 'formShift', nonbbm: 'formNonBbm', receipt: 'formReceipt', transfer: 'formTransfer', expense: 'formExpense', report: 'panelReport' };
+      const map = { shift: 'formShift', nonbbm: 'formNonBbm', receipt: 'formReceipt', transfer: 'formTransfer', expense: 'formExpense', report: 'panelReport', pins: 'panelPins' };
       document.getElementById(map[name]).classList.add('active');
       document.getElementById('statusAlert').className = 'alert';
     }
@@ -1374,6 +1395,73 @@
           showErr(err);
         })
         .getEntryReport({ operator, pin, companyAbbr: ACTIVE_ABBR, startDate, endDate, txType });
+    }
+
+    function loadAdminPins() {
+      const operator = document.getElementById('globalOperator').value;
+      const pin = document.getElementById('globalPin').value.trim();
+      if (!pin) { showErr('Masukkan PIN Admin di atas.'); return; }
+      const btn = document.getElementById('btnLoadPins');
+      btn.disabled = true;
+      btn.textContent = 'Memuat...';
+      document.getElementById('statusAlert').className = 'alert';
+
+      google.script.run
+        .withSuccessHandler((res) => {
+          btn.disabled = false;
+          btn.textContent = 'Lihat Semua PIN Petugas';
+          const rowsHtml = (res.operators || []).map((op, i) => `
+            <tr>
+              <td><strong>${escapeHtml(op.name)}</strong></td>
+              <td>${escapeHtml(op.role)}</td>
+              <td>
+                <select id="pinAct_${i}" style="padding:6px;font-size:0.85rem;">
+                  <option value="YA" ${op.active === 'YA' ? 'selected' : ''}>YA</option>
+                  <option value="TIDAK" ${op.active === 'TIDAK' ? 'selected' : ''}>TIDAK</option>
+                </select>
+              </td>
+              <td><input type="text" id="pinVal_${i}" value="${escapeHtml(op.pin)}" inputmode="numeric" maxlength="8" style="padding:6px;width:110px;font-size:0.88rem;" /></td>
+              <td><button type="button" class="preset-btn" id="btnSavePin_${i}" onclick="saveAdminPin(${i}, '${escapeHtml(op.name).replace(/'/g, "\\'")}')">Simpan</button></td>
+            </tr>
+          `).join('');
+          document.getElementById('pinsOutput').innerHTML = `
+            <div class="report-table-wrap">
+              <table class="report-table">
+                <thead><tr><th>Nama Petugas</th><th>Role</th><th>Aktif</th><th>PIN (4–8 digit)</th><th>Aksi</th></tr></thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          `;
+        })
+        .withFailureHandler((err) => {
+          btn.disabled = false;
+          btn.textContent = 'Lihat Semua PIN Petugas';
+          showErr(err);
+        })
+        .getOperatorPinsForAdmin({ operator, pin });
+    }
+
+    function saveAdminPin(idx, targetOperator) {
+      const operator = document.getElementById('globalOperator').value;
+      const pin = document.getElementById('globalPin').value.trim();
+      const newPin = document.getElementById('pinVal_' + idx).value.trim();
+      const active = document.getElementById('pinAct_' + idx).value;
+      const btn = document.getElementById('btnSavePin_' + idx);
+      btn.disabled = true;
+      btn.textContent = '...';
+
+      google.script.run
+        .withSuccessHandler((res) => {
+          btn.disabled = false;
+          btn.textContent = 'Simpan';
+          showOk('PIN untuk "' + res.targetOperator + '" berhasil diperbarui menjadi ' + res.newPin + '.');
+        })
+        .withFailureHandler((err) => {
+          btn.disabled = false;
+          btn.textContent = 'Simpan';
+          showErr(err);
+        })
+        .updateOperatorPinByAdmin({ operator, pin, targetOperator, newPin, active });
     }
 
     function showOk(msg) {
