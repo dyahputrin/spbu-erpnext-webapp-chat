@@ -14,7 +14,8 @@
   - `webapp_gas/Index.html`
   - `LOG_DISKUSI.md`
 - **Langkah Selanjutnya:**
-  - Tempel `Code.gs` & `Index.html` ke Apps Script Editor, deploy **Version 8**, dan uji tab `7. Kelola PIN`.
+  - *(Update 01:40 WIB)* **Web Form Version 8 Live & Terverifikasi:** Tab `7. Kelola PIN` tersembunyi untuk Bendahara & Supervisor, tampil eksklusif untuk `Admin Pembukuan` (`9999`), dan `getOperatorPinsForAdmin` (`Completed`) menampilkan seluruh daftar petugas & PIN dengan lengkap.
+  - Latihan entry ketiga bendahara (`?pt=DEMO`, `?pt=MLG`, `?pt=RNG`) dan persiapan setup **PT Asli** (target Go-Live 1 Jan 2027).
 
 ---
 
