@@ -4,6 +4,25 @@
 
 ---
 
+## 2026-12-20 01:18 WIB — Setup 3 SPBU Demo (Kenjeran, Malang, Rangkah) & Web Form Terpusat Multi-SPBU
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Diskusi & Keputusan:**
+  - Menyiapkan **3 Company Demo terpisah** di `https://sistem-spbu-arjuna.j.frappe.cloud`:
+    1. **`SPBU Kenjeran (DEMO)`** *(hasil rename dari `SPBU Demo`, abbr `DEMO`)* — Bendahara: `Bendahara SPBU Kenjeran (DEMO)` (PIN `1111`).
+    2. **`SPBU Malang (DEMO)`** *(abbr `MLG`, kloning COA standar SPBU + 5 akun Bank khusus Malang: Bukopin, BCA Kas Kecil, BCA, BNI, BRI + 6 Tangki & Gudang Non-BBM)* — Bendahara: `Bendahara SPBU Malang (DEMO)` (PIN `2222`).
+    3. **`SPBU Rangkah (DEMO)`** *(abbr `RNG`, kloning COA standar SPBU + 8 akun Bank khusus Rangkah: BCA Oli, BCA Kas Kecil, Mandiri Oli, Mandiri K, Bukopin CV Tri Patra, Mandiri CV Tri Patra, Mandiri PT Arjuna Tri Patra, BRI KEU + 6 Tangki & Gudang Non-BBM)* — Bendahara: `Bendahara SPBU Rangkah (DEMO)` (PIN `3333`).
+  - Memperbarui **1 Web Form terpusat** (`webapp_gas/Code.gs` & `webapp_gas/Index.html`) agar mendukung Multi-SPBU:
+    - Dropdown **`SPBU / PT Aktif`** otomatis terkunci sesuai akun Bendahara (`1111`/`2222`/`3333`) atau parameter URL `?pt=DEMO` / `?pt=MLG` / `?pt=RNG`, sementara `Supervisor / Pengawas` (`8888`) & `Admin Pembukuan` (`9999`) bebas berpindah SPBU.
+    - Seluruh 5 fitur Version 5 (2 desimal Rp, PPh 22 DO `7101–7106`, tab Oli/Non-BBM, 18 pos biaya termasuk `6309` & `6606`, dan `6. Rekap Laporan`) otomatis mengikuti SPBU aktif & terfilter per SPBU.
+- **File yang Diubah:**
+  - `webapp_gas/Code.gs`
+  - `webapp_gas/Index.html`
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - Tempel `Code.gs` & `Index.html` ke Apps Script Editor dan deploy **Version 6**, lalu uji 1x pemindahan/input untuk masing-masing SPBU (`Kenjeran`, `Malang`, `Rangkah`).
+
+---
+
 ## 2026-12-20 00:58 WIB — 5 Perbaikan Web Form (2 Desimal, PPh 22 DO, Oli/Non-BBM, 8 Pos Biaya & Tab Rekap Laporan)
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Diskusi & Keputusan:**

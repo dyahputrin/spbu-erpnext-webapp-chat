@@ -285,10 +285,14 @@
     </div>
 
     <div class="card">
-      <div class="common-auth row">
+      <div class="common-auth row" style="grid-template-columns: 1.2fr 1.2fr 0.8fr;">
+        <div class="field" style="margin-bottom:0">
+          <label>SPBU / PT Aktif</label>
+          <select id="globalCompany" onchange="onCompanyChange()"></select>
+        </div>
         <div class="field" style="margin-bottom:0">
           <label>Petugas Input (Bendahara)</label>
-          <select id="globalOperator"></select>
+          <select id="globalOperator" onchange="onOperatorChange()"></select>
         </div>
         <div class="field" style="margin-bottom:0">
           <label>PIN</label>
@@ -625,6 +629,8 @@
 
   <script>
     let APP_CFG = null;
+    let ACTIVE_ABBR = 'DEMO';
+    const INITIAL_PT = '<?= initialPt ?>';
     const round2 = (n) => Math.round((Number(n || 0) + Number.EPSILON) * 100) / 100;
     const fmt = (n) => new Intl.NumberFormat('id-ID').format(Math.round(n || 0));
     const fmtRp = (n) => new Intl.NumberFormat('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(n || 0));
@@ -642,22 +648,70 @@
 
     function initForm(cfg) {
       APP_CFG = cfg;
-      document.getElementById('companyLabel').textContent =
-        cfg.company + ' (' + cfg.abbr + ') — ' + (cfg.erpConfigured ? 'Terhubung ke ERPNext' : 'Mode Log Sheets (API belum diisi)');
-
       fillSelect('globalOperator', cfg.operators.map((o) => ({ value: o, text: o })));
-      fillSelect('rItem', cfg.fuelItems.map((f) => ({ value: f.code, text: f.label })));
-      fillSelect('rTangki', cfg.tanks.map((t) => ({ value: t, text: t })));
 
-      const cashOpts = cfg.cashSources.map((c) => ({ value: c, text: c }));
-      fillSelect('eAkun', cfg.expenseAccounts.map((a) => ({ value: a, text: a })));
+      const compMap = cfg.companies || {};
+      const compOpts = Object.keys(compMap).map((k) => ({ value: k, text: compMap[k].company + ' (' + k + ')' }));
+      if (compOpts.length) {
+        fillSelect('globalCompany', compOpts);
+      }
+
+      if (INITIAL_PT && compMap[INITIAL_PT]) {
+        const matchOp = (cfg.operatorDetails || []).find((o) => o.lockedAbbr === INITIAL_PT);
+        if (matchOp) document.getElementById('globalOperator').value = matchOp.name;
+        ACTIVE_ABBR = INITIAL_PT;
+      }
+
+      onOperatorChange();
+    }
+
+    function onOperatorChange() {
+      if (!APP_CFG) return;
+      const opName = document.getElementById('globalOperator').value;
+      const opInfo = (APP_CFG.operatorDetails || []).find((o) => o.name === opName);
+      const compSel = document.getElementById('globalCompany');
+      if (opInfo && opInfo.lockedAbbr) {
+        ACTIVE_ABBR = opInfo.lockedAbbr;
+        compSel.value = ACTIVE_ABBR;
+        compSel.disabled = true;
+      } else {
+        compSel.disabled = false;
+        ACTIVE_ABBR = compSel.value || 'DEMO';
+      }
+      applyCompanyConfig(ACTIVE_ABBR);
+    }
+
+    function onCompanyChange() {
+      ACTIVE_ABBR = document.getElementById('globalCompany').value || 'DEMO';
+      applyCompanyConfig(ACTIVE_ABBR);
+    }
+
+    function applyCompanyConfig(abbr) {
+      if (!APP_CFG) return;
+      const c = (APP_CFG.companies && APP_CFG.companies[abbr]) ? APP_CFG.companies[abbr] : APP_CFG;
+      APP_CFG.company = c.company;
+      APP_CFG.abbr = c.abbr;
+      APP_CFG.fuelItems = c.fuelItems;
+      APP_CFG.tanks = c.tanks;
+      APP_CFG.nonBbmItems = c.nonBbmItems;
+      APP_CFG.expenseAccounts = c.expenseAccounts;
+      APP_CFG.cashSources = c.cashSources;
+
+      document.getElementById('companyLabel').textContent =
+        c.company + ' (' + c.abbr + ') — ' + (APP_CFG.erpConfigured ? 'Terhubung ke ERPNext' : 'Mode Log Sheets (API belum diisi)');
+
+      fillSelect('rItem', c.fuelItems.map((f) => ({ value: f.code, text: f.label })));
+      fillSelect('rTangki', c.tanks.map((t) => ({ value: t, text: t })));
+
+      const cashOpts = c.cashSources.map((x) => ({ value: x, text: x }));
+      fillSelect('eAkun', c.expenseAccounts.map((a) => ({ value: a, text: a })));
       fillSelect('eSumber', cashOpts);
       fillSelect('nCashAcc', cashOpts);
-      const nonBbmCash = cashOpts.find((c) => c.value.includes('1114'));
+      const nonBbmCash = cashOpts.find((x) => x.value.includes('1114'));
       if (nonBbmCash) document.getElementById('nCashAcc').value = nonBbmCash.value;
       fillSelect('tDari', cashOpts);
       fillSelect('tKe', cashOpts);
-      const bankOpts = cashOpts.filter((c) => c.value.includes('Bank'));
+      const bankOpts = cashOpts.filter((x) => x.value.includes('Bank'));
       fillSelect('rBank', bankOpts.length ? bankOpts : cashOpts);
 
       buildShiftTable();
@@ -936,7 +990,7 @@
       const catatan = document.getElementById('sCatatan').value;
 
       const payload = {
-        operator, pin, tanggal, paymentType: payType, shift: 'Harian',
+        operator, pin, companyAbbr: ACTIVE_ABBR, tanggal, paymentType: payType, shift: 'Harian',
         items, catatan, fotoBase64: foto
       };
 
@@ -992,7 +1046,7 @@
       const catatan = document.getElementById('rCatatan').value;
 
       const payload = {
-        operator, pin, receiptType: document.getElementById('rType').value,
+        operator, pin, companyAbbr: ACTIVE_ABBR, receiptType: document.getElementById('rType').value,
         tanggal, noDo, bankAccount, catatan, fotoBase64: foto
       };
 
@@ -1114,7 +1168,7 @@
       const keterangan = document.getElementById('tKet').value;
 
       const payload = {
-        operator, pin, tanggal, nominal, dariAkun, keAkun, keterangan, fotoBase64: foto
+        operator, pin, companyAbbr: ACTIVE_ABBR, tanggal, nominal, dariAkun, keAkun, keterangan, fotoBase64: foto
       };
 
       const htmlBody = `
@@ -1160,7 +1214,7 @@
       const keterangan = document.getElementById('eKet').value;
 
       const payload = {
-        operator, pin, tanggal, nominal, akunBeban, sumberDana, keterangan, fotoBase64: foto
+        operator, pin, companyAbbr: ACTIVE_ABBR, tanggal, nominal, akunBeban, sumberDana, keterangan, fotoBase64: foto
       };
 
       const htmlBody = `
@@ -1222,7 +1276,7 @@
       const cashAccount = document.getElementById('nCashAcc').value;
       const catatan = document.getElementById('nCatatan').value;
 
-      const payload = { operator, pin, tanggal, paymentType: payType, cashAccount, items, catatan, fotoBase64: foto };
+      const payload = { operator, pin, companyAbbr: ACTIVE_ABBR, tanggal, paymentType: payType, cashAccount, items, catatan, fotoBase64: foto };
       const rowsHtml = summaryRows.map((r) =>
         `<tr><td>${escapeHtml(r.label)}</td><td class="num">${fmt(r.qty)} Unit</td><td class="num">Rp ${fmtRp(r.harga)}</td><td class="num">Rp ${fmtRp(r.sub)}</td></tr>`
       ).join('');
@@ -1319,7 +1373,7 @@
           btn.textContent = 'Tampilkan Rekap';
           showErr(err);
         })
-        .getEntryReport({ operator, pin, startDate, endDate, txType });
+        .getEntryReport({ operator, pin, companyAbbr: ACTIVE_ABBR, startDate, endDate, txType });
     }
 
     function showOk(msg) {
