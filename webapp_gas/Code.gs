@@ -69,7 +69,7 @@ function setupSheetsAndProperties() {
 
   const props = PropertiesService.getScriptProperties();
   const defaults = {
-    ERPNEXT_URL: 'https://spbu-erpnext-test.v.frappe.cloud',
+    ERPNEXT_URL: 'https://sistem-spbu-arjuna.j.frappe.cloud',
     ERPNEXT_COMPANY: 'SPBU Demo',
     ERPNEXT_COMPANY_ABBR: 'DEMO',
     ERPNEXT_API_KEY: '',

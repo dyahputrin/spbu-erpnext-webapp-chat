@@ -4,6 +4,24 @@
 
 ---
 
+## 2026-12-20 00:12 WIB — Migrasi Site Berbayar Frappe Cloud (`sistem-spbu-arjuna.j.frappe.cloud`), Backup Final Trial & Koneksi Web Form
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Diskusi & Keputusan:**
+  - Memeriksa dashboard Frappe Cloud berbayar (`https://cloud.frappe.io/dashboard/sites`):
+    - Site berbayar baru **`https://sistem-spbu-arjuna.j.frappe.cloud`** (`$10/bulan`, Region Jakarta, ERPNext v16.64.0 / Frappe v16.67.1) sudah **Active** dengan database `SPBU Demo` ter-restore lengkap.
+    - Site trial lama (`erpnext-wuk-iyt.v.frappe.cloud.archived`) berstatus `Archived`; backup final per `19 Des 2026 07:26` (`20261219_072625-erpnext-wuk-iyt_v_frappe_cloud-database.sql.gz`, ~1,27 MB) berhasil diunduh dan diunggah ke Google Drive `03_Backup_Frappe_Trial` (ID: `1bYh8QlU9-7sh8964_TfJ3Skd5eC0EDo_`).
+  - Memeriksa `SPBU Demo` di site berbayar: belum ada faktur baru setelah `10 Des 2026` (6 faktur terakhir per `01–08 Des 2026`). Pada Laba Rugi (`01–31 Des 2026`), `5101 - HPP Pertalite` tercatat `Rp 40.488.000`, `5102–5106` masih `Rp 0`, dan `5203` masih `Rp 222.309.722,60` (2 faktur lama `01 Des` sebelum pembaruan `hppMap`).
+  - Men-generate **API Key & Secret** baru pada user `Administrator` di `https://sistem-spbu-arjuna.j.frappe.cloud` dan memperbarui **Script Properties** Google Apps Script (`ERPNEXT_URL`, `ERPNEXT_API_KEY`, `ERPNEXT_API_SECRET`) serta default URL di `webapp_gas/Code.gs`.
+  - Memverifikasi Web Form Version 4 (`doGet` & `getInitialConfig` `Completed`, HTTP `200`) serta koneksi REST API ke `sistem-spbu-arjuna.j.frappe.cloud` (`frappe.auth.get_logged_user` -> `Administrator`).
+- **File yang Diubah:**
+  - `webapp_gas/Code.gs`
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - Uji coba 1 transaksi penjualan baru lewat Web Form Version 4 untuk memastikan faktur baru di `sistem-spbu-arjuna.j.frappe.cloud` langsung masuk ke akun HPP BBM `5101–5106`.
+  - Menyiapkan COA untuk `SPBU Demo 2` & `SPBU Demo 3` (atau langsung setup PT Asli sesuai timeline `19–26 Des 2026`).
+
+---
+
 ## 2026-12-11 06:46 WIB — Tambah Pop-up Konfirmasi Web Form (Version 4), Audit HPP BBM & Backup Awal Frappe Trial
 - **Pihak yang Mengerjakan:** User (`email.airlangga@gmail.com`) + Antigravity
 - **Ringkasan Diskusi & Keputusan:**
