@@ -13,6 +13,7 @@
   - Memeriksa `SPBU Demo` di site berbayar: belum ada faktur baru setelah `10 Des 2026` (6 faktur terakhir per `01–08 Des 2026`). Pada Laba Rugi (`01–31 Des 2026`), `5101 - HPP Pertalite` tercatat `Rp 40.488.000`, `5102–5106` masih `Rp 0`, dan `5203` masih `Rp 222.309.722,60` (2 faktur lama `01 Des` sebelum pembaruan `hppMap`).
   - Men-generate **API Key & Secret** baru pada user `Administrator` di `https://sistem-spbu-arjuna.j.frappe.cloud` dan memperbarui **Script Properties** Google Apps Script (`ERPNEXT_URL`, `ERPNEXT_API_KEY`, `ERPNEXT_API_SECRET`) serta default URL di `webapp_gas/Code.gs`.
   - Memverifikasi Web Form Version 4 (`doGet` & `getInitialConfig` `Completed`, HTTP `200`) serta koneksi REST API ke `sistem-spbu-arjuna.j.frappe.cloud` (`frappe.auth.get_logged_user` -> `Administrator`).
+  - **Uji Input End-to-End Web Form Version 4 ke Site Berbayar (LOLOS):** Menginput 1 transaksi uji Penjualan Pertamax `10 L` (`Rp 159.500`, tgl `19/12/2026`) lewat modal konfirmasi `Setuju & Simpan` $\rightarrow$ terbentuk **`ACC-SINV-2026-00007`** (`Draft` / `DRAFT_ERPNEXT`) di `sistem-spbu-arjuna.j.frappe.cloud` dengan `Income Account: 4102 - Penjualan Pertamax - DEMO` dan `Expense Account: 5102 - HPP Pertamax - DEMO` (terverifikasi tidak masuk `5203`).
 - **File yang Diubah:**
   - `webapp_gas/Code.gs`
   - `LOG_DISKUSI.md`
