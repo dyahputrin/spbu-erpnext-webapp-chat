@@ -15,6 +15,10 @@
     2. Saldo Bank dikunci melalui foto bukti setor harian **plus** rekonsiliasi mutasi rekening koran (`.csv`/`.xlsx`) di ERPNext.
     3. Fitur **1-Klik Posting / Sah-kan Masal** di Web Form khusus Supervisor/Admin untuk mem-posting dokumen `Draft` ke Buku Besar ERPNext.
     4. Pengamanan produksi PT Asli menggunakan **PIN acak 6 digit + Device Token** browser SPBU.
+  - **Desain Pembelian Pelumas & LPG (Non-BBM) Disepakati:**
+    - Alur ringkas: pesan via WA (tanpa jurnal) $\rightarrow$ **Barang datang + DO + Tagihan** (`Purchase Invoice` `update_stock = 1` ke `2112 - Hutang Usaha - Supplier Non-BBM`) $\rightarrow$ **Bayar tempo + Kuitansi** (`Payment Entry`).
+    - UI Web Form digabung ringkas di tab Pembelian (tanpa menambah banyak tab baru).
+    - **Pengingat Wajib:** Saat mulai membangun/implementasi modul pembelian Pelumas & LPG, agen **wajib menanyakan kepastian status PKP & PPN Masukan (`1161`)** kepada User terlebih dahulu.
 - **File yang Diubah:**
   - `GEMINI.md`
   - `LOG_DISKUSI.md`
