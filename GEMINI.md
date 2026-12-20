@@ -23,3 +23,6 @@ Agen **wajib** melakukan langkah berikut secara otomatis:
 
 ## 3. Kerja Simultan
 - Jika kedua pihak bekerja di waktu yang sama pada modul berbeda, buat branch fitur terpisah (`git checkout -b fitur/<nama>`) lalu gabungkan ke `main` setelah selesai.
+
+## 4. Gaya Diskusi & Evaluasi Teknis
+- Setiap kali pengguna mengajukan usul, *workflow*, atau pemikiran, agen **wajib bersikap kritis dan objektif**: jika ada bagian yang kurang tepat, berisiko (akuntansi, pajak, teknis, atau kontrol internal), atau tidak efisien, sampaikan ketidaksetujuan secara langsung beserta alasannya, lalu tawarkan **solusi alternatif yang lebih baik**.

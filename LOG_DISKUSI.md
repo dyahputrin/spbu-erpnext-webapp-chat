@@ -4,6 +4,26 @@
 
 ---
 
+## 2026-12-20 21:18 WIB — Evaluasi Prosedur Pembelian BBM (SO), Setoran Bank & Perbaikan Arsitektur Menuju PT Asli
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Diskusi & Keputusan:**
+  - Latihan entry ketiga bendahara (`DEMO`, `MLG`, `RNG`) dijadwalkan mulai besok (**21 Des 2026**), sementara data master PT Asli (daftar PT, rekening bank, tangki) sedang disiapkan.
+  - Menyepakati definisi operasional **SO/DO Gantung** (pengiriman lewat dari jadwal normal H+1 s/d H+3 / *DO Mati*) dan alur akuntansi pemesanan-penerimaan BBM: bukti bayar bank + **No. SO** dicatat sebagai Uang Muka Pembelian / Piutang ke Pertamina, lalu lunas menjadi Persediaan Tangki saat struk pengantar SO tiba.
+  - Menambahkan aturan permanen **Gaya Diskusi & Evaluasi Teknis** di `GEMINI.md` (agen wajib bersikap kritis, menyampaikan ketidaksetujuan beserta alasan, dan menawarkan solusi alternatif).
+  - Menyepakati 4 perbaikan penting sebelum Go-Live **PT Asli (1 Jan 2027)**:
+    1. Pelunasan otomatis Uang Muka SO saat Bongkar di balik layar (Web Form tinggal pilih No. SO yang belum datang, sistem ERPNext membuat `Purchase Receipt`/`Purchase Invoice` pemotong `Payment Entry` SO).
+    2. Saldo Bank dikunci melalui foto bukti setor harian **plus** rekonsiliasi mutasi rekening koran (`.csv`/`.xlsx`) di ERPNext.
+    3. Fitur **1-Klik Posting / Sah-kan Masal** di Web Form khusus Supervisor/Admin untuk mem-posting dokumen `Draft` ke Buku Besar ERPNext.
+    4. Pengamanan produksi PT Asli menggunakan **PIN acak 6 digit + Device Token** browser SPBU.
+- **File yang Diubah:**
+  - `GEMINI.md`
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - User mengirimkan contoh foto bukti pembayaran bank (SO), struk pengantar barang datang, dan bukti penyetoran bank untuk pemetaan presisi.
+  - Evaluasi hasil latihan entry ketiga bendahara (mulai 21 Des 2026) dan input master data **PT Asli**.
+
+---
+
 ## 2026-12-20 01:36 WIB — Tambah Menu Kelola PIN Khusus Admin (`7. Kelola PIN`)
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Diskusi & Keputusan:**
