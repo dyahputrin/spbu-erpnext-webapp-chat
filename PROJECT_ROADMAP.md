@@ -41,3 +41,9 @@
 - Fitur foto **Nota Pengiriman (DO/LO) Pertamina + layar Flowmeter** $\rightarrow$ stok tangki ERPNext bertambah sesuai *flowmeter*, selisih masuk akun **Susut Pengiriman**.
 - Upload bukti transfer tebus DO (Internet Banking) + rekonsiliasi mutasi bank (`.csv`/`.xlsx`) di ERPNext.
 - **Database Log Armada terpisah** (Google Sheets) mencatat No. Polisi, Awak Tangki, Density, dan Susut untuk rapor bulanan lintas PT.
+
+### Tahap Lanjutan (Pasca Go-Live Tahap 1 — Pengingat Otomatis Setelah Pembukuan Stabil)
+> **Catatan Pengingat:** Agen wajib mengingatkan Owner mengenai 3 fitur operasional berikut **setelah Go-Live Tahap 1 (1 Jan 2027) berjalan stabil** (atau beriringan dengan Tahap 2/3):
+- **Dashboard Grafik Tren *Loses* (Susut) Harian/Bulanan** per tangki & jenis BBM untuk deteksi dini kebocoran/penguapan berlebih atau kebutuhan tera dispenser.
+- **Manajemen Aset & Jadwal *Maintenance* / Tera Metrologi** (memanfaatkan modul bawaan `Asset` & `Asset Maintenance` ERPNext + pengingat otomatis Telegram H-7).
+- **Checklist Kegiatan Lapangan & Lapor Insiden Pengawas** di Web Form (teks + foto Google Drive + notifikasi Telegram).

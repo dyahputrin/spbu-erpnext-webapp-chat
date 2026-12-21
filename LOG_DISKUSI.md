@@ -4,6 +4,23 @@
 
 ---
 
+## 2026-12-21 17:22 WIB — Klarifikasi Alur Tanggal H+1 Bendahara & Tambahan Rencana Pasca Go-Live
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Diskusi & Keputusan:**
+  - Mengonfirmasi alur tanggal kerja bendahara pagi hari (contoh kasus 6 Des): **Penjualan BBM** kemarin dicatat pada tanggal terjadinya (`5 Des`, masuk `1111 - Brankas`), sedangkan **Setoran ke Bank** & **Tebus SO** yang dibayar pagi ini dicatat pada tanggal hari ini (`6 Des`, sesuai slip bank) agar saldo Bank 100% cocok dengan rekening koran.
+  - Mengevaluasi perbandingan fitur `spbudigital.com` vs sistem kita (ERPNext + Web Form + AI). Menyepakati **3 fitur operasional tambahan** yang dimasukkan ke `PROJECT_ROADMAP.md` untuk dikerjakan **pasca Go-Live Tahap 1** (agen wajib mengingatkan Owner saat waktunya tiba):
+    1. Dashboard Grafik Tren *Loses* (Susut) Harian/Bulanan per tangki & BBM.
+    2. Manajemen Aset & Jadwal *Maintenance* / Tera Metrologi (`Asset` ERPNext + reminder Telegram).
+    3. Checklist Kegiatan Lapangan & Lapor Insiden Pengawas.
+  - *(Absensi GPS & Payroll belum dimasukkan agar fokus tim tidak terpecah sebelum Go-Live 1 Jan 2027).*
+- **File yang Diubah:**
+  - `PROJECT_ROADMAP.md`
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - Menunggu hasil latihan entry ketiga bendahara (`DEMO`, `MLG`, `RNG`), contoh foto bukti bayar SO / struk pengantar / slip setor, serta data master **PT Asli**.
+
+---
+
 ## 2026-12-20 21:18 WIB — Evaluasi Prosedur Pembelian BBM (SO), Setoran Bank & Perbaikan Arsitektur Menuju PT Asli
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Diskusi & Keputusan:**
