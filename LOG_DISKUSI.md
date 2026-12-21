@@ -4,6 +4,32 @@
 
 ---
 
+## 2026-12-21 18:20 WIB — Bedah Dokumen Lapangan (BBM MS2/Kopra, BNI H2H Multi-SO, 2 Tangki Pertamax Malang, & Alur Pelumas)
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity *(sesi diskusi & pencatatan tanpa mengubah aplikasi)*
+- **Ringkasan Diskusi & Keputusan:**
+  1. **Alur Pemesanan & Pembayaran BBM Normal (MS2 + Mandiri Kopra + Setor Tunai + Surat Pengantar):**
+     - **Koreksi Kritis:** Bukti **Setor Tunai** (`Rp 112.510.000`, `10:57 WIB`) adalah setoran penjualan dari `1111 - Brankas` ke Giro Mandiri (masuk menu **Setoran ke Bank**), terpisah dari **Mandiri Kopra Bill Payment** (`Rp 77.292.414`, `11:38 WIB`) yang merupakan pembayaran SO ke `MyPertamina B2B` (masuk menu **Tebus SO**).
+     - **Celah Kontrol `No. SO` vs `Kode Booking`:** Bukti bayar Mandiri Kopra hanya mencantumkan `Kode Booking` (`8918800005772880`), sedangkan `No. SO` (`4064789498`) hanya ada di **Detail Transaksi MS2** dan **Surat Pengantar Pengiriman** (`No. LO`). Form Tebus SO wajib mencatat `No. SO` + `Kode Booking` (opsional untuk BNI H2H) serta mengarsipkan pasangan foto MS2 + Bukti Bank.
+     - **Mekanisme Bongkar Tahap 1 Disepakati:** Operator **tidak mengetik manual `No. SO` maupun angka liter dari nol**. Dropdown menampilkan daftar SO yang masih terbuka (`Belum Datang`), klik pilih SO langsung *auto-fill* jumlah liter pesanan (tetap bisa diedit untuk kasus bagi tangki/parsial/susut) + upload foto Surat Pengantar (`No. LO` opsional di Tahap 1; AI pembaca foto menyusul di Tahap 3).
+  2. **Pola Normal Multi-Item & Multi-Trip per 1 Nomor SO (MS2 & BNI H2H Cash & Carry):**
+     - Terkonfirmasi bahwa **1 `No. SO` berisi multi-jenis BBM & multi-trip (menghasilkan banyak lembar `No. LO` berbeda)** adalah **kondisi normal yang selalu terjadi** (bukan anomali), contoh: `SO 4064806303` berisi `16.000 L Pertalite` (2 trip/2 LO) + `8.000 L Pertamax` (1 trip/1 LO) dengan 1 total bayar `Rp 277.339.828` & 1 total PPh 22 `Rp 619.828`.
+     - **Desain Wajib:** Form Tebus SO mendukung **multi-baris BBM dalam 1 No. SO** (dengan pembagian proporsional jika PPh 22 tercetak 1 angka total), dan pelunasan saat bongkar wajib melacak **sisa liter per item dalam SO** secara bertahap (SO baru berstatus Lunas jika seluruh trip/LO selesai bongkar).
+  3. **2 Tangki Pertamax SPBU Malang:**
+     - Karena dispenser dan laporan penjualan Pertamax Malang sudah terpisah antara Tangki 1 dan Tangki 2, diputuskan **wajib masuk sejak Tahap 1 (setup PT Asli sebelum 1 Jan 2027)**: 2 `Warehouse` terpisah beserta saldo awal masing-masing, serta pilihan Tangki 1/2 di form Penjualan & Bongkar BBM.
+  4. **Alur Pembelian Pelumas (`CV. EKA PATRA` — `PT. INDRAYASA LUBE PERKASA`):**
+     - Barang datang (`07 Sep`, **Surat Jalan** dalam satuan `DOS` tanpa harga) $\rightarrow$ Bayar tempo via **Setor Tunai** dari Brankas/Kas (`15 Sep`, `Rp 16.039.156`) $\rightarrow$ Baru terima **Invoice** & **Faktur Pajak Coretax** (`DPP Nilai Lain 11/12`, `PPN Rp 1.589.466`).
+     - **Kebutuhan Desain:** Gunakan `Purchase Receipt` saat barang datang agar stok langsung tersedia (mencegah stok minus sebelum Invoice diterima), dukung **UoM Conversion** (`DOS` $\rightarrow$ `Botol/Pcs`), dan izinkan pelunasan `Payment Entry` dari **`1111 - Brankas` / `1114 - Kas Non-BBM`**.
+- **Hal yang Masih Menunggu Konfirmasi / Bahan dari User:**
+  - Kepastian pencatatan **HPP BBM** (misal Pertalite `Rp 9.640/L` = `Total Bayar - PPh 22`, di mana PPN & PBBKB melekat ke HPP).
+  - Status **PKP & pengkreditan PPN Masukan (`1161`)** untuk Pelumas/LPG, serta apakah stok Pelumas Tahap 1 dicatat **per SKU/varian** atau **global**.
+  - Contoh foto dokumen **LPG** (menyusul), hasil audit latihan entry **3 bendahara (`DEMO`, `MLG`, `RNG`)** (~2 hari lagi), dan data master **PT Asli**.
+- **File yang Diubah:**
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - Menunggu foto dokumen LPG, hasil latihan bendahara (~2 hari), dan data master PT Asli sebelum mulai implementasi penyesuaian ke Web Form & ERPNext.
+
+---
+
 ## 2026-12-21 17:22 WIB — Klarifikasi Alur Tanggal H+1 Bendahara & Tambahan Rencana Pasca Go-Live
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Diskusi & Keputusan:**
