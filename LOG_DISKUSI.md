@@ -4,6 +4,26 @@
 
 ---
 
+## 2026-12-23 08:40 WIB — Audit 5 Dataset Latihan & Implementasi 5 Koreksi Web Form (Menuju Version 9) + Master ERPNext
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Audit & Koreksi:**
+  - **Audit Read-Only ERPNext (5 Dataset Awal):** Rangkah (`RNG`) paling lengkap (`21` Sales Invoice, `20` Payment Entry, `97` Journal Entry, s/d `20–21 Des`), Kenjeran (`DEMO`) `24` Sales Invoice (`05–07 Des`), Malang (`MLG`) `3` Sales Invoice + `2` Purchase Receipt (`01 Des`). Seluruh dokumen masih berstatus `Draft`.
+  - **5 Perbaikan yang Disetujui & Diterapkan (`webapp_gas/Code.gs`, `webapp_gas/Index.html`, & ERPNext):**
+    1. **2 Angka di Belakang Koma di Semua Input & Tampilan:** Menambahkan `step="0.01"` pada `tNominal`, `eNominal`, `rHargaBeli`, `sPrice_*`, `rBuy_*`, mengganti `Math.round()` menjadi `round2()` pada Bongkar, Mutasi Kas/Bank, dan Biaya di `Code.gs` & `Index.html`, serta menampilkan `fmtRp()` (2 desimal) pada pop-up konfirmasi & notifikasi sukses.
+    2. **2 Tangki Pertamax Khusus Malang (`MLG`) Saja:** Membuat Warehouse baru **`Tangki 7 Pertamax 2 - MLG`** di `SPBU Malang (DEMO)` (Account `1151 - Persediaan BBM - MLG`). Di `Code.gs` & `Index.html`, `MLG` kini memiliki 2 baris Pertamax di Penjualan BBM (`Pertamax (Tangki 1)` & `Pertamax (Tangki 2)`) dan 2 opsi tangki Pertamax saat Bongkar, sedangkan `RNG` dan `DEMO` tetap 1 tangki Pertamax.
+    3. **Pembelian Menggunakan `No. SO` (Bukan `No. LO`):** Mengubah label tab, dropdown proses, placeholder, ringkasan, dan parameter `noSo` menjadi berbasis **`Nomor SO`** di seluruh SPBU.
+    4. **Bank Mandiri Tersedia di Semua SPBU:** Menambahkan akun **`11206 - Bank Mandiri - MLG`** dan **`11201 - Bank Mandiri - DEMO`** di ERPNext (`Account Type: Bank`) serta mendaftarkannya ke `COMPANY_CATALOG` di `Code.gs` (`RNG` sudah memiliki 4 akun Bank Mandiri).
+    5. **PPh 22 Global Otomatis Dibagi per Jenis BBM:** Mengganti input PPh 22 per baris menjadi **1 input `rPphTotal`** (sesuai struk bank), lalu `Code.gs` otomatis memecahnya secara proporsional ke akun `7101–7106 - PPh 22 Final - <BBM>` dengan total debit persis sama dengan total struk bank.
+- **File yang Diubah:**
+  - `webapp_gas/Code.gs`
+  - `webapp_gas/Index.html`
+  - `LOG_DISKUSI.md`
+  - *(ERPNext `sistem-spbu-arjuna.j.frappe.cloud`: tambah `11206 - Bank Mandiri - MLG`, `11201 - Bank Mandiri - DEMO`, `Tangki 7 Pertamax 2 - MLG`)*
+- **Langkah Selanjutnya:**
+  - User menempelkan `Code.gs` & `Index.html` terbaru ke Google Apps Script dan **Deploy Version 9** agar bendahara dapat melanjutkan uji coba **5 dataset berikutnya**.
+
+---
+
 ## 2026-12-21 18:20 WIB — Bedah Dokumen Lapangan (BBM MS2/Kopra, BNI H2H Multi-SO, 2 Tangki Pertamax Malang, & Alur Pelumas)
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity *(sesi diskusi & pencatatan tanpa mengubah aplikasi)*
 - **Ringkasan Diskusi & Keputusan:**

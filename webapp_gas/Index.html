@@ -278,7 +278,7 @@
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('shift', this)">1. Penjualan BBM</button>
       <button class="tab-btn" onclick="switchTab('nonbbm', this)">2. Penjualan Oli / Non-BBM</button>
-      <button class="tab-btn" onclick="switchTab('receipt', this)">3. Pembelian / Tebus DO</button>
+      <button class="tab-btn" onclick="switchTab('receipt', this)">3. Pembelian / Tebus SO</button>
       <button class="tab-btn" onclick="switchTab('transfer', this)">4. Mutasi Kas &amp; Bank</button>
       <button class="tab-btn" onclick="switchTab('expense', this)">5. Biaya &amp; Kas</button>
       <button class="tab-btn" onclick="switchTab('report', this)">6. Rekap Laporan</button>
@@ -399,14 +399,14 @@
         <button type="submit" class="btn-submit" id="btnNonBbm">Simpan Penjualan Oli / Non-BBM</button>
       </form>
 
-      <!-- TAB 3: PEMBELIAN / TEBUS DO & BONGKAR -->
+      <!-- TAB 3: PEMBELIAN / TEBUS SO & BONGKAR -->
       <form id="formReceipt" class="panel" onsubmit="handleReceiptSubmit(event)">
         <div class="row">
           <div class="field">
             <label>Jenis Proses</label>
             <select id="rType" onchange="toggleReceiptType()">
-              <option value="tebus_do">Tebus DO (Bayar Bank, Belum Bongkar)</option>
-              <option value="bongkar">Bongkar ke Tangki (DO / ATG)</option>
+              <option value="tebus_do">Tebus SO (Bayar Bank, Belum Bongkar)</option>
+              <option value="bongkar">Bongkar ke Tangki (SO / ATG)</option>
             </select>
           </div>
           <div class="field">
@@ -417,8 +417,8 @@
 
         <div class="row">
           <div class="field">
-            <label>Nomor DO / LO Pertamina</label>
-            <input type="text" id="rNoDo" placeholder="Contoh: DO-20261201-01" required />
+            <label>Nomor SO Pertamina</label>
+            <input type="text" id="rNoDo" placeholder="Contoh: 4064789498" required />
           </div>
           <div class="field" id="fieldRBanks">
             <label>Bank Pembayar (Online)</label>
@@ -426,20 +426,23 @@
           </div>
         </div>
 
-        <!-- Mode Tebus DO: Multi-baris -->
+        <!-- Mode Tebus SO: Multi-baris + PPh 22 Global -->
         <div id="rTebusTableWrap">
           <table class="fuel-table">
             <thead>
               <tr>
                 <th>Jenis BBM</th>
-                <th style="width:100px">Liter DO</th>
-                <th style="width:110px">Harga Beli / L (Rp)</th>
-                <th style="width:115px">PPh 22 (Rp)</th>
-                <th style="text-align:right;width:125px">Total Tebus (Rp)</th>
+                <th style="width:110px">Liter SO</th>
+                <th style="width:120px">Harga Beli / L (Rp)</th>
+                <th style="text-align:right;width:135px">Total Tebus (Rp)</th>
               </tr>
             </thead>
             <tbody id="rFuelRows"></tbody>
           </table>
+          <div class="field" style="margin-top:8px;">
+            <label>PPh 22 Total Sesuai Struk Bank (Rp) &mdash; Otomatis Dibagi per Jenis BBM</label>
+            <input type="number" step="0.01" min="0" id="rPphTotal" placeholder="0" oninput="calcReceipt()" />
+          </div>
         </div>
 
         <!-- Mode Bongkar ke Tangki: Per Tangki -->
@@ -456,18 +459,18 @@
           </div>
           <div class="row">
             <div class="field">
-              <label>Liter di DO / LO</label>
+              <label>Liter di SO</label>
               <input type="number" step="0.01" id="rLiterDo" oninput="calcReceipt()" />
             </div>
             <div class="field">
-              <label>Liter Aktual (DO Bulat / ATG)</label>
+              <label>Liter Aktual (SO Bulat / ATG)</label>
               <input type="number" step="0.01" id="rLiterFlow" oninput="calcReceipt()" />
             </div>
           </div>
           <div class="row">
             <div class="field">
               <label>Harga Tebus / Liter (Rp)</label>
-              <input type="number" id="rHargaBeli" oninput="calcReceipt()" />
+              <input type="number" step="0.01" id="rHargaBeli" oninput="calcReceipt()" />
             </div>
             <div class="field">
               <label>No. Polisi Mobil Tangki</label>
@@ -481,7 +484,7 @@
         </div>
 
         <div class="summary-box" id="rSummary">
-          Total Tebus DO: <strong>Rp 0</strong>
+          Total Tebus SO: <strong>Rp 0,00</strong>
         </div>
 
         <div class="row">
@@ -490,12 +493,12 @@
             <input type="text" id="rCatatan" />
           </div>
           <div class="field">
-            <label>Foto Bukti Transfer / DO (Opsional)</label>
+            <label>Foto Bukti Transfer / SO (Opsional)</label>
             <input type="file" id="rFoto" accept="image/*" />
           </div>
         </div>
 
-        <button type="submit" class="btn-submit" id="btnReceipt">Simpan Pembelian / Tebus DO</button>
+        <button type="submit" class="btn-submit" id="btnReceipt">Simpan Pembelian / Tebus SO</button>
       </form>
 
       <!-- TAB 3: MUTASI KAS & BANK -->
@@ -512,7 +515,7 @@
           </div>
           <div class="field">
             <label>Nominal (Rp)</label>
-            <input type="number" id="tNominal" required />
+            <input type="number" step="0.01" min="0" id="tNominal" required />
           </div>
         </div>
 
@@ -549,7 +552,7 @@
           </div>
           <div class="field">
             <label>Nominal (Rp)</label>
-            <input type="number" id="eNominal" required />
+            <input type="number" step="0.01" min="0" id="eNominal" required />
           </div>
         </div>
 
@@ -595,7 +598,7 @@
               <option value="all">Semua Transaksi</option>
               <option value="shift">1. Penjualan BBM</option>
               <option value="non_bbm">2. Penjualan Oli / Non-BBM</option>
-              <option value="receipt">3. Pembelian / Tebus DO</option>
+              <option value="receipt">3. Pembelian / Tebus SO</option>
               <option value="transfer">4. Mutasi Kas &amp; Bank</option>
               <option value="expense">5. Biaya &amp; Kas</option>
             </select>
@@ -721,7 +724,8 @@
       document.getElementById('companyLabel').textContent =
         c.company + ' (' + c.abbr + ') — ' + (APP_CFG.erpConfigured ? 'Terhubung ke ERPNext' : 'Mode Log Sheets (API belum diisi)');
 
-      fillSelect('rItem', c.fuelItems.map((f) => ({ value: f.code, text: f.label })));
+      const shiftFuels = APP_CFG.fuelItems.filter((f) => f.code !== 'BBM-PERTAMINA-DEX');
+      fillSelect('rItem', c.fuelItems.filter((f) => !f.tebusHidden).map((f) => ({ value: f.code, text: f.label.replace(' (Tangki 1)', '') })));
       fillSelect('rTangki', c.tanks.map((t) => ({ value: t, text: t })));
 
       const cashOpts = c.cashSources.map((x) => ({ value: x, text: x }));
@@ -754,10 +758,18 @@
       });
     }
 
+    function getShiftFuels() {
+      return (APP_CFG && APP_CFG.fuelItems ? APP_CFG.fuelItems : []).filter((f) => f.code !== 'BBM-PERTAMINA-DEX');
+    }
+
+    function getTebusFuels() {
+      return (APP_CFG && APP_CFG.fuelItems ? APP_CFG.fuelItems : []).filter((f) => f.code !== 'BBM-PERTAMINA-DEX' && !f.tebusHidden);
+    }
+
     function buildShiftTable() {
       const tbody = document.getElementById('sFuelRows');
       tbody.innerHTML = '';
-      const mainFuels = APP_CFG.fuelItems.slice(0, 5); // Pertalite, Pertamax, Turbo, Bio Solar, Dexlite
+      const mainFuels = getShiftFuels();
       mainFuels.forEach((f, idx) => {
         const tr = document.createElement('tr');
         const tankOptsHtml = APP_CFG.tanks
@@ -766,9 +778,9 @@
         tr.innerHTML = `
           <td class="fuel-name">${f.label}</td>
           <td><input type="number" step="0.01" min="0" id="sQty_${idx}" data-code="${f.code}" placeholder="0" oninput="calcShiftTable()" /></td>
-          <td><input type="number" min="0" id="sPrice_${idx}" value="${f.price}" oninput="calcShiftTable()" /></td>
+          <td><input type="number" step="0.01" min="0" id="sPrice_${idx}" value="${f.price}" oninput="calcShiftTable()" /></td>
           <td><select id="sTank_${idx}">${tankOptsHtml}</select></td>
-          <td class="sub-rp" id="sSub_${idx}">Rp 0</td>
+          <td class="sub-rp" id="sSub_${idx}">Rp 0,00</td>
         `;
         tbody.appendChild(tr);
       });
@@ -778,14 +790,13 @@
     function buildReceiptTable() {
       const tbody = document.getElementById('rFuelRows');
       tbody.innerHTML = '';
-      const mainFuels = APP_CFG.fuelItems.slice(0, 5);
+      const mainFuels = getTebusFuels();
       mainFuels.forEach((f, idx) => {
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td class="fuel-name">${f.label}</td>
+          <td class="fuel-name">${f.label.replace(' (Tangki 1)', '')}</td>
           <td><input type="number" step="0.01" min="0" id="rQty_${idx}" data-code="${f.code}" placeholder="0" oninput="calcReceipt()" /></td>
-          <td><input type="number" min="0" id="rBuy_${idx}" value="${f.buyPrice || 0}" oninput="calcReceipt()" /></td>
-          <td><input type="number" step="0.01" min="0" id="rPph_${idx}" placeholder="0" oninput="calcReceipt()" /></td>
+          <td><input type="number" step="0.01" min="0" id="rBuy_${idx}" value="${f.buyPrice || 0}" oninput="calcReceipt()" /></td>
           <td class="sub-rp" id="rSub_${idx}">Rp 0,00</td>
         `;
         tbody.appendChild(tr);
@@ -845,7 +856,7 @@
       if (!APP_CFG) return;
       let totalL = 0;
       let totalRp = 0;
-      const count = Math.min(5, APP_CFG.fuelItems.length);
+      const count = getShiftFuels().length;
       for (let i = 0; i < count; i++) {
         const q = Number(document.getElementById('sQty_' + i).value || 0);
         const p = Number(document.getElementById('sPrice_' + i).value || 0);
@@ -885,29 +896,27 @@
       if (isTebus) {
         let totalL = 0;
         let totalRp = 0;
-        let totalPph = 0;
-        const count = Math.min(5, APP_CFG.fuelItems.length);
+        const count = getTebusFuels().length;
         for (let i = 0; i < count; i++) {
           const q = Number(document.getElementById('rQty_' + i).value || 0);
           const p = Number(document.getElementById('rBuy_' + i).value || 0);
-          const pph = Number(document.getElementById('rPph_' + i).value || 0);
           const sub = round2(q * p);
           totalL += q;
           totalRp = round2(totalRp + sub);
-          totalPph = round2(totalPph + pph);
           document.getElementById('rSub_' + i).textContent = 'Rp ' + fmtRp(sub);
         }
+        const totalPph = round2(document.getElementById('rPphTotal').value || 0);
         document.getElementById('rSummary').innerHTML =
-          'Total Liter DO: <strong>' + totalL.toFixed(0) + ' L</strong> | Tebus DO: <strong>Rp ' + fmtRp(totalRp) +
-          '</strong> | PPh 22: <strong>Rp ' + fmtRp(totalPph) + '</strong> | Total Bayar: <strong>Rp ' + fmtRp(round2(totalRp + totalPph)) + '</strong>';
+          'Total Liter SO: <strong>' + totalL.toFixed(2) + ' L</strong> | Tebus SO: <strong>Rp ' + fmtRp(totalRp) +
+          '</strong> | PPh 22 Total: <strong>Rp ' + fmtRp(totalPph) + '</strong> | Total Bayar: <strong>Rp ' + fmtRp(round2(totalRp + totalPph)) + '</strong>';
       } else {
         const doL = Number(document.getElementById('rLiterDo').value || 0);
         const fl = Number(document.getElementById('rLiterFlow').value || doL);
         const hb = Number(document.getElementById('rHargaBeli').value || 0);
         const susut = doL - fl;
-        const total = Math.round(fl * hb);
+        const total = round2(fl * hb);
         document.getElementById('rSummary').innerHTML =
-          'Susut Pengiriman: <strong>' + susut.toFixed(2) + ' L</strong> | Nilai Masuk Tangki: <strong>Rp ' + fmt(total) + '</strong>';
+          'Susut Pengiriman: <strong>' + susut.toFixed(2) + ' L</strong> | Nilai Masuk Tangki: <strong>Rp ' + fmtRp(total) + '</strong>';
       }
     }
 
@@ -986,13 +995,14 @@
       const summaryRows = [];
       let totalLiter = 0;
       let totalRp = 0;
-      const count = Math.min(5, APP_CFG.fuelItems.length);
+      const shiftList = getShiftFuels();
+      const count = shiftList.length;
       for (let i = 0; i < count; i++) {
         const elQty = document.getElementById('sQty_' + i);
         const q = Number(elQty.value || 0);
         if (q > 0) {
           const code = elQty.getAttribute('data-code');
-          const label = APP_CFG.fuelItems[i].label;
+          const label = shiftList[i].label;
           const harga = Number(document.getElementById('sPrice_' + i).value || 0);
           const tangki = document.getElementById('sTank_' + i).value;
           const sub = round2(q * harga);
@@ -1062,13 +1072,13 @@
       const foto = await readFileBase64('rFoto');
       const isTebus = document.getElementById('rType').value === 'tebus_do';
       const tanggal = document.getElementById('rTanggal').value;
-      const noDo = document.getElementById('rNoDo').value;
+      const noSo = document.getElementById('rNoDo').value;
       const bankAccount = document.getElementById('rBank').value;
       const catatan = document.getElementById('rCatatan').value;
 
       const payload = {
         operator, pin, companyAbbr: ACTIVE_ABBR, receiptType: document.getElementById('rType').value,
-        tanggal, noDo, bankAccount, catatan, fotoBase64: foto
+        tanggal, noSo, noDo: noSo, bankAccount, catatan, fotoBase64: foto
       };
 
       let detailHtml = '';
@@ -1078,30 +1088,32 @@
       if (isTebus) {
         const items = [];
         const rows = [];
-        const count = Math.min(5, APP_CFG.fuelItems.length);
+        const tebusList = getTebusFuels();
+        const count = tebusList.length;
         for (let i = 0; i < count; i++) {
           const elQty = document.getElementById('rQty_' + i);
           const q = Number(elQty.value || 0);
           if (q > 0) {
             const hargaBeli = Number(document.getElementById('rBuy_' + i).value || 0);
-            const pph22 = round2(document.getElementById('rPph_' + i).value || 0);
             const sub = round2(q * hargaBeli);
             totalRp = round2(totalRp + sub);
-            totalPph = round2(totalPph + pph22);
-            items.push({ itemCode: elQty.getAttribute('data-code'), literDo: q, hargaBeli, pph22 });
-            rows.push({ label: APP_CFG.fuelItems[i].label, q, hargaBeli, pph22, sub });
+            items.push({ itemCode: elQty.getAttribute('data-code'), literDo: q, hargaBeli });
+            rows.push({ label: tebusList[i].label.replace(' (Tangki 1)', ''), q, hargaBeli, sub });
           }
         }
-        if (!items.length) { showErr('Isi minimal 1 jenis BBM dengan liter DO > 0.'); return; }
+        if (!items.length) { showErr('Isi minimal 1 jenis BBM dengan liter SO > 0.'); return; }
+        totalPph = round2(document.getElementById('rPphTotal').value || 0);
         payload.items = items;
+        payload.pph22Total = totalPph;
         detailHtml = `
           <div class="confirm-kv">
-            <div class="k">Proses</div><div class="v">Tebus DO (Bayar Bank, Belum Bongkar)</div>
+            <div class="k">Proses</div><div class="v">Tebus SO (Bayar Bank, Belum Bongkar)</div>
             <div class="k">Bank Pembayar</div><div class="v">${escapeHtml(bankAccount)}</div>
+            <div class="k">PPh 22 Total</div><div class="v">Rp ${fmtRp(totalPph)} (dibagi otomatis per BBM)</div>
           </div>
           <table class="confirm-table">
-            <thead><tr><th>Jenis BBM</th><th class="num">Liter DO</th><th class="num">Harga</th><th class="num">PPh 22</th><th class="num">Subtotal</th></tr></thead>
-            <tbody>${rows.map((r) => `<tr><td>${escapeHtml(r.label)}</td><td class="num">${fmt(r.q)} L</td><td class="num">Rp ${fmtRp(r.hargaBeli)}</td><td class="num">Rp ${fmtRp(r.pph22)}</td><td class="num">Rp ${fmtRp(r.sub)}</td></tr>`).join('')}</tbody>
+            <thead><tr><th>Jenis BBM</th><th class="num">Liter SO</th><th class="num">Harga</th><th class="num">Subtotal</th></tr></thead>
+            <tbody>${rows.map((r) => `<tr><td>${escapeHtml(r.label)}</td><td class="num">${r.q.toFixed(2)} L</td><td class="num">Rp ${fmtRp(r.hargaBeli)}</td><td class="num">Rp ${fmtRp(r.sub)}</td></tr>`).join('')}</tbody>
           </table>
         `;
       } else {
@@ -1113,8 +1125,8 @@
         const hargaBeli = Number(document.getElementById('rHargaBeli').value || 0);
         const nopol = document.getElementById('rNopol').value;
         const awak = document.getElementById('rAwak').value;
-        if (literDo <= 0) { showErr('Liter DO harus > 0.'); return; }
-        totalRp = Math.round(literFlow * hargaBeli);
+        if (literDo <= 0) { showErr('Liter SO harus > 0.'); return; }
+        totalRp = round2(literFlow * hargaBeli);
         payload.itemCode = itemCode;
         payload.tangki = tangki;
         payload.literDo = literDo;
@@ -1125,10 +1137,10 @@
         detailHtml = `
           <div class="confirm-kv">
             <div class="k">Proses</div><div class="v">Bongkar ke Tangki (Stok Masuk)</div>
-            <div class="k">Jenis BBM</div><div class="v">${escapeHtml(itemObj ? itemObj.label : itemCode)}</div>
+            <div class="k">Jenis BBM</div><div class="v">${escapeHtml(itemObj ? itemObj.label.replace(' (Tangki 1)', '') : itemCode)}</div>
             <div class="k">Tangki Tujuan</div><div class="v">${escapeHtml(tangki)}</div>
-            <div class="k">Liter DO / Aktual</div><div class="v">${fmt(literDo)} L / ${fmt(literFlow)} L (Susut: ${fmt(literDo - literFlow)} L)</div>
-            <div class="k">Harga Beli</div><div class="v">Rp ${fmt(hargaBeli)} / L</div>
+            <div class="k">Liter SO / Aktual</div><div class="v">${literDo.toFixed(2)} L / ${literFlow.toFixed(2)} L (Susut: ${(literDo - literFlow).toFixed(2)} L)</div>
+            <div class="k">Harga Beli</div><div class="v">Rp ${fmtRp(hargaBeli)} / L</div>
             <div class="k">No. Polisi / Awak</div><div class="v">${escapeHtml(nopol || '-')} / ${escapeHtml(awak || '-')}</div>
           </div>
         `;
@@ -1138,7 +1150,7 @@
         <div class="confirm-kv">
           <div class="k">Petugas</div><div class="v">${escapeHtml(operator)}</div>
           <div class="k">Tanggal</div><div class="v">${escapeHtml(tanggal)}</div>
-          <div class="k">Nomor DO / LO</div><div class="v">${escapeHtml(noDo)}</div>
+          <div class="k">Nomor SO</div><div class="v">${escapeHtml(noSo)}</div>
           <div class="k">Catatan</div><div class="v">${escapeHtml(catatan || '-')}</div>
           <div class="k">Lampiran Foto</div><div class="v">${foto ? 'Ada' : 'Tidak ada'}</div>
         </div>
@@ -1146,7 +1158,7 @@
         <div class="modal-total"><span>Total Nilai${totalPph > 0 ? ' (+ PPh 22 Rp ' + fmtRp(totalPph) + ')' : ''}</span><span>Rp ${fmtRp(round2(totalRp + totalPph))}</span></div>
       `;
 
-      openConfirmModal('Konfirmasi Simpan Pembelian / Tebus DO', htmlBody, (doneModal) => {
+      openConfirmModal('Konfirmasi Simpan Pembelian / Tebus SO', htmlBody, (doneModal) => {
         btn.disabled = true;
         google.script.run
           .withSuccessHandler((res) => {
@@ -1154,11 +1166,11 @@
             doneModal();
             showOk('Transaksi BBM tersimpan (Rp ' + fmtRp(res.totalBeli) + (res.totalPph > 0 ? ', PPh 22: Rp ' + fmtRp(res.totalPph) : '') + '). Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
             if (isTebus) {
-              const count = Math.min(5, APP_CFG.fuelItems.length);
+              const count = getTebusFuels().length;
               for (let i = 0; i < count; i++) {
                 document.getElementById('rQty_' + i).value = '';
-                document.getElementById('rPph_' + i).value = '';
               }
+              document.getElementById('rPphTotal').value = '';
             } else {
               document.getElementById('rLiterDo').value = '';
               document.getElementById('rLiterFlow').value = '';
@@ -1177,7 +1189,7 @@
       e.preventDefault();
       const operator = document.getElementById('globalOperator').value;
       const pin = document.getElementById('globalPin').value.trim();
-      const nominal = Number(document.getElementById('tNominal').value || 0);
+      const nominal = round2(document.getElementById('tNominal').value || 0);
       if (!pin) { showErr('PIN Operator wajib diisi.'); return; }
       if (nominal <= 0) { showErr('Nominal mutasi harus > 0.'); return; }
 
@@ -1201,7 +1213,7 @@
           <div class="k">Keterangan</div><div class="v">${escapeHtml(keterangan)}</div>
           <div class="k">Lampiran Foto</div><div class="v">${foto ? 'Ada' : 'Tidak ada'}</div>
         </div>
-        <div class="modal-total"><span>Nominal Mutasi</span><span>Rp ${fmt(nominal)}</span></div>
+        <div class="modal-total"><span>Nominal Mutasi</span><span>Rp ${fmtRp(nominal)}</span></div>
       `;
 
       openConfirmModal('Konfirmasi Simpan Mutasi Kas & Bank', htmlBody, (doneModal) => {
@@ -1210,7 +1222,7 @@
           .withSuccessHandler((res) => {
             btn.disabled = false;
             doneModal();
-            showOk('Mutasi Rp ' + fmt(res.nominal) + ' tersimpan. Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
+            showOk('Mutasi Rp ' + fmtRp(res.nominal) + ' tersimpan. Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
             document.getElementById('tNominal').value = '';
             document.getElementById('tFoto').value = '';
           })
@@ -1223,7 +1235,7 @@
       e.preventDefault();
       const operator = document.getElementById('globalOperator').value;
       const pin = document.getElementById('globalPin').value.trim();
-      const nominal = Number(document.getElementById('eNominal').value || 0);
+      const nominal = round2(document.getElementById('eNominal').value || 0);
       if (!pin) { showErr('PIN Operator wajib diisi.'); return; }
       if (nominal <= 0) { showErr('Nominal biaya harus > 0.'); return; }
 
@@ -1247,7 +1259,7 @@
           <div class="k">Keterangan</div><div class="v">${escapeHtml(keterangan)}</div>
           <div class="k">Lampiran Foto</div><div class="v">${foto ? 'Ada' : 'Tidak ada'}</div>
         </div>
-        <div class="modal-total"><span>Nominal Biaya</span><span>Rp ${fmt(nominal)}</span></div>
+        <div class="modal-total"><span>Nominal Biaya</span><span>Rp ${fmtRp(nominal)}</span></div>
       `;
 
       openConfirmModal('Konfirmasi Simpan Biaya Operasional', htmlBody, (doneModal) => {
@@ -1256,7 +1268,7 @@
           .withSuccessHandler((res) => {
             btn.disabled = false;
             doneModal();
-            showOk('Biaya Rp ' + fmt(res.nominal) + ' tersimpan. Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
+            showOk('Biaya Rp ' + fmtRp(res.nominal) + ' tersimpan. Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
             document.getElementById('eNominal').value = '';
             document.getElementById('eKet').value = '';
             document.getElementById('eFoto').value = '';
@@ -1358,7 +1370,7 @@
             <div class="report-cards">
               <div class="report-card"><div class="rc-label">Penjualan BBM (${Number(s.shiftLiter || 0).toFixed(2)} L)</div><div class="rc-val">Rp ${fmtRp(s.shiftRp)}</div></div>
               <div class="report-card"><div class="rc-label">Penjualan Oli / Non-BBM</div><div class="rc-val">Rp ${fmtRp(s.nonBbmRp)}</div></div>
-              <div class="report-card"><div class="rc-label">Tebus DO / Bongkar</div><div class="rc-val">Rp ${fmtRp(s.receiptRp)}</div></div>
+              <div class="report-card"><div class="rc-label">Tebus SO / Bongkar</div><div class="rc-val">Rp ${fmtRp(s.receiptRp)}</div></div>
               <div class="report-card"><div class="rc-label">PPh 22 Penebusan</div><div class="rc-val">Rp ${fmtRp(s.pphRp)}</div></div>
               <div class="report-card"><div class="rc-label">Mutasi Kas &amp; Bank</div><div class="rc-val">Rp ${fmtRp(s.transferRp)}</div></div>
               <div class="report-card"><div class="rc-label">Biaya Operasional</div><div class="rc-val">Rp ${fmtRp(s.expenseRp)}</div></div>
