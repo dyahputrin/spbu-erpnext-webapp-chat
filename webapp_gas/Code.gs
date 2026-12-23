@@ -1263,25 +1263,113 @@ function getDraftDocuments(data) {
   return { ok: true, company: company, count: allDocs.length, docs: allDocs };
 }
 
+function autoSettlePurchaseReceiptSO(prName) {
+  const prRes = erpRequest('get', '/api/resource/Purchase Receipt/' + encodeURIComponent(prName), null);
+  if (!prRes.ok || !prRes.data) return { settled: false, reason: 'PR tidak ditemukan' };
+  const pr = prRes.data;
+  if (pr.supplier !== 'PT Pertamina Patra Niaga' || !Array.isArray(pr.items) || pr.items.length === 0) {
+    return { settled: false, reason: 'Bukan PR BBM Pertamina' };
+  }
+
+  const m = String(pr.remarks || '').match(/SO[:\s-]*([A-Za-z0-9]+)/i);
+  const noSo = m ? m[1] : '';
+  let advances = [];
+
+  if (noSo) {
+    const peFilters = JSON.stringify([
+      ['company', '=', pr.company],
+      ['payment_type', '=', 'Pay'],
+      ['party', '=', 'PT Pertamina Patra Niaga'],
+      ['docstatus', '=', 1],
+      ['unallocated_amount', '>', 0]
+    ]);
+    const peFields = JSON.stringify(['name', 'reference_no', 'remarks', 'unallocated_amount']);
+    const peUrl = '/api/resource/Payment Entry?fields=' + encodeURIComponent(peFields) +
+      '&filters=' + encodeURIComponent(peFilters) + '&order_by=' + encodeURIComponent('posting_date asc') + '&limit_page_length=30';
+    const peRes = erpRequest('get', peUrl, null);
+    if (peRes.ok && Array.isArray(peRes.data)) {
+      const matchedPe = peRes.data.find(function (pe) {
+        return String(pe.reference_no || '').indexOf(noSo) >= 0 || String(pe.remarks || '').indexOf(noSo) >= 0;
+      });
+      if (matchedPe) {
+        const unalloc = round2(matchedPe.unallocated_amount || 0);
+        const targetAmt = round2(pr.grand_total || 0);
+        const allocAmt = Math.min(unalloc, targetAmt);
+        if (allocAmt > 0) {
+          advances.push({
+            reference_type: 'Payment Entry',
+            reference_name: matchedPe.name,
+            advance_amount: unalloc,
+            allocated_amount: allocAmt
+          });
+        }
+      }
+    }
+  }
+
+  if (advances.length === 0) {
+    return { settled: false, reason: 'Tidak ada Uang Muka SO yang siap dipotong' };
+  }
+
+  const invPayload = {
+    company: pr.company,
+    supplier: pr.supplier,
+    posting_date: pr.posting_date,
+    set_posting_time: 1,
+    update_stock: 0,
+    docstatus: 1,
+    remarks: 'Pelunasan otomatis SO ' + noSo + ' dari ' + pr.name,
+    items: pr.items.map(function (it) {
+      return {
+        item_code: it.item_code,
+        qty: it.qty,
+        rate: it.rate,
+        warehouse: it.warehouse,
+        purchase_receipt: pr.name,
+        pr_detail: it.name
+      };
+    }),
+    advances: advances
+  };
+  const invRes = postToErpNext('/api/resource/Purchase Invoice', invPayload);
+  if (invRes.ok) {
+    return { settled: true, pinv: invRes.name, pe: advances[0].reference_name };
+  }
+  return { settled: false, reason: invRes.error };
+}
+
 function postDraftDocuments(data) {
   requirePrivilegedAuth(data);
   const docs = Array.isArray(data.docs) ? data.docs : [];
   if (docs.length === 0) {
     throw new Error('Pilih minimal 1 dokumen Draft untuk di-posting.');
   }
+
+  // Pastikan Payment Entry di-submit lebih dulu sebelum Purchase Receipt agar uang muka SO bisa langsung dipotong
+  const orderWeight = { 'Payment Entry': 1, 'Sales Invoice': 2, 'Journal Entry': 3, 'Purchase Receipt': 4 };
+  const sortedDocs = docs.slice().sort(function (a, b) {
+    return (orderWeight[a.doctype] || 9) - (orderWeight[b.doctype] || 9);
+  });
+
   const results = [];
   let successCount = 0;
-  docs.forEach(function (item) {
+  let settledCount = 0;
+  sortedDocs.forEach(function (item) {
     const endpoint = '/api/resource/' + encodeURIComponent(item.doctype) + '/' + encodeURIComponent(item.name);
     const res = erpRequest('put', endpoint, { docstatus: 1 });
     if (res.ok) {
       successCount++;
-      results.push({ doctype: item.doctype, name: item.name, ok: true });
+      let settleInfo = null;
+      if (item.doctype === 'Purchase Receipt') {
+        settleInfo = autoSettlePurchaseReceiptSO(item.name);
+        if (settleInfo && settleInfo.settled) settledCount++;
+      }
+      results.push({ doctype: item.doctype, name: item.name, ok: true, settleInfo: settleInfo });
     } else {
       results.push({ doctype: item.doctype, name: item.name, ok: false, error: res.error });
     }
   });
-  return { ok: true, successCount: successCount, totalCount: docs.length, results: results };
+  return { ok: true, successCount: successCount, settledCount: settledCount, totalCount: sortedDocs.length, results: results };
 }
 
 function erpRequest(method, endpoint, payload) {

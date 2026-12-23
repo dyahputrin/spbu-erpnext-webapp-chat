@@ -1781,7 +1781,7 @@
           .withSuccessHandler((res) => {
             btnPost.disabled = false;
             doneModal();
-            showOk('Posting selesai: ' + res.successCount + ' dari ' + res.totalCount + ' dokumen berhasil di-Submit.');
+            showOk('Posting selesai: ' + res.successCount + ' dari ' + res.totalCount + ' dokumen berhasil di-Submit.' + (res.settledCount > 0 ? ' (' + res.settledCount + ' SO otomatis terlunasi via Purchase Invoice)' : ''));
             loadDraftDocs();
           })
           .withFailureHandler((err) => { btnPost.disabled = false; doneModal(); showErr(err); })

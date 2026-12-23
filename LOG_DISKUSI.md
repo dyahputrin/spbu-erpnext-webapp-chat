@@ -4,6 +4,19 @@
 
 ---
 
+## 2026-12-23 19:02 WIB — Implementasi Pelunasan Otomatis SO Saat Posting PR & Catatan Alur LPG
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan:**
+  - User mengonfirmasi bahwa alur pembelian **LPG sama dengan Pelumas**: pesan $\rightarrow$ barang datang (`Purchase Receipt`) $\rightarrow$ salinan invoice (`Purchase Invoice`, Non-PKP) $\rightarrow$ bayar (`Payment Entry`) $\rightarrow$ terima kuitansi & faktur.
+  - Menambahkan `autoSettlePurchaseReceiptSO()` di `webapp_gas/Code.gs`: saat Supervisor melakukan **1-Klik Posting** atas `Purchase Receipt` BBM Pertamina, sistem memastikan `Payment Entry` di-submit lebih dulu lalu otomatis membuat & men-submit `Purchase Invoice` yang memotong uang muka SO (`Payment Entry`) terkait.
+  - Menunggu foto dokumen LPG & daftar SKU Pelumas/LPG untuk sekalian ditambahkan dan di-deploy sebagai **Version 11** (bersama update master PT Asli).
+- **File yang Diubah:**
+  - `webapp_gas/Code.gs`
+  - `webapp_gas/Index.html`
+  - `LOG_DISKUSI.md`
+
+---
+
 ## 2026-12-23 18:55 WIB — Catatan Singkatan Resmi SPBU (Untuk Setup / Perubahan Berikutnya)
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity *(catatan saja, belum diterapkan ke kode/ERPNext)*
 - **Catatan:**
