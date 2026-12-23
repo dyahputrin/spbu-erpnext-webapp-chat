@@ -4,6 +4,18 @@
 
 ---
 
+## 2026-12-23 18:55 WIB — Catatan Singkatan Resmi SPBU (Untuk Setup / Perubahan Berikutnya)
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity *(catatan saja, belum diterapkan ke kode/ERPNext)*
+- **Catatan:**
+  - Singkatan resmi SPBU yang akan dipakai pada perubahan/setup berikutnya (PT Asli):
+    - **Kenjeran:** `KJR`
+    - **Rangkah:** `RKH`
+    - **Malang:** `MLG`
+- **File yang Diubah:**
+  - `LOG_DISKUSI.md`
+
+---
+
 ## 2026-12-23 18:32 WIB — Audit Dataset Lanjutan, Keputusan Akuntansi Non-Tunai/Non-PKP/Pinjaman Pemilik, & Implementasi Menuju Version 10
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Audit & Keputusan Final:**
