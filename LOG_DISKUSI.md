@@ -32,7 +32,7 @@
   - `master_data/COA_SPBU_Demo.csv`
   - `LOG_DISKUSI.md`
 - **Langkah Selanjutnya:**
-  - User menempelkan `Code.gs` & `Index.html` terbaru ke Google Apps Script dan **Deploy Version 10**.
+  - *(Update 18:53 WIB)* **Web Form Version 10 Live & Terdeploy** di Google Apps Script (URL tetap: `https://script.google.com/macros/s/AKfycbzrsz30yAZvy8s1r5LNVTaKX2YZcAW_i1C8efJbcCy0k7BwpjSRsRgYkb5-CPkO2yVC/exec`).
   - Menunggu foto dokumen LPG & data master **PT Asli** untuk setup produksi menjelang **1 Jan 2027**.
 
 ---
