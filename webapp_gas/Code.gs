@@ -26,7 +26,6 @@ const COMPANY_CATALOG = {
     company: 'SPBU Malang (DEMO)',
     abbr: 'MLG',
     extraBanks: [
-      '11201 - Bank Bukopin - MLG',
       '11202 - Bank BCA Kas Kecil - MLG',
       '11203 - Bank BCA - MLG',
       '11204 - Bank BNI - MLG',
@@ -45,7 +44,6 @@ const COMPANY_CATALOG = {
       '11202 - Bank BCA Kas Kecil - RNG',
       '11203 - Bank Mandiri Oli - RNG',
       '11204 - Bank Mandiri K - RNG',
-      '11205 - Bank Bukopin CV Tri Patra - RNG',
       '11206 - Bank Mandiri CV Tri Patra - RNG',
       '11207 - Bank Mandiri PT Arjuna Tri Patra - RNG',
       '11208 - Bank BRI KEU - RNG'
