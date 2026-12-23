@@ -4,6 +4,18 @@
 
 ---
 
+## 2026-12-23 08:45 WIB — Catatan Modul Admin Konversi Tangki & Penanganan Dead Stock (Tahap Lanjutan)
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Diskusi & Keputusan:**
+  - User menanyakan kemungkinan modul Admin untuk mengganti fungsi/produk tangki (misal Pertamax 2 $\rightarrow$ Pertamax Turbo) dan memastikan akuntansinya ikut menyesuaikan.
+  - Disepakati masuk ke **Tahap Lanjutan / Akhir (`PROJECT_ROADMAP.md`)** (tidak mendesak sebelum Go-Live 1 Jan 2027).
+  - **Catatan Realitas Lapangan (*Dead Stock*):** Saldo tangki tidak mungkin `0 Liter` murni lewat penjualan karena selalu ada *dead stock* di dasar tangki. Maka modul konversi tangki nantinya wajib menyediakan **penyesuaian *dead stock*** (hapus buku/susut kuras tangki atau transfer sisa) sebelum produk baru diisi agar akun Penjualan/HPP/PPh 22 produk baru tetap bersih dan histori lama utuh.
+- **File yang Diubah:**
+  - `PROJECT_ROADMAP.md`
+  - `LOG_DISKUSI.md`
+
+---
+
 ## 2026-12-23 08:40 WIB — Audit 5 Dataset Latihan & Implementasi 5 Koreksi Web Form (Menuju Version 9) + Master ERPNext
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Audit & Koreksi:**

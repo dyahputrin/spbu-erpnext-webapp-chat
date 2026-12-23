@@ -47,3 +47,4 @@
 - **Dashboard Grafik Tren *Loses* (Susut) Harian/Bulanan** per tangki & jenis BBM untuk deteksi dini kebocoran/penguapan berlebih atau kebutuhan tera dispenser.
 - **Manajemen Aset & Jadwal *Maintenance* / Tera Metrologi** (memanfaatkan modul bawaan `Asset` & `Asset Maintenance` ERPNext + pengingat otomatis Telegram H-7).
 - **Checklist Kegiatan Lapangan & Lapor Insiden Pengawas** di Web Form (teks + foto Google Drive + notifikasi Telegram).
+- **Modul Admin Konversi / Penggantian Produk Tangki** (fitur tahap akhir / pasca Go-Live): memungkinkan Admin menonaktifkan/mengganti produk pada sebuah tangki (misal Pertamax 2 $\rightarrow$ Pertamax Turbo) dengan mekanisme **penyesuaian *dead stock*** (kuras/susut atau transfer sisa stok dasar tangki yang tidak bisa terjual) agar akun Penjualan, HPP, dan PPh 22 otomatis mengikuti produk baru tanpa merusak histori lama.
