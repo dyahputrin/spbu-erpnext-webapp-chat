@@ -4,6 +4,39 @@
 
 ---
 
+## 2026-12-23 18:32 WIB — Audit Dataset Lanjutan, Keputusan Akuntansi Non-Tunai/Non-PKP/Pinjaman Pemilik, & Implementasi Menuju Version 10
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Audit & Keputusan Final:**
+  1. **Audit Read-Only ERPNext (5 Dataset Lanjutan per 23 Des 2026):**
+     - `RNG` paling aktif (`23` SINV, `22` PE, `107` JE s/d `23 Des`, termasuk 14 entri lanjutan 22–23 Des), tetapi `0` Purchase Receipt. `DEMO` (`24` SINV s/d 19 Des, 3 Draft identik tgl 2 Des) & `MLG` (`01 Des`) belum ada entri baru pasca-21 Des.
+     - Seluruh dokumen `MLG` & `RNG` masih `Draft` sehingga saldo `Bin` di kedua SPBU masih `0`.
+  2. **Konfirmasi Final Aturan Akuntansi & Pajak dari User:**
+     - **HPP BBM:** PPN & PBBKB melekat ke HPP (`Total Bayar - PPh 22`).
+     - **Status PKP:** **Non-PKP** (seluruh PPN Masukan Non-BBM melekat ke HPP/biaya, tidak dikreditkan ke `1161`, dan tidak memungut PPN Keluaran).
+     - **Pelumas Tahap 1:** Dicatat **per SKU** (per varian produk) dengan *UoM Conversion* `DOS` $\rightarrow$ `Botol/Galon`.
+     - **Foto Dokumen LPG:** Menyusul besok.
+  3. **Keputusan Penjualan Non-Tunai & Pinjaman Modal Temporer Pemilik:**
+     - **Non-Tunai 4 Kanal di Penjualan BBM:** `QRIS BI` (`1133`), `Kartu Kredit` (`1132`), `EDC MyPertamina` (`1136`), dan `Langganan / Piutang Usaha` (`1131`, misal `Bus Surabaya`) dapat diinput dalam 1 form shift (sisa otomatis Tunai ke `1111 - Brankas`). Settlement EDC/QRIS mendukung potongan MDR (`6402/6403`), dan pelunasan langganan memakai `Payment Entry Receive`.
+     - **Pinjaman Modal Temporer Pemilik:** Dicatat di akun baru **`2180 - Hutang Kepada Pemilik / Pemegang Saham`** (bukan Modal Disetor/Pendapatan). Bendahara mengentri sebagai `Draft` + wajib foto bukti transfer; **Admin/Supervisor** memverifikasi & mem-posting (terutama saat pengembalian ke pemilik).
+- **Implementasi Teknis yang Dikerjakan:**
+  - **ERPNext (`sistem-spbu-arjuna.j.frappe.cloud`):** Menambahkan 6 akun baru (`1136 - Piutang EDC MyPertamina - Belum Settlement` & `2180 - Hutang Kepada Pemilik / Pemegang Saham` di `DEMO`, `MLG`, `RNG`) dan Customer `Bus Surabaya`.
+  - **`master_data/COA_SPBU_Demo.csv`:** Menambahkan akun `1136` dan `2180`.
+  - **`webapp_gas/Code.gs` & `webapp_gas/Index.html` (Siap Deploy Version 10):**
+    - Tab 1: Blok Rincian Non-Tunai 4 kanal + reklasifikasi otomatis `Journal Entry` untuk penjualan campuran.
+    - Tab 3: Dropdown **Pilih No. SO Terbuka** di mode Bongkar (*auto-fill* liter & harga beli, tetap bisa diedit).
+    - Tab 4: Tambah 4 preset baru (`Settlement QRIS / EDC` + potongan MDR, `Pelunasan Langganan`, `Pinjaman Masuk Pemilik`, `Pengembalian ke Pemilik`).
+    - Tab 8 (`8. Posting Draft`): Menu khusus **Supervisor & Admin** untuk melihat dokumen `Draft` ERPNext dan melakukan **1-Klik Posting Masal**.
+- **File yang Diubah:**
+  - `webapp_gas/Code.gs`
+  - `webapp_gas/Index.html`
+  - `master_data/COA_SPBU_Demo.csv`
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - User menempelkan `Code.gs` & `Index.html` terbaru ke Google Apps Script dan **Deploy Version 10**.
+  - Menunggu foto dokumen LPG & data master **PT Asli** untuk setup produksi menjelang **1 Jan 2027**.
+
+---
+
 ## 2026-12-23 08:45 WIB — Catatan Modul Admin Konversi Tangki & Penanganan Dead Stock (Tahap Lanjutan)
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Diskusi & Keputusan:**

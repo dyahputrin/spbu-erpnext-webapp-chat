@@ -102,6 +102,20 @@ function buildCompanyConfig(abbr) {
       { code: 'NBBM-PELUMAS', label: 'Pelumas / Oli', price: 55000, defaultWarehouse: 'Gudang Non-BBM - ' + a, income: '4201 - Penjualan Pelumas - ' + a, expense: '5201 - HPP Pelumas - ' + a },
       { code: 'NBBM-LPG-BRIGHTGAS', label: 'LPG / Bright Gas', price: 22000, defaultWarehouse: 'Gudang Non-BBM - ' + a, income: '4202 - Penjualan LPG / Bright Gas - ' + a, expense: '5202 - HPP LPG / Bright Gas - ' + a }
     ],
+    nonCashAccounts: {
+      qris_bi: '1133 - Piutang QRIS - Belum Settlement - ' + a,
+      kartu_kredit: '1132 - Piutang EDC - Belum Settlement - ' + a,
+      mypertamina: '1136 - Piutang EDC MyPertamina - Belum Settlement - ' + a,
+      piutang_usaha: '1131 - Piutang Usaha - ' + a
+    },
+    mdrAccounts: {
+      qris_bi: '6403 - MDR / Fee QRIS - ' + a,
+      kartu_kredit: '6402 - MDR / Fee EDC - ' + a,
+      mypertamina: '6402 - MDR / Fee EDC - ' + a,
+      admin_bank: '6401 - Biaya Administrasi Bank - ' + a
+    },
+    ownerLoanAccount: '2180 - Hutang Kepada Pemilik / Pemegang Saham - ' + a,
+    creditCustomers: ['Bus Surabaya'],
     expenseAccounts: [
       '6101 - Gaji & Upah Operator - ' + a,
       '6103 - Tunjangan & Bonus - ' + a,
@@ -387,6 +401,23 @@ function submitShiftSale(data) {
   totalRp = round2(totalRp);
 
   const tipeBayar = data.paymentType || 'tunai';
+  const nc = data.nonCashBreakdown || {};
+  const qrisBiRp = round2(nc.qrisBiRp || 0);
+  const kartuKreditRp = round2(nc.kartuKreditRp || 0);
+  const myPertaminaRp = round2(nc.myPertaminaRp || 0);
+  const langgananRp = round2(nc.langgananRp || 0);
+  const langgananCustomer = String(nc.langgananCustomer || 'Bus Surabaya').trim() || 'Bus Surabaya';
+  const nonCashTotal = round2(qrisBiRp + kartuKreditRp + myPertaminaRp + langgananRp);
+
+  if (nonCashTotal > totalRp) {
+    throw new Error('Total Non-Tunai (Rp ' + nonCashTotal + ') tidak boleh melebihi Total Penjualan (Rp ' + totalRp + ').');
+  }
+
+  const tunaiRp = tipeBayar === 'piutang' && nonCashTotal === 0
+    ? 0
+    : round2(totalRp - nonCashTotal);
+  const piutangAkhirRp = round2(totalRp - tunaiRp);
+
   const fotoUrl = data.fotoBase64
     ? savePhotoToDrive(data.fotoBase64, 'PENJUALAN_' + data.tanggal + '_' + tipeBayar.toUpperCase() + '.jpg')
     : '';
@@ -396,23 +427,29 @@ function submitShiftSale(data) {
 
   const props = PropertiesService.getScriptProperties();
   if (props.getProperty('ERPNEXT_API_KEY') && props.getProperty('ERPNEXT_API_SECRET')) {
+    const pureSingleCustomer = (tunaiRp === 0 && langgananRp === totalRp && qrisBiRp === 0 && kartuKreditRp === 0 && myPertaminaRp === 0);
     const invPayload = {
       company: company,
-      customer: 'Pelanggan Umum SPBU',
+      customer: pureSingleCustomer ? langgananCustomer : 'Pelanggan Umum SPBU',
       posting_date: data.tanggal,
       set_posting_time: 1,
       update_stock: 1,
-      remarks: 'Pembayaran: ' + tipeBayar.toUpperCase() + ' | Input: ' + data.operator + (data.catatan ? ' | ' + data.catatan : '') + (fotoUrl ? ' | Foto: ' + fotoUrl : ''),
+      remarks: 'Pembayaran: ' + (nonCashTotal > 0 ? 'CAMPURAN/NON-TUNAI' : tipeBayar.toUpperCase()) +
+        (qrisBiRp > 0 ? ' | QRIS BI: ' + qrisBiRp : '') +
+        (kartuKreditRp > 0 ? ' | Kartu Kredit: ' + kartuKreditRp : '') +
+        (myPertaminaRp > 0 ? ' | MyPertamina: ' + myPertaminaRp : '') +
+        (langgananRp > 0 ? ' | ' + langgananCustomer + ': ' + langgananRp : '') +
+        ' | Input: ' + data.operator + (data.catatan ? ' | ' + data.catatan : '') + (fotoUrl ? ' | Foto: ' + fotoUrl : ''),
       items: erpItems
     };
 
-    if (tipeBayar === 'tunai') {
+    if (tunaiRp > 0) {
       invPayload.is_pos = 1;
       invPayload.payments = [
         {
           mode_of_payment: 'Cash',
           account: '1111 - Brankas (Kas Besar) - ' + abbr,
-          amount: totalRp
+          amount: tunaiRp
         }
       ];
     }
@@ -421,6 +458,41 @@ function submitShiftSale(data) {
     if (res.ok) {
       erpStatus = 'DRAFT_ERPNEXT';
       erpDoc = res.name || '';
+
+      // Reklasifikasi porsi Non-Tunai dari Pelanggan Umum SPBU ke akun Piutang masing-masing kanal/customer
+      if (!pureSingleCustomer && nonCashTotal > 0) {
+        const piutangUsahaAcc = '1131 - Piutang Usaha - ' + abbr;
+        const jeAccounts = [];
+        if (qrisBiRp > 0) {
+          jeAccounts.push({ account: '1133 - Piutang QRIS - Belum Settlement - ' + abbr, debit_in_account_currency: qrisBiRp });
+        }
+        if (kartuKreditRp > 0) {
+          jeAccounts.push({ account: '1132 - Piutang EDC - Belum Settlement - ' + abbr, debit_in_account_currency: kartuKreditRp });
+        }
+        if (myPertaminaRp > 0) {
+          jeAccounts.push({ account: '1136 - Piutang EDC MyPertamina - Belum Settlement - ' + abbr, debit_in_account_currency: myPertaminaRp });
+        }
+        if (langgananRp > 0) {
+          jeAccounts.push({ account: piutangUsahaAcc, party_type: 'Customer', party: langgananCustomer, debit_in_account_currency: langgananRp });
+        }
+        jeAccounts.push({
+          account: piutangUsahaAcc,
+          party_type: 'Customer',
+          party: 'Pelanggan Umum SPBU',
+          credit_in_account_currency: nonCashTotal
+        });
+
+        const jeRes = postToErpNext('/api/resource/Journal Entry', {
+          company: company,
+          posting_date: data.tanggal,
+          voucher_type: 'Journal Entry',
+          user_remark: 'Reklasifikasi Non-Tunai dari ' + erpDoc + ' | Input: ' + data.operator,
+          accounts: jeAccounts
+        });
+        if (jeRes.ok && jeRes.name) {
+          erpDoc = erpDoc + ' + ' + jeRes.name;
+        }
+      }
     } else {
       erpStatus = 'ERROR: ' + res.error;
     }
@@ -428,17 +500,17 @@ function submitShiftSale(data) {
 
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const shiftSheet = ss.getSheetByName(SHEET_NAMES.SHIFT);
-  validItems.forEach(function (it) {
-    const tunai = tipeBayar === 'tunai' ? it.subtotal : 0;
-    const nonTunai = tipeBayar === 'piutang' ? it.subtotal : 0;
+  validItems.forEach(function (it, idx) {
+    const shareNonCash = idx === 0 ? piutangAkhirRp : 0;
+    const shareTunai = idx === 0 ? tunaiRp : 0;
     shiftSheet.appendRow([
       new Date(), data.tanggal, data.shift || 'Harian', data.operator, 'REKAP', it.itemCode, it.tangki,
-      0, it.liter, it.liter, it.harga, it.subtotal, tunai, nonTunai, 0,
+      0, it.liter, it.liter, it.harga, it.subtotal, shareTunai, shareNonCash, 0,
       fotoUrl, erpStatus, erpDoc, data.catatan || ''
     ]);
   });
 
-  return { ok: true, liter: totalLiter, totalRp: totalRp, itemCount: validItems.length, erpStatus: erpStatus, erpDoc: erpDoc };
+  return { ok: true, liter: totalLiter, totalRp: totalRp, tunaiRp: tunaiRp, nonCashTotal: piutangAkhirRp, itemCount: validItems.length, erpStatus: erpStatus, erpDoc: erpDoc };
 }
 
 function submitFuelReceipt(data) {
@@ -612,16 +684,39 @@ function submitFuelReceipt(data) {
 function submitCashTransfer(data) {
   verifyOperatorPin(data.operator, data.pin);
 
+  const mode = data.transferMode || 'normal';
   const nominal = round2(data.nominal);
+  const mdrFee = round2(data.mdrFee || 0);
   if (nominal <= 0) {
     throw new Error('Nominal mutasi harus lebih dari 0.');
   }
-  if (data.dariAkun === data.keAkun) {
+  if (mdrFee < 0 || mdrFee >= nominal) {
+    throw new Error('Potongan MDR / biaya admin harus >= 0 dan lebih kecil dari nominal bruto.');
+  }
+
+  const ctx = resolveCompanyContext(data);
+  const abbr = ctx.abbr;
+  const company = ctx.company;
+  const ownerLoanAcc = '2180 - Hutang Kepada Pemilik / Pemegang Saham - ' + abbr;
+
+  let dariLabel = data.dariAkun || '';
+  let keLabel = data.keAkun || '';
+  if (mode === 'normal' && dariLabel === keLabel) {
     throw new Error('Akun asal dan akun tujuan tidak boleh sama.');
+  }
+  if (mode === 'owner_loan_in') {
+    dariLabel = ownerLoanAcc;
+    keLabel = data.keAkun;
+  } else if (mode === 'owner_loan_out') {
+    dariLabel = data.dariAkun;
+    keLabel = ownerLoanAcc;
+  } else if (mode === 'customer_payment') {
+    dariLabel = 'Customer: ' + (data.customerName || 'Bus Surabaya');
+    keLabel = data.keAkun;
   }
 
   const fotoUrl = data.fotoBase64
-    ? savePhotoToDrive(data.fotoBase64, 'MUTASI_' + data.tanggal + '.jpg')
+    ? savePhotoToDrive(data.fotoBase64, 'MUTASI_' + mode.toUpperCase() + '_' + data.tanggal + '.jpg')
     : '';
 
   let erpStatus = 'QUEUED (API belum diisi)';
@@ -629,33 +724,69 @@ function submitCashTransfer(data) {
 
   const props = PropertiesService.getScriptProperties();
   if (props.getProperty('ERPNEXT_API_KEY') && props.getProperty('ERPNEXT_API_SECRET')) {
-    const ctx = resolveCompanyContext(data);
-    const company = ctx.company;
-    const res = postToErpNext('/api/resource/Journal Entry', {
-      company: company,
-      posting_date: data.tanggal,
-      voucher_type: 'Contra Entry',
-      user_remark: data.keterangan + ' | Input: ' + data.operator + (fotoUrl ? ' | Bukti: ' + fotoUrl : ''),
-      accounts: [
-        { account: data.keAkun, debit_in_account_currency: nominal },
-        { account: data.dariAkun, credit_in_account_currency: nominal }
-      ]
-    });
-    if (res.ok) {
+    let res = null;
+    if (mode === 'customer_payment') {
+      const cust = String(data.customerName || 'Bus Surabaya').trim();
+      res = postToErpNext('/api/resource/Payment Entry', {
+        company: company,
+        payment_type: 'Receive',
+        party_type: 'Customer',
+        party: cust,
+        posting_date: data.tanggal,
+        paid_from: '1131 - Piutang Usaha - ' + abbr,
+        paid_to: data.keAkun,
+        paid_amount: nominal,
+        received_amount: nominal,
+        reference_no: String(data.referenceNo || ('LUNAS-' + data.tanggal)).trim(),
+        reference_date: data.tanggal,
+        remarks: data.keterangan + ' | Customer: ' + cust + ' | Input: ' + data.operator + (fotoUrl ? ' | Bukti: ' + fotoUrl : '')
+      });
+    } else if (mode === 'settlement') {
+      const netBank = round2(nominal - mdrFee);
+      const jeAccounts = [
+        { account: data.keAkun, debit_in_account_currency: netBank }
+      ];
+      if (mdrFee > 0) {
+        const mdrAcc = data.mdrAccount || ('6402 - MDR / Fee EDC - ' + abbr);
+        jeAccounts.push({ account: mdrAcc, debit_in_account_currency: mdrFee });
+      }
+      jeAccounts.push({ account: data.dariAkun, credit_in_account_currency: nominal });
+      res = postToErpNext('/api/resource/Journal Entry', {
+        company: company,
+        posting_date: data.tanggal,
+        voucher_type: 'Bank Entry',
+        user_remark: data.keterangan + (mdrFee > 0 ? ' (MDR: Rp ' + mdrFee + ')' : '') + ' | Input: ' + data.operator + (fotoUrl ? ' | Bukti: ' + fotoUrl : ''),
+        accounts: jeAccounts
+      });
+    } else {
+      const isOwnerLoan = (mode === 'owner_loan_in' || mode === 'owner_loan_out');
+      res = postToErpNext('/api/resource/Journal Entry', {
+        company: company,
+        posting_date: data.tanggal,
+        voucher_type: isOwnerLoan ? 'Bank Entry' : 'Contra Entry',
+        user_remark: (isOwnerLoan ? '[' + mode.toUpperCase() + '] ' : '') + data.keterangan + ' | Input: ' + data.operator + (fotoUrl ? ' | Bukti: ' + fotoUrl : ''),
+        accounts: [
+          { account: keLabel, debit_in_account_currency: nominal },
+          { account: dariLabel, credit_in_account_currency: nominal }
+        ]
+      });
+    }
+
+    if (res && res.ok) {
       erpStatus = 'DRAFT_ERPNEXT';
       erpDoc = res.name || '';
     } else {
-      erpStatus = 'ERROR: ' + res.error;
+      erpStatus = 'ERROR: ' + (res ? res.error : 'Gagal');
     }
   }
 
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   ss.getSheetByName(SHEET_NAMES.TRANSFER).appendRow([
-    new Date(), data.tanggal, data.operator, data.dariAkun, data.keAkun,
-    nominal, data.keterangan, fotoUrl, erpStatus, erpDoc
+    new Date(), data.tanggal, data.operator, dariLabel, keLabel,
+    nominal, data.keterangan + (mdrFee > 0 ? ' [MDR: ' + mdrFee + ']' : ''), fotoUrl, erpStatus, erpDoc
   ]);
 
-  return { ok: true, nominal: nominal, erpStatus: erpStatus, erpDoc: erpDoc };
+  return { ok: true, nominal: nominal, mdrFee: mdrFee, erpStatus: erpStatus, erpDoc: erpDoc };
 }
 
 function submitExpense(data) {
@@ -1044,29 +1175,146 @@ function updateOperatorPinByAdmin(data) {
   throw new Error('Petugas "' + targetName + '" tidak ditemukan di Master_Operator.');
 }
 
-function postToErpNext(endpoint, payload) {
+function requirePrivilegedAuth(data) {
+  verifyOperatorPin(data.operator, data.pin);
+  const role = getOperatorRole(data.operator).toLowerCase();
+  if (role !== 'admin' && role !== 'supervisor') {
+    throw new Error('Akses ditolak: hanya Supervisor atau Admin yang berhak melakukan aksi ini.');
+  }
+  return role;
+}
+
+function getOpenPurchaseSOs(data) {
+  verifyOperatorPin(data.operator, data.pin);
+  const ctx = resolveCompanyContext(data);
+  const company = ctx.company;
+
+  const peFilters = JSON.stringify([
+    ['company', '=', company],
+    ['payment_type', '=', 'Pay'],
+    ['party', '=', 'PT Pertamina Patra Niaga'],
+    ['docstatus', '!=', 2]
+  ]);
+  const peFields = JSON.stringify(['name', 'posting_date', 'reference_no', 'paid_amount', 'remarks', 'docstatus']);
+  const peUrl = '/api/resource/Payment Entry?fields=' + encodeURIComponent(peFields) +
+    '&filters=' + encodeURIComponent(peFilters) + '&order_by=' + encodeURIComponent('posting_date desc') + '&limit_page_length=30';
+  const peRes = erpRequest('get', peUrl, null);
+  if (!peRes.ok) {
+    return { ok: false, error: peRes.error, items: [] };
+  }
+
+  const prFilters = JSON.stringify([['company', '=', company], ['docstatus', '!=', 2]]);
+  const prFields = JSON.stringify(['name', 'remarks']);
+  const prUrl = '/api/resource/Purchase Receipt?fields=' + encodeURIComponent(prFields) +
+    '&filters=' + encodeURIComponent(prFilters) + '&limit_page_length=60';
+  const prRes = erpRequest('get', prUrl, null);
+  const prRemarksList = (prRes.ok && Array.isArray(prRes.data)) ? prRes.data.map(function (p) { return String(p.remarks || ''); }) : [];
+
+  const list = (peRes.data || []).map(function (pe) {
+    const rawSo = String(pe.reference_no || '').replace(/^SO[-\s]*/i, '').trim() || pe.name;
+    const matchedPrCount = prRemarksList.filter(function (rm) { return rm.indexOf(rawSo) >= 0; }).length;
+    return {
+      peName: pe.name,
+      noSo: rawSo,
+      tanggal: pe.posting_date,
+      paidAmount: Number(pe.paid_amount || 0),
+      remarks: String(pe.remarks || ''),
+      bongkarCount: matchedPrCount,
+      docstatus: pe.docstatus
+    };
+  });
+
+  return { ok: true, items: list };
+}
+
+function getDraftDocuments(data) {
+  requirePrivilegedAuth(data);
+  const ctx = resolveCompanyContext(data);
+  const company = ctx.company;
+  const doctypes = ['Sales Invoice', 'Purchase Receipt', 'Payment Entry', 'Journal Entry'];
+  const allDocs = [];
+
+  doctypes.forEach(function (dt) {
+    const filters = JSON.stringify([['company', '=', company], ['docstatus', '=', 0]]);
+    const fields = dt === 'Sales Invoice' ? ['name', 'posting_date', 'customer', 'grand_total', 'remarks']
+      : dt === 'Purchase Receipt' ? ['name', 'posting_date', 'supplier', 'grand_total', 'remarks']
+      : dt === 'Payment Entry' ? ['name', 'posting_date', 'party', 'paid_amount', 'reference_no', 'remarks']
+      : ['name', 'posting_date', 'voucher_type', 'total_debit', 'user_remark'];
+    const url = '/api/resource/' + encodeURIComponent(dt) +
+      '?fields=' + encodeURIComponent(JSON.stringify(fields)) +
+      '&filters=' + encodeURIComponent(filters) +
+      '&order_by=' + encodeURIComponent('posting_date asc') + '&limit_page_length=100';
+    const res = erpRequest('get', url, null);
+    if (res.ok && Array.isArray(res.data)) {
+      res.data.forEach(function (d) {
+        allDocs.push({
+          doctype: dt,
+          name: d.name,
+          postingDate: d.posting_date,
+          party: d.customer || d.supplier || d.party || d.voucher_type || '-',
+          amount: Number(d.grand_total || d.paid_amount || d.total_debit || 0),
+          remark: String(d.remarks || d.user_remark || d.reference_no || '')
+        });
+      });
+    }
+  });
+
+  allDocs.sort(function (a, b) { return a.postingDate.localeCompare(b.postingDate); });
+  return { ok: true, company: company, count: allDocs.length, docs: allDocs };
+}
+
+function postDraftDocuments(data) {
+  requirePrivilegedAuth(data);
+  const docs = Array.isArray(data.docs) ? data.docs : [];
+  if (docs.length === 0) {
+    throw new Error('Pilih minimal 1 dokumen Draft untuk di-posting.');
+  }
+  const results = [];
+  let successCount = 0;
+  docs.forEach(function (item) {
+    const endpoint = '/api/resource/' + encodeURIComponent(item.doctype) + '/' + encodeURIComponent(item.name);
+    const res = erpRequest('put', endpoint, { docstatus: 1 });
+    if (res.ok) {
+      successCount++;
+      results.push({ doctype: item.doctype, name: item.name, ok: true });
+    } else {
+      results.push({ doctype: item.doctype, name: item.name, ok: false, error: res.error });
+    }
+  });
+  return { ok: true, successCount: successCount, totalCount: docs.length, results: results };
+}
+
+function erpRequest(method, endpoint, payload) {
   const props = PropertiesService.getScriptProperties();
   const baseUrl = (props.getProperty('ERPNEXT_URL') || '').replace(/\/+$/, '');
   const apiKey = props.getProperty('ERPNEXT_API_KEY');
   const apiSecret = props.getProperty('ERPNEXT_API_SECRET');
+  if (!baseUrl || !apiKey || !apiSecret) {
+    return { ok: false, error: 'Kredensial API ERPNext belum dikonfigurasi.' };
+  }
 
   try {
-    const resp = UrlFetchApp.fetch(baseUrl + endpoint, {
-      method: 'post',
+    const opts = {
+      method: method,
       contentType: 'application/json',
-      headers: {
-        Authorization: 'token ' + apiKey + ':' + apiSecret
-      },
-      payload: JSON.stringify(payload),
+      headers: { Authorization: 'token ' + apiKey + ':' + apiSecret },
       muteHttpExceptions: true
-    });
+    };
+    if (payload !== null && payload !== undefined) {
+      opts.payload = JSON.stringify(payload);
+    }
+    const resp = UrlFetchApp.fetch(baseUrl + endpoint, opts);
     const code = resp.getResponseCode();
     const json = JSON.parse(resp.getContentText() || '{}');
-    if (code >= 200 && code < 300 && json.data) {
-      return { ok: true, name: json.data.name };
+    if (code >= 200 && code < 300 && json.data !== undefined) {
+      return { ok: true, name: json.data && json.data.name ? json.data.name : '', data: json.data };
     }
     return { ok: false, error: 'HTTP ' + code + ' ' + (json.exception || json._server_messages || resp.getContentText()) };
   } catch (err) {
     return { ok: false, error: err.message };
   }
+}
+
+function postToErpNext(endpoint, payload) {
+  return erpRequest('post', endpoint, payload);
 }

@@ -18,6 +18,7 @@ name,account_name,account_number,parent_account,is_group,root_type,report_type,a
 1133 - Piutang QRIS - Belum Settlement - DEMO,Piutang QRIS - Belum Settlement,1133,1130 - Piutang - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
 1134 - Piutang Karyawan / Kasbon - DEMO,Piutang Karyawan / Kasbon,1134,1130 - Piutang - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
 1135 - Piutang Selisih Kurang Setor Shift - DEMO,Piutang Selisih Kurang Setor Shift,1135,1130 - Piutang - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1136 - Piutang EDC MyPertamina - Belum Settlement - DEMO,Piutang EDC MyPertamina - Belum Settlement,1136,1130 - Piutang - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
 1140 - Uang Muka & Deposit - DEMO,Uang Muka & Deposit,1140,1100 - Aset Lancar - DEMO,1,Asset,Balance Sheet,Current Asset,IDR,SPBU Demo,0
 1141 - Uang Muka DO Pertamina (Deposit Tebus) - DEMO,Uang Muka DO Pertamina (Deposit Tebus),1141,1140 - Uang Muka & Deposit - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
 1142 - Uang Muka Pembelian Non-BBM - DEMO,Uang Muka Pembelian Non-BBM,1142,1140 - Uang Muka & Deposit - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
@@ -85,6 +86,7 @@ name,account_name,account_number,parent_account,is_group,root_type,report_type,a
 2153 - Jasa Diterima Belum Ditagih - DEMO,Jasa Diterima Belum Ditagih,2153,2150 - Kewajiban Stok & Aset Belum Ditagih - DEMO,0,Liability,Balance Sheet,Service Received But Not Billed,IDR,SPBU Demo,0
 2160 - Hutang Bank Jangka Pendek - DEMO,Hutang Bank Jangka Pendek,2160,2100 - Kewajiban Lancar - DEMO,0,Liability,Balance Sheet,,IDR,SPBU Demo,0
 2170 - Laba Rugi Antar Perusahaan Belum Terealisasi - DEMO,Laba Rugi Antar Perusahaan Belum Terealisasi,2170,2100 - Kewajiban Lancar - DEMO,0,Liability,Balance Sheet,,IDR,SPBU Demo,0
+2180 - Hutang Kepada Pemilik / Pemegang Saham - DEMO,Hutang Kepada Pemilik / Pemegang Saham,2180,2100 - Kewajiban Lancar - DEMO,0,Liability,Balance Sheet,,IDR,SPBU Demo,0
 2200 - Kewajiban Jangka Panjang - DEMO,Kewajiban Jangka Panjang,2200,2000 - KEWAJIBAN - DEMO,1,Liability,Balance Sheet,,IDR,SPBU Demo,0
 2210 - Hutang Bank Jangka Panjang - DEMO,Hutang Bank Jangka Panjang,2210,2200 - Kewajiban Jangka Panjang - DEMO,0,Liability,Balance Sheet,,IDR,SPBU Demo,0
 2220 - Hutang Pemilik / Pihak Berelasi - DEMO,Hutang Pemilik / Pihak Berelasi,2220,2200 - Kewajiban Jangka Panjang - DEMO,0,Liability,Balance Sheet,,IDR,SPBU Demo,0
