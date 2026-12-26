@@ -9,8 +9,10 @@
 - **Ringkasan Diskusi & Keputusan:**
   - Selama masa paralel run (MYOB masih berjalan berdampingan dengan ERPNext), **Supervisor ERP = orang yang sama dengan peng-entry MYOB**.
   - Diputuskan memakai **Opsi A**: **Rekap Harian Siap Entry MYOB** langsung di **Tab 8** (filter tanggal `DD/MM/YYYY` & SPBU, status `POSTED` vs `DRAFT`, total kontrol, tombol **Cetak / Simpan PDF** A4, dan **Download CSV**) — **tanpa** kirim email otomatis per transaksi maupun email ke diri sendiri.
-  - Tidak perlu diterapkan mendadak di Demo sekarang (ditambahkan jika ada revisi Demo berikutnya), tetapi **wajib dimasukkan saat setup Web Form produksi PT Asli (`KJR`, `RKH`, `MLG`)**.
+  - Tidak perlu diterapkan mendadak di Demo sekarang (ditambahkan jika ada revisi Demo berikutnya), tetapi **wajib dimasukkan saat setup Web Form produksi PT Asli (`KJR`, `RKH`, `MLG`)** dengan *feature flag* `ENABLE_MYOB_REKAP`.
+  - Dibuatkan file contoh format **`Contoh_Rekap_Harian_MYOB.docx`** (A4 landscape siap cetak/diskusi dengan Supervisor).
 - **File yang Diubah:**
+  - `Contoh_Rekap_Harian_MYOB.docx`
   - `LOG_DISKUSI.md`
 - **Langkah Selanjutnya:**
   - Menunggu data master **PT Asli** (`KJR`, `RKH`, `MLG`) untuk setup produksi mulai **27 Des 2026** menuju Go-Live **1 Jan 2027**.
