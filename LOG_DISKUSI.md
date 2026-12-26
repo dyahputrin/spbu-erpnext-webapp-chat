@@ -26,7 +26,7 @@
   - *(Update 20:51 WIB)* Pecah SKU **LPG** menjadi 3 ukuran botol: **`NBBM-LPG-3KG` (3 kg)**, **`NBBM-LPG-5KG` (5 kg)**, dan **`NBBM-LPG-12KG` (12 kg)** di `Code.gs`, `Index.html`, dan `Items_SPBU_Demo.csv`.
   - **Verifikasi:** `SYNTAX_OK` (`node` `vm.Script`).
 - **Yang Masih Menunggu:**
-  - **Login ERPNext Desk** di panel browser agar agen dapat membuat 6 akun baru (`1137` & `1138` di `DEMO`, `MLG`, `RNG`) + Supplier `Supplier Non-BBM` di ERPNext Demo.
+  - *(Update 21:02 WIB)* **10/10 master data ERPNext Demo selesai dibuat & terverifikasi:** 6 akun (`1137 - Piutang EDC Mandiri` & `1138 - Piutang EDC BRI` di `DEMO`, `MLG`, `RNG`), Supplier `Supplier Non-BBM`, dan 3 item LPG (`NBBM-LPG-3KG`, `NBBM-LPG-5KG`, `NBBM-LPG-12KG`).
   - Deploy kode terbaru ke Google Apps Script sebagai **Version 11**.
   - Data master **PT Asli** (`KJR`, `RKH`, `MLG`) untuk setup mulai **27 Des 2026** menuju Go-Live **1 Jan 2027**.
 - **File yang Diubah:**
