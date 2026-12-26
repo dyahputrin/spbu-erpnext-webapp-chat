@@ -27,7 +27,7 @@
   - **Verifikasi:** `SYNTAX_OK` (`node` `vm.Script`).
 - **Yang Masih Menunggu:**
   - *(Update 21:02 WIB)* **10/10 master data ERPNext Demo selesai dibuat & terverifikasi:** 6 akun (`1137 - Piutang EDC Mandiri` & `1138 - Piutang EDC BRI` di `DEMO`, `MLG`, `RNG`), Supplier `Supplier Non-BBM`, dan 3 item LPG (`NBBM-LPG-3KG`, `NBBM-LPG-5KG`, `NBBM-LPG-12KG`).
-  - Deploy kode terbaru ke Google Apps Script sebagai **Version 11**.
+  - *(Update 21:16 WIB)* **Web Form Version 11 Live & Terdeploy** di Google Apps Script (URL tetap: `https://script.google.com/macros/s/AKfycbzrsz30yAZvy8s1r5LNVTaKX2YZcAW_i1C8efJbcCy0k7BwpjSRsRgYkb5-CPkO2yVC/exec`). **Modul Pencatatan Tera & Uji Takar Dispenser** sudah dicatat ke **Tahap 2** di `PROJECT_ROADMAP.md`.
   - Data master **PT Asli** (`KJR`, `RKH`, `MLG`) untuk setup mulai **27 Des 2026** menuju Go-Live **1 Jan 2027**.
 - **File yang Diubah:**
   - `master_data/COA_SPBU_Demo.csv`

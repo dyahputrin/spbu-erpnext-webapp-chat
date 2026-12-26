@@ -34,6 +34,7 @@
 
 ### Tahap 2 — Otomatisasi Tablet Lapangan (Uji di 1 SPBU Percontohan Dulu, Lalu Sebar)
 - Tambahkan fitur **foto layar totalisator** di Web Form Tablet $\rightarrow$ Gemini AI mengisi angka otomatis $\rightarrow$ verifikasi 2 detik oleh operator.
+- **Modul Pencatatan Tera & Uji Takar Dispenser:** mencatat pengambilan liter tera (yang kembali ke tangki pendam) + hasil uji takar akurasi tiap dispenser/nozzle + foto bukti bejana ukur/log tera & saksi pengawas, yang tersinkronisasi otomatis untuk mengurangi totalisator penjualan (mencegah manipulasi & menjadi arsip audit metrologi/Pertamina).
 - Kas kecil kasir: nominal kecil langsung foto nota; nominal besar ajukan izin $\rightarrow$ tombol **Setujui/Tolak** di Telegram pemilik.
 - Rekap otomatis **Rapor Prestasi Bulanan Karyawan** (liter terjual, omzet, Non-BBM, *zero selisih*).
 
