@@ -470,7 +470,7 @@
             </div>
             <div class="field" id="rNbbmItemWrap">
               <label>Produk Non-BBM</label>
-              <select id="rNbbmItem">
+              <select id="rNbbmItem" onchange="onNbbmItemChange()">
                 <option value="NBBM-PELUMAS">Pelumas / Oli</option>
                 <option value="NBBM-LPG-BRIGHTGAS">LPG / Bright Gas</option>
               </select>
@@ -479,16 +479,16 @@
           <div id="rNbbmDatangFields">
             <div class="row">
               <div class="field">
-                <label>Jumlah DOS / Kemasan Datang</label>
+                <label id="rNbbmQtyLabel">Jumlah DOS / Kemasan Datang</label>
                 <input type="number" step="0.01" min="0" id="rNbbmQtyKemas" placeholder="Contoh: 10" oninput="calcReceipt()" />
               </div>
-              <div class="field">
-                <label>Isi per DOS (1 jika LPG/Satuan)</label>
+              <div class="field" id="rNbbmIsiWrap">
+                <label>Isi per DOS (Botol / Galon)</label>
                 <input type="number" step="1" min="1" id="rNbbmIsi" value="1" oninput="calcReceipt()" />
               </div>
             </div>
             <div class="field">
-              <label>Estimasi Harga Beli per Unit / Botol (Rp, boleh 0 jika Surat Jalan tanpa harga)</label>
+              <label id="rNbbmHargaLabel">Estimasi Harga Beli per Botol / Unit (Rp, boleh 0 jika Surat Jalan tanpa harga)</label>
               <input type="number" step="0.01" min="0" id="rNbbmHargaUnit" value="0" oninput="calcReceipt()" />
             </div>
           </div>
@@ -1100,6 +1100,7 @@
         document.getElementById('rNbbmNomFields').style.display = (isNbbmBayar || isNbbmInv) ? 'block' : 'none';
         document.getElementById('rNbbmInvQtyWrap').style.display = isNbbmInv ? 'block' : 'none';
         document.getElementById('rNbbmNomLabel').textContent = isNbbmInv ? 'Total Tagihan Invoice (Non-PKP, termasuk PPN) (Rp)' : 'Nominal Pembayaran ke Supplier (Rp)';
+        onNbbmItemChange();
       }
 
       if (isNbbmBayar && APP_CFG) {
@@ -1110,6 +1111,20 @@
         const bankOpts = (APP_CFG.cashSources || []).filter((x) => x.includes('Bank')).map((x) => ({ value: x, text: x }));
         fillSelect('rBank', bankOpts.length ? bankOpts : (APP_CFG.cashSources || []).map((x) => ({ value: x, text: x })));
       }
+      calcReceipt();
+    }
+
+    function onNbbmItemChange() {
+      const isLpg = document.getElementById('rNbbmItem').value === 'NBBM-LPG-BRIGHTGAS';
+      const isiWrap = document.getElementById('rNbbmIsiWrap');
+      const qtyLabel = document.getElementById('rNbbmQtyLabel');
+      const hargaLabel = document.getElementById('rNbbmHargaLabel');
+      if (isiWrap) isiWrap.style.display = isLpg ? 'none' : 'block';
+      if (isLpg) document.getElementById('rNbbmIsi').value = '1';
+      if (qtyLabel) qtyLabel.textContent = isLpg ? 'Jumlah Botol Datang' : 'Jumlah DOS / Kemasan Datang';
+      if (hargaLabel) hargaLabel.textContent = isLpg
+        ? 'Estimasi Harga Beli per Botol (Rp, boleh 0 jika Surat Jalan tanpa harga)'
+        : 'Estimasi Harga Beli per Botol / Galon (Rp, boleh 0 jika Surat Jalan tanpa harga)';
       calcReceipt();
     }
 
@@ -1141,12 +1156,13 @@
         document.getElementById('rSummary').innerHTML =
           'Susut Pengiriman: <strong>' + susut.toFixed(2) + ' L</strong> | Nilai Masuk Tangki: <strong>Rp ' + fmtRp(total) + '</strong>';
       } else if (rType === 'nbbm_datang') {
+        const isLpg = document.getElementById('rNbbmItem').value === 'NBBM-LPG-BRIGHTGAS';
         const qk = Number(document.getElementById('rNbbmQtyKemas').value || 0);
-        const isi = Math.max(1, Number(document.getElementById('rNbbmIsi').value || 1));
+        const isi = isLpg ? 1 : Math.max(1, Number(document.getElementById('rNbbmIsi').value || 1));
         const unit = qk * isi;
         const hr = Number(document.getElementById('rNbbmHargaUnit').value || 0);
         document.getElementById('rSummary').innerHTML =
-          'Total Masuk Gudang Non-BBM: <strong>' + unit.toFixed(2) + ' Unit/Botol</strong> | Estimasi Nilai: <strong>Rp ' + fmtRp(round2(unit * hr)) + '</strong>';
+          'Total Masuk Gudang Non-BBM: <strong>' + unit.toFixed(2) + (isLpg ? ' Botol' : ' Botol/Unit') + '</strong> | Estimasi Nilai: <strong>Rp ' + fmtRp(round2(unit * hr)) + '</strong>';
       } else {
         const nom = round2(document.getElementById('rNbbmNominal').value || 0);
         document.getElementById('rSummary').innerHTML =
@@ -1392,7 +1408,7 @@
             <div class="k">Proses</div><div class="v">Non-BBM: ${escapeHtml(mode.toUpperCase())}</div>
             <div class="k">Supplier</div><div class="v">${escapeHtml(supplier)}</div>
             <div class="k">No. Referensi</div><div class="v">${escapeHtml(noSo)}</div>
-            ${mode === 'barang_datang' ? `<div class="k">Masuk Gudang</div><div class="v">${qtyKemasan} DOS × ${isiPerKemasan} = ${(qtyKemasan * isiPerKemasan).toFixed(2)} Unit (${escapeHtml(itemCode)})</div>` : ''}
+            ${mode === 'barang_datang' ? `<div class="k">Masuk Gudang</div><div class="v">${itemCode === 'NBBM-LPG-BRIGHTGAS' ? (qtyKemasan + ' Botol (' + escapeHtml(itemCode) + ')') : (qtyKemasan + ' DOS × ' + isiPerKemasan + ' = ' + (qtyKemasan * isiPerKemasan).toFixed(2) + ' Botol/Unit (' + escapeHtml(itemCode) + ')')}</div>` : ''}
             ${mode === 'bayar' ? `<div class="k">Sumber Dana</div><div class="v">${escapeHtml(bankAccount)}</div>` : ''}
             <div class="k">Lampiran Foto</div><div class="v">${foto ? 'Ada' : 'Tidak ada'}</div>
           </div>

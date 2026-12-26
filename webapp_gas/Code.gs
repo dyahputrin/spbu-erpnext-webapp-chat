@@ -974,13 +974,16 @@ function submitNonBbmPurchase(data) {
   const hasApi = Boolean(props.getProperty('ERPNEXT_API_KEY') && props.getProperty('ERPNEXT_API_SECRET'));
 
   if (mode === 'barang_datang') {
+    const isLpg = itemCode === 'NBBM-LPG-BRIGHTGAS';
     const qtyKemasan = Number(data.qtyKemasan || 0);
-    const isiPerKemasan = Math.max(1, Number(data.isiPerKemasan || 1));
+    const isiPerKemasan = isLpg ? 1 : Math.max(1, Number(data.isiPerKemasan || 1));
     const qtyUnit = Number((qtyKemasan * isiPerKemasan).toFixed(2));
     const hargaPerUnit = round2(data.hargaPerUnit || 0);
     totalRp = round2(qtyUnit * hargaPerUnit);
     if (qtyUnit <= 0) throw new Error('Jumlah barang datang harus lebih dari 0.');
-    detailLabel = itemCode + ' ' + qtyKemasan + ' DOS/Kemas (' + qtyUnit + ' Unit)';
+    detailLabel = isLpg
+      ? (itemCode + ' ' + qtyUnit + ' Botol')
+      : (itemCode + ' ' + qtyKemasan + ' DOS (' + qtyUnit + ' Botol/Unit)');
 
     if (hasApi) {
       const res = postToErpNext('/api/resource/Purchase Receipt', {

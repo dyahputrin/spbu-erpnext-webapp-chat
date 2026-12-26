@@ -22,6 +22,7 @@
   - `master_data/COA_SPBU_Demo.csv`: tambah `1137 - Piutang EDC Mandiri - Belum Settlement` & `1138 - Piutang EDC BRI - Belum Settlement`.
   - `webapp_gas/Code.gs`: pisahkan `edcMandiriRp` (`1137`) & `edcBriRp` (`1138`) di `submitShiftSale()` + tambah `submitNonBbmPurchase()` (3 mode Non-BBM: `barang_datang`, `bayar`, `invoice`).
   - `webapp_gas/Index.html`: ubah 7 input tanggal & seluruh tampilan tanggal menjadi **`DD/MM/YYYY`** (dengan auto-slash), pisahkan kolom `EDC Mandiri` & `EDC BRI` di Tab 1 & Settlement Tab 4, serta tambah 3 mode Non-BBM di Tab 3.
+  - *(Update 20:49 WIB)* Koreksi satuan **LPG / Bright Gas**: di Tab 3 mode `barang_datang`, satuan LPG memakai **`Botol`** langsung (bukan `DOS` × `Isi per DOS`; kolom `Isi per DOS` otomatis disembunyikan untuk LPG).
   - **Verifikasi:** `SYNTAX_OK` (`node` `vm.Script`).
 - **Yang Masih Menunggu:**
   - **Login ERPNext Desk** di panel browser agar agen dapat membuat 6 akun baru (`1137` & `1138` di `DEMO`, `MLG`, `RNG`) + Supplier `Supplier Non-BBM` di ERPNext Demo.
