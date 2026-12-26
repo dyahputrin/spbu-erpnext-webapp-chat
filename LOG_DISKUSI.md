@@ -4,6 +4,19 @@
 
 ---
 
+## 2026-12-26 22:36 WIB — Keputusan Rekap Harian Siap Entry MYOB (Opsi A: Layar + Cetak PDF/CSV)
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Diskusi & Keputusan:**
+  - Selama masa paralel run (MYOB masih berjalan berdampingan dengan ERPNext), **Supervisor ERP = orang yang sama dengan peng-entry MYOB**.
+  - Diputuskan memakai **Opsi A**: **Rekap Harian Siap Entry MYOB** langsung di **Tab 8** (filter tanggal `DD/MM/YYYY` & SPBU, status `POSTED` vs `DRAFT`, total kontrol, tombol **Cetak / Simpan PDF** A4, dan **Download CSV**) — **tanpa** kirim email otomatis per transaksi maupun email ke diri sendiri.
+  - Tidak perlu diterapkan mendadak di Demo sekarang (ditambahkan jika ada revisi Demo berikutnya), tetapi **wajib dimasukkan saat setup Web Form produksi PT Asli (`KJR`, `RKH`, `MLG`)**.
+- **File yang Diubah:**
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - Menunggu data master **PT Asli** (`KJR`, `RKH`, `MLG`) untuk setup produksi mulai **27 Des 2026** menuju Go-Live **1 Jan 2027**.
+
+---
+
 ## 2026-12-26 20:48 WIB — Revisi Demo Menuju Version 11 (DD/MM/YYYY, EDC Mandiri & BRI, Alur Final LPG/Pelumas) & Catatan Modul Tera Tahap 2
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Diskusi & Keputusan:**
