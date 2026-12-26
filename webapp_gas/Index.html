@@ -472,7 +472,9 @@
               <label>Produk Non-BBM</label>
               <select id="rNbbmItem" onchange="onNbbmItemChange()">
                 <option value="NBBM-PELUMAS">Pelumas / Oli</option>
-                <option value="NBBM-LPG-BRIGHTGAS">LPG / Bright Gas</option>
+                <option value="NBBM-LPG-3KG">LPG 3 kg (Botol)</option>
+                <option value="NBBM-LPG-5KG">LPG / Bright Gas 5 kg (Botol)</option>
+                <option value="NBBM-LPG-12KG">LPG / Bright Gas 12 kg (Botol)</option>
               </select>
             </div>
           </div>
@@ -1115,7 +1117,7 @@
     }
 
     function onNbbmItemChange() {
-      const isLpg = document.getElementById('rNbbmItem').value === 'NBBM-LPG-BRIGHTGAS';
+      const isLpg = document.getElementById('rNbbmItem').value.startsWith('NBBM-LPG');
       const isiWrap = document.getElementById('rNbbmIsiWrap');
       const qtyLabel = document.getElementById('rNbbmQtyLabel');
       const hargaLabel = document.getElementById('rNbbmHargaLabel');
@@ -1156,7 +1158,7 @@
         document.getElementById('rSummary').innerHTML =
           'Susut Pengiriman: <strong>' + susut.toFixed(2) + ' L</strong> | Nilai Masuk Tangki: <strong>Rp ' + fmtRp(total) + '</strong>';
       } else if (rType === 'nbbm_datang') {
-        const isLpg = document.getElementById('rNbbmItem').value === 'NBBM-LPG-BRIGHTGAS';
+        const isLpg = document.getElementById('rNbbmItem').value.startsWith('NBBM-LPG');
         const qk = Number(document.getElementById('rNbbmQtyKemas').value || 0);
         const isi = isLpg ? 1 : Math.max(1, Number(document.getElementById('rNbbmIsi').value || 1));
         const unit = qk * isi;
@@ -1408,7 +1410,7 @@
             <div class="k">Proses</div><div class="v">Non-BBM: ${escapeHtml(mode.toUpperCase())}</div>
             <div class="k">Supplier</div><div class="v">${escapeHtml(supplier)}</div>
             <div class="k">No. Referensi</div><div class="v">${escapeHtml(noSo)}</div>
-            ${mode === 'barang_datang' ? `<div class="k">Masuk Gudang</div><div class="v">${itemCode === 'NBBM-LPG-BRIGHTGAS' ? (qtyKemasan + ' Botol (' + escapeHtml(itemCode) + ')') : (qtyKemasan + ' DOS × ' + isiPerKemasan + ' = ' + (qtyKemasan * isiPerKemasan).toFixed(2) + ' Botol/Unit (' + escapeHtml(itemCode) + ')')}</div>` : ''}
+            ${mode === 'barang_datang' ? `<div class="k">Masuk Gudang</div><div class="v">${String(itemCode).startsWith('NBBM-LPG') ? (qtyKemasan + ' Botol (' + escapeHtml(itemCode) + ')') : (qtyKemasan + ' DOS × ' + isiPerKemasan + ' = ' + (qtyKemasan * isiPerKemasan).toFixed(2) + ' Botol/Unit (' + escapeHtml(itemCode) + ')')}</div>` : ''}
             ${mode === 'bayar' ? `<div class="k">Sumber Dana</div><div class="v">${escapeHtml(bankAccount)}</div>` : ''}
             <div class="k">Lampiran Foto</div><div class="v">${foto ? 'Ada' : 'Tidak ada'}</div>
           </div>

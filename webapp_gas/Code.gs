@@ -100,7 +100,9 @@ function buildCompanyConfig(abbr) {
     tanks: baseTanks.concat(entry.extraTanks || []),
     nonBbmItems: [
       { code: 'NBBM-PELUMAS', label: 'Pelumas / Oli', price: 55000, defaultWarehouse: 'Gudang Non-BBM - ' + a, income: '4201 - Penjualan Pelumas - ' + a, expense: '5201 - HPP Pelumas - ' + a },
-      { code: 'NBBM-LPG-BRIGHTGAS', label: 'LPG / Bright Gas', price: 22000, defaultWarehouse: 'Gudang Non-BBM - ' + a, income: '4202 - Penjualan LPG / Bright Gas - ' + a, expense: '5202 - HPP LPG / Bright Gas - ' + a }
+      { code: 'NBBM-LPG-3KG', label: 'LPG 3 kg (Botol)', price: 18000, defaultWarehouse: 'Gudang Non-BBM - ' + a, income: '4202 - Penjualan LPG / Bright Gas - ' + a, expense: '5202 - HPP LPG / Bright Gas - ' + a },
+      { code: 'NBBM-LPG-5KG', label: 'LPG / Bright Gas 5 kg (Botol)', price: 95000, defaultWarehouse: 'Gudang Non-BBM - ' + a, income: '4202 - Penjualan LPG / Bright Gas - ' + a, expense: '5202 - HPP LPG / Bright Gas - ' + a },
+      { code: 'NBBM-LPG-12KG', label: 'LPG / Bright Gas 12 kg (Botol)', price: 195000, defaultWarehouse: 'Gudang Non-BBM - ' + a, income: '4202 - Penjualan LPG / Bright Gas - ' + a, expense: '5202 - HPP LPG / Bright Gas - ' + a }
     ],
     nonCashAccounts: {
       qris_bi: '1133 - Piutang QRIS - Belum Settlement - ' + a,
@@ -857,11 +859,17 @@ function submitNonBbmSale(data) {
   const company = ctx.company;
   const incomeMap = {
     'NBBM-PELUMAS': '4201 - Penjualan Pelumas - ' + abbr,
-    'NBBM-LPG-BRIGHTGAS': '4202 - Penjualan LPG / Bright Gas - ' + abbr
+    'NBBM-LPG-BRIGHTGAS': '4202 - Penjualan LPG / Bright Gas - ' + abbr,
+    'NBBM-LPG-3KG': '4202 - Penjualan LPG / Bright Gas - ' + abbr,
+    'NBBM-LPG-5KG': '4202 - Penjualan LPG / Bright Gas - ' + abbr,
+    'NBBM-LPG-12KG': '4202 - Penjualan LPG / Bright Gas - ' + abbr
   };
   const hppMap = {
     'NBBM-PELUMAS': '5201 - HPP Pelumas - ' + abbr,
-    'NBBM-LPG-BRIGHTGAS': '5202 - HPP LPG / Bright Gas - ' + abbr
+    'NBBM-LPG-BRIGHTGAS': '5202 - HPP LPG / Bright Gas - ' + abbr,
+    'NBBM-LPG-3KG': '5202 - HPP LPG / Bright Gas - ' + abbr,
+    'NBBM-LPG-5KG': '5202 - HPP LPG / Bright Gas - ' + abbr,
+    'NBBM-LPG-12KG': '5202 - HPP LPG / Bright Gas - ' + abbr
   };
   const defaultWh = 'Gudang Non-BBM - ' + abbr;
 
@@ -974,7 +982,7 @@ function submitNonBbmPurchase(data) {
   const hasApi = Boolean(props.getProperty('ERPNEXT_API_KEY') && props.getProperty('ERPNEXT_API_SECRET'));
 
   if (mode === 'barang_datang') {
-    const isLpg = itemCode === 'NBBM-LPG-BRIGHTGAS';
+    const isLpg = String(itemCode).indexOf('NBBM-LPG') === 0;
     const qtyKemasan = Number(data.qtyKemasan || 0);
     const isiPerKemasan = isLpg ? 1 : Math.max(1, Number(data.isiPerKemasan || 1));
     const qtyUnit = Number((qtyKemasan * isiPerKemasan).toFixed(2));

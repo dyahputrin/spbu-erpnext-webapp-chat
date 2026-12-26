@@ -7,3 +7,6 @@ BBM-DEXLITE,Dexlite,BBM,Litre,1,1,1,SPBU Demo,Tangki 5 Dexlite - DEMO,Main - DEM
 BBM-PERTAMINA-DEX,Pertamina Dex,BBM,Litre,1,1,1,SPBU Demo,,Main - DEMO,Main - DEMO,4106 - Penjualan Pertamina Dex - DEMO,5106 - HPP Pertamina Dex - DEMO
 NBBM-PELUMAS,Pelumas / Oli,Non-BBM,Unit,1,1,1,SPBU Demo,Gudang Non-BBM - DEMO,Main - DEMO,Main - DEMO,4201 - Penjualan Pelumas - DEMO,5201 - HPP Pelumas - DEMO
 NBBM-LPG-BRIGHTGAS,LPG / Bright Gas,Non-BBM,Unit,1,1,1,SPBU Demo,Gudang Non-BBM - DEMO,Main - DEMO,Main - DEMO,4202 - Penjualan LPG / Bright Gas - DEMO,5202 - HPP LPG / Bright Gas - DEMO
+NBBM-LPG-3KG,LPG 3 kg (Botol),Non-BBM,Unit,1,1,1,SPBU Demo,Gudang Non-BBM - DEMO,Main - DEMO,Main - DEMO,4202 - Penjualan LPG / Bright Gas - DEMO,5202 - HPP LPG / Bright Gas - DEMO
+NBBM-LPG-5KG,LPG / Bright Gas 5 kg (Botol),Non-BBM,Unit,1,1,1,SPBU Demo,Gudang Non-BBM - DEMO,Main - DEMO,Main - DEMO,4202 - Penjualan LPG / Bright Gas - DEMO,5202 - HPP LPG / Bright Gas - DEMO
+NBBM-LPG-12KG,LPG / Bright Gas 12 kg (Botol),Non-BBM,Unit,1,1,1,SPBU Demo,Gudang Non-BBM - DEMO,Main - DEMO,Main - DEMO,4202 - Penjualan LPG / Bright Gas - DEMO,5202 - HPP LPG / Bright Gas - DEMO

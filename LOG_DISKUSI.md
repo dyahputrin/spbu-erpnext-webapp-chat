@@ -23,6 +23,7 @@
   - `webapp_gas/Code.gs`: pisahkan `edcMandiriRp` (`1137`) & `edcBriRp` (`1138`) di `submitShiftSale()` + tambah `submitNonBbmPurchase()` (3 mode Non-BBM: `barang_datang`, `bayar`, `invoice`).
   - `webapp_gas/Index.html`: ubah 7 input tanggal & seluruh tampilan tanggal menjadi **`DD/MM/YYYY`** (dengan auto-slash), pisahkan kolom `EDC Mandiri` & `EDC BRI` di Tab 1 & Settlement Tab 4, serta tambah 3 mode Non-BBM di Tab 3.
   - *(Update 20:49 WIB)* Koreksi satuan **LPG / Bright Gas**: di Tab 3 mode `barang_datang`, satuan LPG memakai **`Botol`** langsung (bukan `DOS` × `Isi per DOS`; kolom `Isi per DOS` otomatis disembunyikan untuk LPG).
+  - *(Update 20:51 WIB)* Pecah SKU **LPG** menjadi 3 ukuran botol: **`NBBM-LPG-3KG` (3 kg)**, **`NBBM-LPG-5KG` (5 kg)**, dan **`NBBM-LPG-12KG` (12 kg)** di `Code.gs`, `Index.html`, dan `Items_SPBU_Demo.csv`.
   - **Verifikasi:** `SYNTAX_OK` (`node` `vm.Script`).
 - **Yang Masih Menunggu:**
   - **Login ERPNext Desk** di panel browser agar agen dapat membuat 6 akun baru (`1137` & `1138` di `DEMO`, `MLG`, `RNG`) + Supplier `Supplier Non-BBM` di ERPNext Demo.
