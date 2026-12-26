@@ -3,7 +3,7 @@
 ## Keputusan Arsitektur & Biaya
 - **Aplikasi Inti (Akuntansi & Stok):** ERPNext (Multi-Company: semua PT dalam 1 sistem, pembukuan & pajak terpisah: BBM PPh 22 Final vs Non-BBM/Sewa).
 - **Kepatuhan Standar Akuntansi & Pajak Indonesia:** Patuh SAK (SAK Entitas Privat / SAK ETAP / SAK Umum), pemisahan tegas pendapatan & HPP Final (BBM PPh 22 Final) vs Non-Final (Pelumas, Bright Gas, Minimarket, Sewa), pencatatan PPN Keluaran/Masukan (untuk PT berstatus PKP atas Non-BBM/Sewa), PPh 21, PPh 23, PPh 4(2), serta pencatatan susut/tera berbasis bukti.
-- **Hosting Tahap Awal:** Frappe Cloud (Shared Site paket terendah $5–$10/bulan, hanya modul standar agar mudah di-*backup & restore* ke VPS Biznet Gio nanti).
+- **Hosting Tahap Awal:** Frappe Cloud (Shared Site paket $10/bln, region Jakarta — **tetap di Frappe Cloud**, tidak pindah ke VPS Biznet Gio karena insiden *ransomware* 14 Des 2026). **Backup Otomatis:** aktifkan *Google Drive Auto-Backup* bawaan ERPNext begitu Go-Live **1 Jan 2027** agar selalu ada salinan *off-site* reguler di Google Drive.
 - **Penyimpanan Foto:** Google Drive (ERPNext hanya menyimpan angka, teks, dan link foto Google Drive).
 - **Antarmuka Input:** Web-based Form (Google Apps Script) dibuka via Chrome (tablet Android lapangan & PC pembukuan), tanpa mode Kiosk (agar tidak mengganggu aplikasi Pertamina di tablet), diamankan dengan Akun Google khusus + Device Token + PIN Operator.
 - **Notifikasi & Persetujuan:** Telegram (gratis, bukan WhatsApp berbayar).
@@ -31,6 +31,7 @@
 - Migrasi saldo awal per 31 Desember dari MYOB v12 (bisa disusulkan penyesuaian finalnya di minggu pertama Januari setelah tutup buku).
 - Buat **Web Form Input Manual** (tampilan form rapi, bukan tabel kotak-kotak Sheets) untuk penjualan shift, penerimaan BBM, dan biaya operasional $\rightarrow$ masuk Google Sheets & ERPNext.
 - Validasi hingga Neraca, Laba Rugi, dan stok liter tangki cocok 100% dengan catatan lama.
+- Aktifkan **Otomatisasi Backup Reguler ke Google Drive** (fitur bawaan `Google Drive` Backup ERPNext) segera setelah Go-Live **1 Jan 2027** berjalan.
 
 ### Tahap 2 — Otomatisasi Tablet Lapangan (Uji di 1 SPBU Percontohan Dulu, Lalu Sebar)
 - Tambahkan fitur **foto layar totalisator** di Web Form Tablet $\rightarrow$ Gemini AI mengisi angka otomatis $\rightarrow$ verifikasi 2 detik oleh operator.
