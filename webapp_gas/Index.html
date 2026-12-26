@@ -306,8 +306,8 @@
       <form id="formShift" class="panel active" onsubmit="handleShiftSubmit(event)">
         <div class="row">
           <div class="field">
-            <label>Tanggal Transaksi</label>
-            <input type="date" id="sTanggal" required />
+            <label>Tanggal Transaksi (DD/MM/YYYY)</label>
+            <input type="text" id="sTanggal" placeholder="DD/MM/YYYY" maxlength="10" inputmode="numeric" oninput="maskDateInput(this)" required />
           </div>
           <div class="field">
             <label>Jenis Pembayaran</label>
@@ -343,21 +343,25 @@
               <input type="number" step="0.01" min="0" id="sQrisBi" placeholder="0" oninput="calcShiftTable()" />
             </div>
             <div class="field" style="margin-bottom:8px;">
-              <label>Kartu Kredit / EDC Bank (Rp)</label>
-              <input type="number" step="0.01" min="0" id="sKartuKredit" placeholder="0" oninput="calcShiftTable()" />
-            </div>
-          </div>
-          <div class="row">
-            <div class="field" style="margin-bottom:0;">
               <label>EDC MyPertamina (Rp)</label>
               <input type="number" step="0.01" min="0" id="sMyPertamina" placeholder="0" oninput="calcShiftTable()" />
             </div>
-            <div class="field" style="margin-bottom:0;">
-              <label>Langganan / Piutang Usaha (Rp)</label>
-              <div style="display:flex;gap:6px;">
-                <input type="text" id="sLanggananCust" value="Bus Surabaya" placeholder="Nama Pelanggan" style="flex:1.1;" />
-                <input type="number" step="0.01" min="0" id="sLanggananRp" placeholder="0" style="flex:1;" oninput="calcShiftTable()" />
-              </div>
+          </div>
+          <div class="row">
+            <div class="field" style="margin-bottom:8px;">
+              <label>EDC Mandiri (Rp)</label>
+              <input type="number" step="0.01" min="0" id="sEdcMandiri" placeholder="0" oninput="calcShiftTable()" />
+            </div>
+            <div class="field" style="margin-bottom:8px;">
+              <label>EDC BRI (Rp)</label>
+              <input type="number" step="0.01" min="0" id="sEdcBri" placeholder="0" oninput="calcShiftTable()" />
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Langganan / Piutang Usaha (Rp)</label>
+            <div style="display:flex;gap:6px;">
+              <input type="text" id="sLanggananCust" value="Bus Surabaya" placeholder="Nama Pelanggan" style="flex:1.1;" />
+              <input type="number" step="0.01" min="0" id="sLanggananRp" placeholder="0" style="flex:1;" oninput="calcShiftTable()" />
             </div>
           </div>
         </div>
@@ -380,8 +384,8 @@
       <form id="formNonBbm" class="panel" onsubmit="handleNonBbmSubmit(event)">
         <div class="row">
           <div class="field">
-            <label>Tanggal Transaksi</label>
-            <input type="date" id="nTanggal" required />
+            <label>Tanggal Transaksi (DD/MM/YYYY)</label>
+            <input type="text" id="nTanggal" placeholder="DD/MM/YYYY" maxlength="10" inputmode="numeric" oninput="maskDateInput(this)" required />
           </div>
           <div class="field">
             <label>Jenis Pembayaran</label>
@@ -433,24 +437,72 @@
           <div class="field">
             <label>Jenis Proses</label>
             <select id="rType" onchange="toggleReceiptType()">
-              <option value="tebus_do">Tebus SO (Bayar Bank, Belum Bongkar)</option>
-              <option value="bongkar">Bongkar ke Tangki (SO / ATG)</option>
+              <option value="tebus_do">BBM — Tebus SO (Bayar Bank, Belum Bongkar)</option>
+              <option value="bongkar">BBM — Bongkar ke Tangki (SO / ATG)</option>
+              <option value="nbbm_datang">Non-BBM (Oli/LPG) — Barang Datang (Surat Jalan)</option>
+              <option value="nbbm_bayar">Non-BBM (Oli/LPG) — Bayar Supplier (Non-Tunai)</option>
+              <option value="nbbm_invoice">Non-BBM (Oli/LPG) — Terima Invoice / Faktur Final</option>
             </select>
           </div>
           <div class="field">
-            <label>Tanggal</label>
-            <input type="date" id="rTanggal" required />
+            <label>Tanggal (DD/MM/YYYY)</label>
+            <input type="text" id="rTanggal" placeholder="DD/MM/YYYY" maxlength="10" inputmode="numeric" oninput="maskDateInput(this)" required />
           </div>
         </div>
 
         <div class="row">
           <div class="field">
-            <label>Nomor SO Pertamina</label>
+            <label id="rNoDoLabel">Nomor SO Pertamina</label>
             <input type="text" id="rNoDo" placeholder="Contoh: 4064789498" required />
           </div>
           <div class="field" id="fieldRBanks">
-            <label>Bank Pembayar (Online)</label>
+            <label id="rBankLabel">Bank Pembayar (Online)</label>
             <select id="rBank"></select>
+          </div>
+        </div>
+
+        <!-- Mode Non-BBM (Oli / LPG) -->
+        <div id="rNonBbmWrap" style="display:none;">
+          <div class="row">
+            <div class="field">
+              <label>Supplier Non-BBM</label>
+              <input type="text" id="rNbbmSupplier" value="Supplier Non-BBM" placeholder="Nama Supplier Oli / LPG" />
+            </div>
+            <div class="field" id="rNbbmItemWrap">
+              <label>Produk Non-BBM</label>
+              <select id="rNbbmItem">
+                <option value="NBBM-PELUMAS">Pelumas / Oli</option>
+                <option value="NBBM-LPG-BRIGHTGAS">LPG / Bright Gas</option>
+              </select>
+            </div>
+          </div>
+          <div id="rNbbmDatangFields">
+            <div class="row">
+              <div class="field">
+                <label>Jumlah DOS / Kemasan Datang</label>
+                <input type="number" step="0.01" min="0" id="rNbbmQtyKemas" placeholder="Contoh: 10" oninput="calcReceipt()" />
+              </div>
+              <div class="field">
+                <label>Isi per DOS (1 jika LPG/Satuan)</label>
+                <input type="number" step="1" min="1" id="rNbbmIsi" value="1" oninput="calcReceipt()" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Estimasi Harga Beli per Unit / Botol (Rp, boleh 0 jika Surat Jalan tanpa harga)</label>
+              <input type="number" step="0.01" min="0" id="rNbbmHargaUnit" value="0" oninput="calcReceipt()" />
+            </div>
+          </div>
+          <div id="rNbbmNomFields" style="display:none;">
+            <div class="row">
+              <div class="field">
+                <label id="rNbbmNomLabel">Nominal (Rp)</label>
+                <input type="number" step="0.01" min="0" id="rNbbmNominal" placeholder="0" oninput="calcReceipt()" />
+              </div>
+              <div class="field" id="rNbbmInvQtyWrap" style="display:none;">
+                <label>Qty Unit di Invoice</label>
+                <input type="number" step="1" min="1" id="rNbbmInvQty" value="1" oninput="calcReceipt()" />
+              </div>
+            </div>
           </div>
         </div>
 
@@ -552,8 +604,8 @@
 
         <div class="row">
           <div class="field">
-            <label>Tanggal</label>
-            <input type="date" id="tTanggal" required />
+            <label>Tanggal (DD/MM/YYYY)</label>
+            <input type="text" id="tTanggal" placeholder="DD/MM/YYYY" maxlength="10" inputmode="numeric" oninput="maskDateInput(this)" required />
           </div>
           <div class="field">
             <label id="tNominalLabel">Nominal (Rp)</label>
@@ -611,8 +663,8 @@
       <form id="formExpense" class="panel" onsubmit="handleExpenseSubmit(event)">
         <div class="row">
           <div class="field">
-            <label>Tanggal</label>
-            <input type="date" id="eTanggal" required />
+            <label>Tanggal (DD/MM/YYYY)</label>
+            <input type="text" id="eTanggal" placeholder="DD/MM/YYYY" maxlength="10" inputmode="numeric" oninput="maskDateInput(this)" required />
           </div>
           <div class="field">
             <label>Nominal (Rp)</label>
@@ -647,12 +699,12 @@
       <div id="panelReport" class="panel">
         <div class="row no-print">
           <div class="field">
-            <label>Dari Tanggal</label>
-            <input type="date" id="repStart" />
+            <label>Dari Tanggal (DD/MM/YYYY)</label>
+            <input type="text" id="repStart" placeholder="DD/MM/YYYY" maxlength="10" inputmode="numeric" oninput="maskDateInput(this)" />
           </div>
           <div class="field">
-            <label>Sampai Tanggal</label>
-            <input type="date" id="repEnd" />
+            <label>Sampai Tanggal (DD/MM/YYYY)</label>
+            <input type="text" id="repEnd" placeholder="DD/MM/YYYY" maxlength="10" inputmode="numeric" oninput="maskDateInput(this)" />
           </div>
         </div>
         <div class="row no-print">
@@ -726,14 +778,50 @@
     const fmt = (n) => new Intl.NumberFormat('id-ID').format(Math.round(n || 0));
     const fmtRp = (n) => new Intl.NumberFormat('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(n || 0));
 
+    function isoToId(iso) {
+      if (!iso) return '';
+      const s = String(iso).trim().slice(0, 10);
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      return m ? (m[3] + '/' + m[2] + '/' + m[1]) : s;
+    }
+
+    function idToIso(str) {
+      const s = String(str || '').trim();
+      const m1 = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (m1) return m1[3] + '-' + m1[2] + '-' + m1[1];
+      const m2 = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m2) return s;
+      return '';
+    }
+
+    function getIsoDate(id) {
+      const el = document.getElementById(id);
+      const raw = el ? el.value : '';
+      const iso = idToIso(raw);
+      if (!iso) throw new Error('Format tanggal harus DD/MM/YYYY (contoh: 26/12/2026).');
+      return iso;
+    }
+
+    function maskDateInput(el) {
+      let digits = String(el.value || '').replace(/\D/g, '').slice(0, 8);
+      let out = digits;
+      if (digits.length > 4) out = digits.slice(0, 2) + '/' + digits.slice(2, 4) + '/' + digits.slice(4);
+      else if (digits.length > 2) out = digits.slice(0, 2) + '/' + digits.slice(2);
+      el.value = out;
+    }
+
     window.onload = function () {
-      const today = new Date().toISOString().slice(0, 10);
-      const monthStart = today.slice(0, 8) + '01';
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = now.getFullYear();
+      const todayId = dd + '/' + mm + '/' + yyyy;
+      const monthStartId = '01/' + mm + '/' + yyyy;
       ['sTanggal', 'nTanggal', 'rTanggal', 'tTanggal', 'eTanggal', 'repEnd'].forEach((id) => {
         const el = document.getElementById(id);
-        if (el) el.value = today;
+        if (el) el.value = todayId;
       });
-      if (document.getElementById('repStart')) document.getElementById('repStart').value = monthStart;
+      if (document.getElementById('repStart')) document.getElementById('repStart').value = monthStartId;
       google.script.run.withSuccessHandler(initForm).withFailureHandler(showErr).getInitialConfig();
     };
 
@@ -822,7 +910,7 @@
       if (nonBbmCash) document.getElementById('nCashAcc').value = nonBbmCash.value;
       const nca = c.nonCashAccounts || {};
       const settlementOpts = [
-        nca.qris_bi, nca.kartu_kredit, nca.mypertamina
+        nca.qris_bi, nca.edc_mandiri, nca.edc_bri, nca.mypertamina, nca.kartu_kredit
       ].filter(Boolean).map((x) => ({ value: x, text: x }));
       const transferFromOpts = cashOpts.concat(settlementOpts);
       const transferToOpts = cashOpts.concat(c.ownerLoanAccount ? [{ value: c.ownerLoanAccount, text: c.ownerLoanAccount }] : []);
@@ -961,10 +1049,11 @@
         document.getElementById('sSub_' + i).textContent = 'Rp ' + fmtRp(sub);
       }
       const qrisBi = round2(document.getElementById('sQrisBi').value || 0);
-      const kartuKredit = round2(document.getElementById('sKartuKredit').value || 0);
+      const edcMandiri = round2(document.getElementById('sEdcMandiri').value || 0);
+      const edcBri = round2(document.getElementById('sEdcBri').value || 0);
       const myPertamina = round2(document.getElementById('sMyPertamina').value || 0);
       const langganan = round2(document.getElementById('sLanggananRp').value || 0);
-      const nonCashTotal = round2(qrisBi + kartuKredit + myPertamina + langganan);
+      const nonCashTotal = round2(qrisBi + edcMandiri + edcBri + myPertamina + langganan);
       const payMode = document.getElementById('sPayType').value;
       const tunaiSisa = (payMode === 'piutang' && nonCashTotal === 0) ? 0 : round2(totalRp - nonCashTotal);
       const warnText = nonCashTotal > totalRp ? ' <span style="color:#dc2626">(Non-Tunai melebihi total!)</span>' : '';
@@ -986,17 +1075,48 @@
     }
 
     function toggleReceiptType() {
-      const isTebus = document.getElementById('rType').value === 'tebus_do';
-      document.getElementById('fieldRBanks').style.display = isTebus ? 'block' : 'none';
+      const rType = document.getElementById('rType').value;
+      const isTebus = rType === 'tebus_do';
+      const isBongkar = rType === 'bongkar';
+      const isNbbm = rType.startsWith('nbbm_');
+      const isNbbmDatang = rType === 'nbbm_datang';
+      const isNbbmBayar = rType === 'nbbm_bayar';
+      const isNbbmInv = rType === 'nbbm_invoice';
+
       document.getElementById('rTebusTableWrap').style.display = isTebus ? 'block' : 'none';
-      document.getElementById('rBongkarWrap').style.display = isTebus ? 'none' : 'block';
+      document.getElementById('rBongkarWrap').style.display = isBongkar ? 'block' : 'none';
+      document.getElementById('rNonBbmWrap').style.display = isNbbm ? 'block' : 'none';
+      document.getElementById('fieldRBanks').style.display = (isTebus || isNbbmBayar) ? 'block' : 'none';
+      document.getElementById('rBankLabel').textContent = isNbbmBayar ? 'Sumber Dana (Utama: Bank / Non-Tunai)' : 'Bank Pembayar (Online)';
+      document.getElementById('rNoDoLabel').textContent = isNbbmDatang ? 'No. Surat Jalan / DO'
+        : isNbbmBayar ? 'No. Bukti Transfer / Referensi'
+        : isNbbmInv ? 'No. Invoice / Faktur Final'
+        : 'Nomor SO Pertamina';
+      document.getElementById('rNoDo').placeholder = isNbbm ? 'Contoh: SJ-001 / INV-001' : 'Contoh: 4064789498';
+
+      if (isNbbm) {
+        document.getElementById('rNbbmItemWrap').style.display = isNbbmBayar ? 'none' : 'block';
+        document.getElementById('rNbbmDatangFields').style.display = isNbbmDatang ? 'block' : 'none';
+        document.getElementById('rNbbmNomFields').style.display = (isNbbmBayar || isNbbmInv) ? 'block' : 'none';
+        document.getElementById('rNbbmInvQtyWrap').style.display = isNbbmInv ? 'block' : 'none';
+        document.getElementById('rNbbmNomLabel').textContent = isNbbmInv ? 'Total Tagihan Invoice (Non-PKP, termasuk PPN) (Rp)' : 'Nominal Pembayaran ke Supplier (Rp)';
+      }
+
+      if (isNbbmBayar && APP_CFG) {
+        fillSelect('rBank', (APP_CFG.cashSources || []).map((x) => ({ value: x, text: x })));
+        const bankFirst = (APP_CFG.cashSources || []).find((x) => x.includes('Bank'));
+        if (bankFirst) document.getElementById('rBank').value = bankFirst;
+      } else if (isTebus && APP_CFG) {
+        const bankOpts = (APP_CFG.cashSources || []).filter((x) => x.includes('Bank')).map((x) => ({ value: x, text: x }));
+        fillSelect('rBank', bankOpts.length ? bankOpts : (APP_CFG.cashSources || []).map((x) => ({ value: x, text: x })));
+      }
       calcReceipt();
     }
 
     function calcReceipt() {
       if (!APP_CFG) return;
-      const isTebus = document.getElementById('rType').value === 'tebus_do';
-      if (isTebus) {
+      const rType = document.getElementById('rType').value;
+      if (rType === 'tebus_do') {
         let totalL = 0;
         let totalRp = 0;
         const count = getTebusFuels().length;
@@ -1012,7 +1132,7 @@
         document.getElementById('rSummary').innerHTML =
           'Total Liter SO: <strong>' + totalL.toFixed(2) + ' L</strong> | Tebus SO: <strong>Rp ' + fmtRp(totalRp) +
           '</strong> | PPh 22 Total: <strong>Rp ' + fmtRp(totalPph) + '</strong> | Total Bayar: <strong>Rp ' + fmtRp(round2(totalRp + totalPph)) + '</strong>';
-      } else {
+      } else if (rType === 'bongkar') {
         const doL = Number(document.getElementById('rLiterDo').value || 0);
         const fl = Number(document.getElementById('rLiterFlow').value || doL);
         const hb = Number(document.getElementById('rHargaBeli').value || 0);
@@ -1020,6 +1140,17 @@
         const total = round2(fl * hb);
         document.getElementById('rSummary').innerHTML =
           'Susut Pengiriman: <strong>' + susut.toFixed(2) + ' L</strong> | Nilai Masuk Tangki: <strong>Rp ' + fmtRp(total) + '</strong>';
+      } else if (rType === 'nbbm_datang') {
+        const qk = Number(document.getElementById('rNbbmQtyKemas').value || 0);
+        const isi = Math.max(1, Number(document.getElementById('rNbbmIsi').value || 1));
+        const unit = qk * isi;
+        const hr = Number(document.getElementById('rNbbmHargaUnit').value || 0);
+        document.getElementById('rSummary').innerHTML =
+          'Total Masuk Gudang Non-BBM: <strong>' + unit.toFixed(2) + ' Unit/Botol</strong> | Estimasi Nilai: <strong>Rp ' + fmtRp(round2(unit * hr)) + '</strong>';
+      } else {
+        const nom = round2(document.getElementById('rNbbmNominal').value || 0);
+        document.getElementById('rSummary').innerHTML =
+          (rType === 'nbbm_bayar' ? 'Total Pembayaran Supplier: ' : 'Total Invoice Final (Non-PKP): ') + '<strong>Rp ' + fmtRp(nom) + '</strong>';
       }
     }
 
@@ -1153,16 +1284,18 @@
 
       const btn = document.getElementById('btnShift');
       const foto = await readFileBase64('sFoto');
-      const tanggal = document.getElementById('sTanggal').value;
+      let tanggal;
+      try { tanggal = getIsoDate('sTanggal'); } catch (err) { showErr(err); return; }
       const payType = document.getElementById('sPayType').value;
       const catatan = document.getElementById('sCatatan').value;
 
       const qrisBiRp = round2(document.getElementById('sQrisBi').value || 0);
-      const kartuKreditRp = round2(document.getElementById('sKartuKredit').value || 0);
+      const edcMandiriRp = round2(document.getElementById('sEdcMandiri').value || 0);
+      const edcBriRp = round2(document.getElementById('sEdcBri').value || 0);
       const myPertaminaRp = round2(document.getElementById('sMyPertamina').value || 0);
       const langgananRp = round2(document.getElementById('sLanggananRp').value || 0);
       const langgananCustomer = document.getElementById('sLanggananCust').value.trim() || 'Bus Surabaya';
-      const nonCashTotal = round2(qrisBiRp + kartuKreditRp + myPertaminaRp + langgananRp);
+      const nonCashTotal = round2(qrisBiRp + edcMandiriRp + edcBriRp + myPertaminaRp + langgananRp);
       if (nonCashTotal > totalRp) {
         showErr('Total Non-Tunai (Rp ' + fmtRp(nonCashTotal) + ') melebihi Total Penjualan (Rp ' + fmtRp(totalRp) + ').');
         return;
@@ -1171,7 +1304,7 @@
       const payload = {
         operator, pin, companyAbbr: ACTIVE_ABBR, tanggal, paymentType: payType, shift: 'Harian',
         items, catatan, fotoBase64: foto,
-        nonCashBreakdown: { qrisBiRp, kartuKreditRp, myPertaminaRp, langgananRp, langgananCustomer }
+        nonCashBreakdown: { qrisBiRp, edcMandiriRp, edcBriRp, myPertaminaRp, langgananRp, langgananCustomer }
       };
 
       const rowsHtml = summaryRows.map((r) =>
@@ -1181,7 +1314,8 @@
 
       const nonCashLines = [];
       if (qrisBiRp > 0) nonCashLines.push('QRIS BI: Rp ' + fmtRp(qrisBiRp));
-      if (kartuKreditRp > 0) nonCashLines.push('Kartu Kredit: Rp ' + fmtRp(kartuKreditRp));
+      if (edcMandiriRp > 0) nonCashLines.push('EDC Mandiri: Rp ' + fmtRp(edcMandiriRp));
+      if (edcBriRp > 0) nonCashLines.push('EDC BRI: Rp ' + fmtRp(edcBriRp));
       if (myPertaminaRp > 0) nonCashLines.push('MyPertamina: Rp ' + fmtRp(myPertaminaRp));
       if (langgananRp > 0) nonCashLines.push(escapeHtml(langgananCustomer) + ': Rp ' + fmtRp(langgananRp));
       const tunaiSisa = (payType === 'piutang' && nonCashTotal === 0) ? 0 : round2(totalRp - nonCashTotal);
@@ -1189,7 +1323,7 @@
       const htmlBody = `
         <div class="confirm-kv">
           <div class="k">Petugas</div><div class="v">${escapeHtml(operator)}</div>
-          <div class="k">Tanggal</div><div class="v">${escapeHtml(tanggal)}</div>
+          <div class="k">Tanggal</div><div class="v">${escapeHtml(isoToId(tanggal))}</div>
           <div class="k">Tunai Brankas</div><div class="v">Rp ${fmtRp(tunaiSisa)}</div>
           <div class="k">Rincian Non-Tunai</div><div class="v">${nonCashLines.length ? nonCashLines.join('<br>') : (payType === 'piutang' ? 'Piutang Penuh' : '-')}</div>
           <div class="k">Catatan</div><div class="v">${escapeHtml(catatan || '-')}</div>
@@ -1210,7 +1344,7 @@
             doneModal();
             showOk('Penjualan tersimpan (' + res.itemCount + ' item, ' + res.liter + ' L, Rp ' + fmtRp(res.totalRp) + '). Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
             for (let i = 0; i < count; i++) { document.getElementById('sQty_' + i).value = ''; }
-            ['sQrisBi', 'sKartuKredit', 'sMyPertamina', 'sLanggananRp', 'sCatatan', 'sFoto'].forEach((id) => {
+            ['sQrisBi', 'sEdcMandiri', 'sEdcBri', 'sMyPertamina', 'sLanggananRp', 'sCatatan', 'sFoto'].forEach((id) => {
               document.getElementById(id).value = '';
             });
             calcShiftTable();
@@ -1228,14 +1362,60 @@
 
       const btn = document.getElementById('btnReceipt');
       const foto = await readFileBase64('rFoto');
-      const isTebus = document.getElementById('rType').value === 'tebus_do';
-      const tanggal = document.getElementById('rTanggal').value;
+      const rType = document.getElementById('rType').value;
+      const isTebus = rType === 'tebus_do';
+      let tanggal;
+      try { tanggal = getIsoDate('rTanggal'); } catch (err) { showErr(err); return; }
       const noSo = document.getElementById('rNoDo').value;
       const bankAccount = document.getElementById('rBank').value;
       const catatan = document.getElementById('rCatatan').value;
 
+      if (rType.startsWith('nbbm_')) {
+        const mode = rType.replace('nbbm_', '').replace('datang', 'barang_datang');
+        const supplier = document.getElementById('rNbbmSupplier').value.trim() || 'Supplier Non-BBM';
+        const itemCode = document.getElementById('rNbbmItem').value;
+        const qtyKemasan = Number(document.getElementById('rNbbmQtyKemas').value || 0);
+        const isiPerKemasan = Math.max(1, Number(document.getElementById('rNbbmIsi').value || 1));
+        const hargaPerUnit = round2(document.getElementById('rNbbmHargaUnit').value || 0);
+        const nominal = round2(document.getElementById('rNbbmNominal').value || 0);
+        const qtyUnit = Number(document.getElementById('rNbbmInvQty').value || 1);
+        const nbbmTotal = mode === 'barang_datang' ? round2(qtyKemasan * isiPerKemasan * hargaPerUnit) : nominal;
+        const nbbmPayload = {
+          operator, pin, companyAbbr: ACTIVE_ABBR, nonBbmMode: mode, tanggal,
+          supplier, refNo: noSo, itemCode, qtyKemasan, isiPerKemasan, hargaPerUnit,
+          nominal, qtyUnit, bankAccount, catatan, fotoBase64: foto
+        };
+        const nbbmHtml = `
+          <div class="confirm-kv">
+            <div class="k">Petugas</div><div class="v">${escapeHtml(operator)}</div>
+            <div class="k">Tanggal</div><div class="v">${escapeHtml(isoToId(tanggal))}</div>
+            <div class="k">Proses</div><div class="v">Non-BBM: ${escapeHtml(mode.toUpperCase())}</div>
+            <div class="k">Supplier</div><div class="v">${escapeHtml(supplier)}</div>
+            <div class="k">No. Referensi</div><div class="v">${escapeHtml(noSo)}</div>
+            ${mode === 'barang_datang' ? `<div class="k">Masuk Gudang</div><div class="v">${qtyKemasan} DOS × ${isiPerKemasan} = ${(qtyKemasan * isiPerKemasan).toFixed(2)} Unit (${escapeHtml(itemCode)})</div>` : ''}
+            ${mode === 'bayar' ? `<div class="k">Sumber Dana</div><div class="v">${escapeHtml(bankAccount)}</div>` : ''}
+            <div class="k">Lampiran Foto</div><div class="v">${foto ? 'Ada' : 'Tidak ada'}</div>
+          </div>
+          <div class="modal-total"><span>Total Nilai</span><span>Rp ${fmtRp(nbbmTotal)}</span></div>
+        `;
+        openConfirmModal('Konfirmasi Simpan Pembelian Non-BBM', nbbmHtml, (doneModal) => {
+          btn.disabled = true;
+          google.script.run
+            .withSuccessHandler((res) => {
+              btn.disabled = false;
+              doneModal();
+              showOk('Transaksi Non-BBM (' + res.mode + ') tersimpan (Rp ' + fmtRp(res.totalBeli) + '). Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
+              ['rNoDo', 'rNbbmQtyKemas', 'rNbbmNominal', 'rCatatan', 'rFoto'].forEach((id) => { document.getElementById(id).value = ''; });
+              calcReceipt();
+            })
+            .withFailureHandler((err) => { btn.disabled = false; doneModal(); showErr(err); })
+            .submitNonBbmPurchase(nbbmPayload);
+        });
+        return;
+      }
+
       const payload = {
-        operator, pin, companyAbbr: ACTIVE_ABBR, receiptType: document.getElementById('rType').value,
+        operator, pin, companyAbbr: ACTIVE_ABBR, receiptType: rType,
         tanggal, noSo, noDo: noSo, bankAccount, catatan, fotoBase64: foto
       };
 
@@ -1307,7 +1487,7 @@
       const htmlBody = `
         <div class="confirm-kv">
           <div class="k">Petugas</div><div class="v">${escapeHtml(operator)}</div>
-          <div class="k">Tanggal</div><div class="v">${escapeHtml(tanggal)}</div>
+          <div class="k">Tanggal</div><div class="v">${escapeHtml(isoToId(tanggal))}</div>
           <div class="k">Nomor SO</div><div class="v">${escapeHtml(noSo)}</div>
           <div class="k">Catatan</div><div class="v">${escapeHtml(catatan || '-')}</div>
           <div class="k">Lampiran Foto</div><div class="v">${foto ? 'Ada' : 'Tidak ada'}</div>
@@ -1353,7 +1533,8 @@
 
       const btn = document.getElementById('btnTransfer');
       const foto = await readFileBase64('tFoto');
-      const tanggal = document.getElementById('tTanggal').value;
+      let tanggal;
+      try { tanggal = getIsoDate('tTanggal'); } catch (err) { showErr(err); return; }
       const transferMode = document.getElementById('tMode').value || 'normal';
       const dariAkun = document.getElementById('tDari').value;
       const keAkun = document.getElementById('tKe').value;
@@ -1376,7 +1557,7 @@
       const htmlBody = `
         <div class="confirm-kv">
           <div class="k">Petugas</div><div class="v">${escapeHtml(operator)}</div>
-          <div class="k">Tanggal</div><div class="v">${escapeHtml(tanggal)}</div>
+          <div class="k">Tanggal</div><div class="v">${escapeHtml(isoToId(tanggal))}</div>
           <div class="k">Jenis Mutasi</div><div class="v">${escapeHtml(transferMode.toUpperCase())}</div>
           <div class="k">Dari Akun</div><div class="v">${escapeHtml(dariInfo)}</div>
           <div class="k">Ke Akun</div><div class="v">${escapeHtml(keInfo)}</div>
@@ -1412,7 +1593,8 @@
 
       const btn = document.getElementById('btnExpense');
       const foto = await readFileBase64('eFoto');
-      const tanggal = document.getElementById('eTanggal').value;
+      let tanggal;
+      try { tanggal = getIsoDate('eTanggal'); } catch (err) { showErr(err); return; }
       const akunBeban = document.getElementById('eAkun').value;
       const sumberDana = document.getElementById('eSumber').value;
       const keterangan = document.getElementById('eKet').value;
@@ -1424,7 +1606,7 @@
       const htmlBody = `
         <div class="confirm-kv">
           <div class="k">Petugas</div><div class="v">${escapeHtml(operator)}</div>
-          <div class="k">Tanggal</div><div class="v">${escapeHtml(tanggal)}</div>
+          <div class="k">Tanggal</div><div class="v">${escapeHtml(isoToId(tanggal))}</div>
           <div class="k">Akun Beban</div><div class="v">${escapeHtml(akunBeban)}</div>
           <div class="k">Sumber Dana</div><div class="v">${escapeHtml(sumberDana)}</div>
           <div class="k">Keterangan</div><div class="v">${escapeHtml(keterangan)}</div>
@@ -1475,7 +1657,8 @@
 
       const btn = document.getElementById('btnNonBbm');
       const foto = await readFileBase64('nFoto');
-      const tanggal = document.getElementById('nTanggal').value;
+      let tanggal;
+      try { tanggal = getIsoDate('nTanggal'); } catch (err) { showErr(err); return; }
       const payType = document.getElementById('nPayType').value;
       const cashAccount = document.getElementById('nCashAcc').value;
       const catatan = document.getElementById('nCatatan').value;
@@ -1487,7 +1670,7 @@
       const htmlBody = `
         <div class="confirm-kv">
           <div class="k">Petugas</div><div class="v">${escapeHtml(operator)}</div>
-          <div class="k">Tanggal</div><div class="v">${escapeHtml(tanggal)}</div>
+          <div class="k">Tanggal</div><div class="v">${escapeHtml(isoToId(tanggal))}</div>
           <div class="k">Pembayaran</div><div class="v">${payType === 'piutang' ? 'Piutang Pelanggan' : escapeHtml(cashAccount)}</div>
           <div class="k">Catatan</div><div class="v">${escapeHtml(catatan || '-')}</div>
           <div class="k">Lampiran Foto</div><div class="v">${foto ? 'Ada' : 'Tidak ada'}</div>
@@ -1521,8 +1704,8 @@
       const pin = document.getElementById('globalPin').value.trim();
       if (!pin) { showErr('Masukkan PIN Operator di atas untuk membuka Rekap Laporan.'); return; }
 
-      const startDate = document.getElementById('repStart').value;
-      const endDate = document.getElementById('repEnd').value;
+      let startDate, endDate;
+      try { startDate = getIsoDate('repStart'); endDate = getIsoDate('repEnd'); } catch (err) { showErr(err); return; }
       const txType = document.getElementById('repType').value;
       const btn = document.getElementById('btnLoadReport');
       const out = document.getElementById('reportOutput');
@@ -1537,7 +1720,7 @@
           const s = res.summary || {};
           const scopeLabel = res.isPrivileged ? 'Semua Petugas (' + escapeHtml(res.role) + ')' : 'Khusus Petugas: ' + escapeHtml(operator);
           const cardsHtml = `
-            <div class="summary-box">Periode: <strong>${escapeHtml(res.startDate)}</strong> s/d <strong>${escapeHtml(res.endDate)}</strong> | Cakupan: <strong>${scopeLabel}</strong> | Total Baris: <strong>${res.totalRows}</strong></div>
+            <div class="summary-box">Periode: <strong>${escapeHtml(isoToId(res.startDate))}</strong> s/d <strong>${escapeHtml(isoToId(res.endDate))}</strong> | Cakupan: <strong>${scopeLabel}</strong> | Total Baris: <strong>${res.totalRows}</strong></div>
             <div class="report-cards">
               <div class="report-card"><div class="rc-label">Penjualan BBM (${Number(s.shiftLiter || 0).toFixed(2)} L)</div><div class="rc-val">Rp ${fmtRp(s.shiftRp)}</div></div>
               <div class="report-card"><div class="rc-label">Penjualan Oli / Non-BBM</div><div class="rc-val">Rp ${fmtRp(s.nonBbmRp)}</div></div>
@@ -1550,7 +1733,7 @@
           const rowsHtml = (res.rows || []).length
             ? (res.rows || []).map((r) => `
                 <tr>
-                  <td style="white-space:nowrap">${escapeHtml(r.tanggal)}</td>
+                  <td style="white-space:nowrap">${escapeHtml(isoToId(r.tanggal))}</td>
                   <td>${escapeHtml(r.jenis)}</td>
                   <td>${escapeHtml(r.operator)}</td>
                   <td>${escapeHtml(r.detail)}${r.catatan ? '<br><small style="color:#64748b">' + escapeHtml(r.catatan) + '</small>' : ''}</td>
@@ -1666,7 +1849,7 @@
             const opt = document.createElement('option');
             opt.value = String(idx);
             const tag = so.bongkarCount > 0 ? (' [Sudah bongkar ' + so.bongkarCount + 'x]') : ' [Belum bongkar]';
-            opt.textContent = 'SO ' + so.noSo + ' (' + so.tanggal + ', Rp ' + fmtRp(so.paidAmount) + ')' + tag;
+            opt.textContent = 'SO ' + so.noSo + ' (' + isoToId(so.tanggal) + ', Rp ' + fmtRp(so.paidAmount) + ')' + tag;
             sel.appendChild(opt);
           });
         })
@@ -1723,7 +1906,7 @@
           const rowsHtml = DRAFT_DOCS_LIST.map((d, i) => `
             <tr>
               <td><input type="checkbox" class="draft-chk" data-idx="${i}" checked /></td>
-              <td style="white-space:nowrap">${escapeHtml(d.postingDate)}</td>
+              <td style="white-space:nowrap">${escapeHtml(isoToId(d.postingDate))}</td>
               <td>${escapeHtml(d.doctype)}</td>
               <td><strong>${escapeHtml(d.name)}</strong></td>
               <td>${escapeHtml(d.party)}<br><small style="color:#64748b">${escapeHtml((d.remark || '').slice(0, 90))}</small></td>

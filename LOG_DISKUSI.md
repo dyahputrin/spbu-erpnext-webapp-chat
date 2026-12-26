@@ -4,6 +4,37 @@
 
 ---
 
+## 2026-12-26 20:48 WIB — Revisi Demo Menuju Version 11 (DD/MM/YYYY, EDC Mandiri & BRI, Alur Final LPG/Pelumas) & Catatan Modul Tera Tahap 2
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Diskusi & Keputusan:**
+  1. **Tera / Uji Takar Dispenser (Masuk Tahap 2):**
+     - Seluruh BBM tera kembali ke tangki pendam — **tidak boleh** dicatat sebagai Penjualan Non-Tunai/Piutang.
+     - Tahap 1/Go-Live 1 Jan: belum masuk form karena laporan manual sudah dipotong tera (liter bersih).
+     - Tahap 2: dibuat **Modul Pencatatan Tera** (liter pengambilan + hasil uji takar per dispenser + foto/pengawas) yang tersinkronisasi dengan totalisator penjualan sebagai kontrol anti-manipulasi & arsip audit metrologi.
+  2. **Alur Final Pembelian Non-BBM (Pelumas & LPG — tanpa menunggu foto LPG):**
+     - Pesan (WA/telepon) $\rightarrow$ **Barang Datang** (`Purchase Receipt`, UoM `DOS × Isi`) $\rightarrow$ **Bayar Non-Tunai** (`Payment Entry`, cadangan Kas/Brankas) $\rightarrow$ **Terima Kuitansi / Invoice / Faktur Final** (`Purchase Invoice` Non-PKP, `update_stock: 0`, PPN melekat ke HPP).
+  3. **Koreksi Lapangan SPBU Rangkah & Semua SPBU:**
+     - **Format Tanggal `DD/MM/YYYY`** di seluruh tab input, pop-up konfirmasi, rekap laporan, daftar SO, dan Posting Draft.
+     - **Tangki Pertamax `RNG`:** Hasil cek `Code.gs` menunjukkan `RNG` sudah hanya **1 tangki Pertamax** (`Tangki 3 Pertamax - RNG`; hanya `MLG` yang 2 tangki).
+     - **EDC Bank Rangkah & Kenjeran:** Dipisah menjadi **`EDC Mandiri` (`1137`)** dan **`EDC BRI` (`1138`)**.
+     - **Singkatan Resmi PT Asli:** Kenjeran = `KJR`, Rangkah = `RKH`, Malang = `MLG` (tidak ditimpa ke Demo agar histori latihan aman).
+- **Implementasi Teknis yang Dikerjakan (Menuju Version 11):**
+  - `master_data/COA_SPBU_Demo.csv`: tambah `1137 - Piutang EDC Mandiri - Belum Settlement` & `1138 - Piutang EDC BRI - Belum Settlement`.
+  - `webapp_gas/Code.gs`: pisahkan `edcMandiriRp` (`1137`) & `edcBriRp` (`1138`) di `submitShiftSale()` + tambah `submitNonBbmPurchase()` (3 mode Non-BBM: `barang_datang`, `bayar`, `invoice`).
+  - `webapp_gas/Index.html`: ubah 7 input tanggal & seluruh tampilan tanggal menjadi **`DD/MM/YYYY`** (dengan auto-slash), pisahkan kolom `EDC Mandiri` & `EDC BRI` di Tab 1 & Settlement Tab 4, serta tambah 3 mode Non-BBM di Tab 3.
+  - **Verifikasi:** `SYNTAX_OK` (`node` `vm.Script`).
+- **Yang Masih Menunggu:**
+  - **Login ERPNext Desk** di panel browser agar agen dapat membuat 6 akun baru (`1137` & `1138` di `DEMO`, `MLG`, `RNG`) + Supplier `Supplier Non-BBM` di ERPNext Demo.
+  - Deploy kode terbaru ke Google Apps Script sebagai **Version 11**.
+  - Data master **PT Asli** (`KJR`, `RKH`, `MLG`) untuk setup mulai **27 Des 2026** menuju Go-Live **1 Jan 2027**.
+- **File yang Diubah:**
+  - `master_data/COA_SPBU_Demo.csv`
+  - `webapp_gas/Code.gs`
+  - `webapp_gas/Index.html`
+  - `LOG_DISKUSI.md`
+
+---
+
 ## 2026-12-23 19:02 WIB — Implementasi Pelunasan Otomatis SO Saat Posting PR & Catatan Alur LPG
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan:**

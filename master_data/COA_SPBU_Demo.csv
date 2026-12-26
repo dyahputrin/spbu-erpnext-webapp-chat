@@ -19,6 +19,8 @@ name,account_name,account_number,parent_account,is_group,root_type,report_type,a
 1134 - Piutang Karyawan / Kasbon - DEMO,Piutang Karyawan / Kasbon,1134,1130 - Piutang - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
 1135 - Piutang Selisih Kurang Setor Shift - DEMO,Piutang Selisih Kurang Setor Shift,1135,1130 - Piutang - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
 1136 - Piutang EDC MyPertamina - Belum Settlement - DEMO,Piutang EDC MyPertamina - Belum Settlement,1136,1130 - Piutang - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1137 - Piutang EDC Mandiri - Belum Settlement - DEMO,Piutang EDC Mandiri - Belum Settlement,1137,1130 - Piutang - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
+1138 - Piutang EDC BRI - Belum Settlement - DEMO,Piutang EDC BRI - Belum Settlement,1138,1130 - Piutang - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
 1140 - Uang Muka & Deposit - DEMO,Uang Muka & Deposit,1140,1100 - Aset Lancar - DEMO,1,Asset,Balance Sheet,Current Asset,IDR,SPBU Demo,0
 1141 - Uang Muka DO Pertamina (Deposit Tebus) - DEMO,Uang Muka DO Pertamina (Deposit Tebus),1141,1140 - Uang Muka & Deposit - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
 1142 - Uang Muka Pembelian Non-BBM - DEMO,Uang Muka Pembelian Non-BBM,1142,1140 - Uang Muka & Deposit - DEMO,0,Asset,Balance Sheet,,IDR,SPBU Demo,0
