@@ -4,6 +4,26 @@
 
 ---
 
+## 2026-12-29 23:05 WIB — Koreksi Ulang Tangki 1 `MLG` & `RKH`: Dikembalikan ke `Pertamax 2` (Tanpa Pertamax Turbo) + Redeploy Produksi `@4` & Demo `@13`
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Keputusan & Perubahan:**
+  1. **Tidak ada `Pertamax Turbo` di Malang & Rangkah** — hanya ada di **Kenjeran (`KJR` / `DEMO`)**:
+     - `MLG` / `DMLG` Tangki 1 (24 KL): `Pertamax Turbo` → **`Pertamax 2`** (`BBM-PERTAMAX`).
+     - `RKH` / `RNG` Tangki 1 (15 KL): `Pertamax Turbo` → **`Pertamax 2`** (`BBM-PERTAMAX`).
+     - `KJR` / `DEMO` Tangki 1 (15 KL): tetap **`Pertamax Turbo`** (`BBM-PERTAMAX-TURBO`).
+  2. **Master Data & Script Diperbarui:** `Warehouses_PT_Asli.csv`, `Items_PT_Asli.csv`, `Template_Harga_Awal_2027.csv`, `PT_Asli_Config.gs`, `Demo_Config.gs`, `sync_pt_asli_delta.py` (lolos syntax check `PROD=0 DEMO=0 PY=0`).
+  3. **Kedua Web Form Live Di-redeploy via `clasp` (URL tetap sama):**
+     - **Produksi `@4`:** `AKfycbzrJaQuQlhaUtM6yYKIebXlNwWp7fPvuz-h_ZIDJ9zi5YHCdn_4UGEa0wzPM2U43pAz`
+     - **Demo `@13`:** `AKfycbzrsz30yAZvy8s1r5LNVTaKX2YZcAW_i1C8efJbcCy0k7BwpjSRsRgYkb5-CPkO2yVC`
+- **File yang Diubah:**
+  - `master_data/pt_asli/Warehouses_PT_Asli.csv`, `Items_PT_Asli.csv`, `Template_Harga_Awal_2027.csv`, `sync_pt_asli_delta.py`
+  - `webapp_gas_prod/PT_Asli_Config.gs`, `webapp_gas/Demo_Config.gs`
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - Jalankan `master_data/pt_asli/sync_pt_asli_delta.py --apply` (dengan env var `ERPNEXT_URL`, `ERPNEXT_API_KEY`, `ERPNEXT_API_SECRET`) agar gudang Tangki 1 `RKH` & `MLG` di server **ERPNext Produksi** ikut kembali menjadi `Tangki 1 Pertamax 2 - RKH` & `Tangki 1 Pertamax 2 - MLG`.
+
+---
+
 ## 2026-12-29 22:35 WIB — Sinkronisasi Web Form Demo (`webapp_gas/`) ke v1.2 (Tetap Terpisah dari PT Asli)
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Perubahan:**

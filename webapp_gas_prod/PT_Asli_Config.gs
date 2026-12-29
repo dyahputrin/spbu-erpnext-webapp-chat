@@ -73,7 +73,7 @@ const PROD_COMPANY_CATALOG = {
     },
     transitWarehouse: 'BBM Dalam Perjalanan - RKH',
     tanks: [
-      { name: 'Tangki 1 Pertamax Turbo - RKH', itemCode: 'BBM-PERTAMAX-TURBO', label: 'Pertamax Turbo', capacityLitre: 15000, active: true, effectiveDate: '2027-01-01' },
+      { name: 'Tangki 1 Pertamax 2 - RKH', itemCode: 'BBM-PERTAMAX', label: 'Pertamax 2', capacityLitre: 15000, active: true, effectiveDate: '2027-01-01' },
       { name: 'Tangki 2 Pertalite - RKH', itemCode: 'BBM-PERTALITE', label: 'Pertalite', capacityLitre: 30000, active: true, effectiveDate: '2027-01-01' },
       { name: 'Tangki 3 Pertamax - RKH', itemCode: 'BBM-PERTAMAX', label: 'Pertamax', capacityLitre: 15000, active: true, effectiveDate: '2027-01-01' },
       { name: 'Tangki 4 Dexlite - RKH', itemCode: 'BBM-DEXLITE', label: 'Dexlite', capacityLitre: 45000, active: true, effectiveDate: '2027-01-01' }
@@ -102,7 +102,7 @@ const PROD_COMPANY_CATALOG = {
     },
     transitWarehouse: 'BBM Dalam Perjalanan - MLG',
     tanks: [
-      { name: 'Tangki 1 Pertamax Turbo - MLG', itemCode: 'BBM-PERTAMAX-TURBO', label: 'Pertamax Turbo', capacityLitre: 24000, active: true, effectiveDate: '2027-01-01' },
+      { name: 'Tangki 1 Pertamax 2 - MLG', itemCode: 'BBM-PERTAMAX', label: 'Pertamax 2', capacityLitre: 24000, active: true, effectiveDate: '2027-01-01' },
       { name: 'Tangki 2 Bio Solar - MLG', itemCode: 'BBM-BIOSOLAR', label: 'Bio Solar / Solar', capacityLitre: 30000, active: true, effectiveDate: '2027-01-01' },
       { name: 'Tangki 3 Pertalite - MLG', itemCode: 'BBM-PERTALITE', label: 'Pertalite', capacityLitre: 30000, active: true, effectiveDate: '2027-01-01' },
       { name: 'Tangki 4 Pertamax - MLG', itemCode: 'BBM-PERTAMAX', label: 'Pertamax', capacityLitre: 15000, active: true, effectiveDate: '2027-01-01' },

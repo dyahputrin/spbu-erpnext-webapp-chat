@@ -124,12 +124,12 @@ def main():
             created += 1
         print(f"  -> {abbr}: {created} akun baru dibuat.")
 
-    # 2. Rename Tangki 1 RKH & MLG -> Pertamax Turbo
-    print("\n[2/4] Rename Tangki 1 RKH & MLG -> Pertamax Turbo...")
+    # 2. Revert Tangki 1 RKH & MLG -> Pertamax 2 (no Pertamax Turbo in RKH/MLG)
+    print("\n[2/4] Kembalikan Tangki 1 RKH & MLG -> Pertamax 2...")
     for abbr in ("RKH", "MLG"):
         comp = companies[abbr]
-        target_name = f"Tangki 1 Pertamax Turbo - {abbr}"
-        target_wh_label = "Tangki 1 Pertamax Turbo"
+        target_name = f"Tangki 1 Pertamax 2 - {abbr}"
+        target_wh_label = "Tangki 1 Pertamax 2"
         wh_list = api_call(
             base_url, api_key, api_secret, "GET",
             "/api/resource/Warehouse?limit_page_length=100&fields=" + urllib.parse.quote(json.dumps(["name", "warehouse_name"]))
@@ -139,7 +139,7 @@ def main():
         if target_name in names:
             print(f"  [=] Sudah benar: {target_name}")
             continue
-        candidates = [w["name"] for w in wh_list if w["name"].startswith("Tangki 1") and "Pertamax Turbo" not in w["name"]]
+        candidates = [w["name"] for w in wh_list if w["name"].startswith("Tangki 1") and "Pertamax 2" not in w["name"]]
         if not candidates:
             print(f"  [!] Peringatan: Tidak ditemukan kandidat Tangki 1 lama untuk {abbr}. Daftar saat ini: {sorted(names)}")
             continue
@@ -211,8 +211,8 @@ def main():
     # 4. Update Item descriptions for BBM-PERTAMAX & BBM-PERTAMAX-TURBO
     print("\n[4/4] Update Deskripsi Item BBM...")
     item_notes = {
-        "BBM-PERTAMAX": "",
-        "BBM-PERTAMAX-TURBO": "Tangki 1 KJR (15 KL) + RKH (15 KL) + MLG (24 KL)",
+        "BBM-PERTAMAX": "RKH & MLG punya 2 tangki Pertamax (Tangki 1 Pertamax 2 + tangki Pertamax)",
+        "BBM-PERTAMAX-TURBO": "Hanya di KJR (Tangki 1 - 15 KL)",
     }
     for code, note in item_notes.items():
         api_call(base_url, api_key, api_secret, "PUT", "/api/resource/Item/" + urllib.parse.quote(code), {

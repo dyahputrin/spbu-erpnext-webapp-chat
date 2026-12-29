@@ -1,7 +1,7 @@
 item_code,item_name,item_group,stock_uom,spbu_aktif,tanggal_efektif,harga_beli_awal,harga_jual_awal,catatan
 BBM-PERTALITE,Pertalite,BBM,Litre,"KJR,RKH,MLG",2027-01-01,,,
-BBM-PERTAMAX,Pertamax,BBM,Litre,"KJR,RKH,MLG",2027-01-01,,,
-BBM-PERTAMAX-TURBO,Pertamax Turbo,BBM,Litre,"KJR,RKH,MLG",2027-01-01,,,Tangki 1 KJR/RKH/MLG
+BBM-PERTAMAX,Pertamax,BBM,Litre,"KJR,RKH,MLG",2027-01-01,,,RKH & MLG punya 2 tangki Pertamax
+BBM-PERTAMAX-TURBO,Pertamax Turbo,BBM,Litre,KJR,2027-01-01,,,Hanya KJR (Tangki 1 - 15 KL)
 BBM-BIOSOLAR,Bio Solar / Solar,BBM,Litre,"KJR,MLG",2027-01-01,,,
 BBM-DEXLITE,Dexlite,BBM,Litre,"KJR,RKH",2027-01-01,,,
 BBM-PERTAMINA-DEX,Pertamina Dex,BBM,Litre,MLG,2027-01-01,,,
