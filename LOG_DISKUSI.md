@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-29 22:21 WIB — Pembuatan Checklist Go-Live 1 Jan 2027 (Format RTF)
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan:** Disusun panduan & checklist siap cetak A4 (`Checklist_GoLive_SPBU_1_Jan_2027.rtf`, tanpa kredensial/PIN) mencakup langkah 30–31 Des 2026, Hari-H 1 Jan 2027, finalisasi saldo awal MYOB 2–7 Jan 2027, dan rutinitas/roadmap pasca 7 Jan 2027.
+- **File yang Dibuat:** `Checklist_GoLive_SPBU_1_Jan_2027.rtf`, `LOG_DISKUSI.md`.
+- **Langkah Selanjutnya:** Lengkapi `Template_Harga_Awal_2027.csv`, cut-off fisik 31 Des 2026, Go-Live 1 Jan 2027, dan input saldo awal final MYOB (2–7 Jan 2027).
+
+---
+
 ## 2026-12-29 22:15 WIB — Delta-Sync ERPNext Produksi Selesai 100% (`11331–11333`, `BBM Dalam Perjalanan`, Tangki 1 `Pertamax Turbo`)
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Eksekusi (Tanpa Menyentuh Data Demo / Tanpa Menyimpan Kredensial di Repo):**

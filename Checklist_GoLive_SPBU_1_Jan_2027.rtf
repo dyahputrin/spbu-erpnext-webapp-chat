@@ -1,0 +1,88 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0\fswiss\fcharset0 Calibri;}{\f1\fmodern\fcharset0 Consolas;}}
+{\colortbl;\red15\green52\blue96;\red30\green95\blue158;\red60\green60\blue60;\red180\green40\blue40;\red230\green240\blue250;}
+\paperw11906\paperh16838\margl900\margr900\margt850\margb850
+\viewkind1\uc1
+
+\pard\qc\b\f0\fs30\cf1 CHECKLIST PERSIAPAN & EKSEKUSI GO-LIVE SPBU\par
+\fs22\cf2 Transisi MYOB v12 ke ERPNext v16 & Web Form Produksi (v1.2 / @3)\par
+\b0\fs19\cf3 CV. EKA PATRA (KJR)  |  PT. ARJUNA TRI PATRA (RKH)  |  PT. DUA PUTRI AIRLANGGA (MLG)\par
+Periode: 30 Desember 2026 s.d. Pasca 7 Januari 2027\par
+\pard\brdrb\brdrs\brdrw15\brsp60 \cf1\par
+
+\pard\sb140\sa60\b\fs22\cf1 A. STATUS SISTEM SAAT INI (PER 29 DESEMBER 2026)\b0\fs19\cf3\par
+\pard\fi-220\li360\sa30
+\bullet\tab ERPNext Produksi siap: 3 Company (KJR, RKH, MLG) Non-PKP, COA final termasuk 11331/11332/11333 (QRIS per bank) & 1153 (BBM Dalam Perjalanan), Customer BUS SUROBOYO (KJR & RKH).\par
+\bullet\tab Tangki & Gudang siap: KJR (5 tangki = 105 KL), RKH (4 tangki = 105 KL, Tangki 1 = Pertamax Turbo), MLG (5 tangki = 114 KL, Tangki 1 = Pertamax Turbo), Gudang Non-BBM & BBM Dalam Perjalanan.\par
+\bullet\tab Web Form Produksi v1.2 (@3) live dengan 8 Tab (1. Pembelian -> 6. Rekap Laporan -> 7. Kelola PIN -> 8. Posting Draft), opsi centang BBM Dalam Perjalanan, dan arsip foto Google Drive.\par
+\bullet\tab 3 Manual Book RTF bergambar siap dibagikan (Bendahara, Supervisor, dan Gabungan).\par
+\pard\sb80\sa40\par
+
+\pard\sb100\sa60\b\fs22\cf1 B. MENJELANG GO-LIVE (30 - 31 DESEMBER 2026)\b0\fs19\cf3\par
+\pard\fi-260\li400\sa45
+[  ]\tab \b 1. Isi Harga Awal 25 SKU (Target: 30 Des)\b0\line
+Lengkapi file \f1\fs17 master_data\\pt_asli\\Template_Harga_Awal_2027.csv\f0\fs19 (harga beli & jual awal per 1 Jan 2027 untuk 6 BBM, 17 Pelumas, 2 LPG). Kirim ke AI/Admin untuk dimasukkan ke ERPNext.\par
+[  ]\tab \b 2. Distribusi Akses & SOP ke Tim\b0\line
+Bagikan link Web Form Produksi + PIN 6 digit secara pribadi (japri, bukan grup umum) ke 3 Bendahara (KJR, RKH, MLG) & Supervisor. Serahkan file SOP RTF yang sesuai peran.\par
+[  ]\tab \b 3. Cek Perangkat & Koneksi\b0\line
+Pastikan Chrome PC/tablet masing-masing SPBU sudah bookmark URL Web Form Produksi (jangan campur dengan URL Demo) dan foto nota/DO bisa terunggah lancar ke Google Drive.\par
+[  ]\tab \b 4. Tutup Cut-Off Fisik 31 Des 2026 (Malam / Ganti Tahun)\b0\line
+Catat & foto posisi akhir per 31 Des 2026 pkl 23.59/akhir shift:\par
+\tab a) Angka totalisator akhir semua nozzle BBM.\par
+\tab b) Level stok tangki pendam (ATG / stik ukur) dalam liter per tangki.\par
+\tab c) Stock opname fisik Oli/Pelumas & LPG (5,5 Kg & 12 Kg) di Gudang Non-BBM.\par
+\tab d) Saldo kas fisik laci & saldo rekening koran semua bank (Mandiri, BRI, BNI).\par
+\tab e) Daftar piutang EDC/QRIS/MyPertamina belum settlement & piutang BUS SUROBOYO.\par
+\tab f) Daftar DO/LO BBM yang sudah ditebus/dikirim tapi belum bongkar (masuk akun 1153).\par
+[  ]\tab \b 5. Pastikan Backup Awal\b0\line
+Cek menu \i Unduh Cadangan\i0  di ERPNext & pastikan auto-backup harian Frappe Cloud aktif. Simpan cadangan file MYOB v12 per 31 Des 2026.\par
+
+\pard\sb120\sa60\b\fs22\cf1 C. HARI H GO-LIVE (1 JANUARI 2027)\b0\fs19\cf3\par
+\pard\fi-260\li400\sa45
+[  ]\tab \b 1. Mulai Input Harian di Web Form Produksi\b0\line
+Seluruh transaksi mulai 1 Jan 2027 wajib diinput di Web Form Produksi (Tab 1 s.d. Tab 5 sesuai urutan kerja). \b Hentikan input harian baru di file Demo.\b0\par
+[  ]\tab \b 2. Input Paralel Ringan (Disarankan 1 - 7 Jan)\b0\line
+Jika tim masih adaptasi, catat sementara rekap manual/spreadsheet ringan selama 3-7 hari pertama agar bisa dicocokkan langsung dengan hasil Tab 6 (Rekap Laporan) Web Form.\par
+[  ]\tab \b 3. Cek Tab 8 (Posting Draft) oleh Supervisor\b0\line
+Di akhir hari 1 Jan 2027, Supervisor memeriksa seluruh transaksi Draft dari KJR, RKH, MLG (cek tanggal, PT, akun bank, nominal, foto bukti) lalu Posting 1-Klik.\par
+[  ]\tab \b 4. Validasi Pertama Kali di ERPNext\b0\line
+Pastikan tidak ada transaksi salah masuk PT/tangki, khususnya kanal EDC vs QRIS per bank (KJR/RKH: Mandiri & BRI; MLG: BNI & Mandiri; tanpa QRIS BI).\par
+
+\pard\sb120\sa60\b\fs22\cf1 D. FINALISASI SALDO AWAL TUTUP BUKU MYOB (2 - 7 JANUARI 2027)\b0\fs19\cf3\par
+\pard\fi-260\li400\sa45
+[  ]\tab \b 1. Tutup Buku MYOB v12 per 31 Des 2026\b0\line
+Selesaikan seluruh jurnal penyesuaian akhir tahun di MYOB (depresiasi, biaya akrual, selisih settlement Desember, susut BBM, PPh 22 Final).\par
+[  ]\tab \b 2. Ekspor Neraca Saldo (Trial Balance) MYOB 31 Des 2026\b0\line
+Export untuk masing-masing PT (KJR, RKH, MLG) beserta rincian sub-ledger: stok BBM/Non-BBM, piutang BUS SUROBOYO, piutang EDC/QRIS/MyPertamina belum settlement, dan hutang supplier.\par
+[  ]\tab \b 3. Input Saldo Awal Final ke ERPNext (Bertanggal 31 Des 2026)\b0\line
+Input \i Opening Stock Reconciliation\i0  (liter tangki & qty Oli/LPG) dan \i Opening Journal Entry\i0  (Kas, Bank, Piutang, Hutang, Aset Tetap, Modal) merujuk ke mapping \f1\fs17 MAPPING_MYOB_Ke_ERPNext_PT_Asli.rtf\f0\fs19 .\par
+[  ]\tab \b 4. Rekonsiliasi Silang 100%\b0\line
+Cocokkan Neraca ERPNext per 31 Des 2026 dengan Neraca MYOB v12 per 31 Des 2026 hingga \b selisih = Rp 0\b0  dan stok liter tiap tangki cocok dengan hasil ukur fisik.\par
+[  ]\tab \b 5. Bekukan MYOB (Read-Only)\b0\line
+Setelah saldo awal cocok 100%, kunci/arsipkan file MYOB v12 tahun 2026 di tempat aman (minimal 2 lokasi berbeda) sebagai arsip historis & pajak.\par
+
+\pard\sb120\sa60\b\fs22\cf1 E. RUTINITAS & PENGEMBANGAN PASCA 7 JANUARI 2027\b0\fs19\cf3\par
+\pard\fi-260\li400\sa45
+[  ]\tab \b Harian:\b0  Bendahara input Tab 1-5 -> cek Tab 6 (Rekap Laporan) -> Supervisor verifikasi & Posting Draft (Tab 8).\par
+[  ]\tab \b Mingguan:\b0  Download Cadangan ERPNext (\i /desk/build/backups\i0 ) ke Google Drive / harddisk lokal + cocokkan mutasi rekening koran bank vs buku bank ERPNext & saldo piutang EDC/QRIS/MyPertamina.\par
+[  ]\tab \b Bulanan:\b0  Tutup buku bulanan, hitung susut/tera BBM, rekap PPh 22 Final & pajak lain, serta backup arsip bulanan.\par
+[  ]\tab \b Keamanan:\b0  Pertimbangkan rotasi API Key & PIN operator berkala (atau jika ada pergantian staf). Pastikan tidak ada screenshot kredensial tersimpan di folder umum.\par
+[  ]\tab \b Tahap Lanjutan (Setelah Pembukuan Stabil):\b0  Mulai aktifkan fitur Tahap 2-3 (OCR foto totalisator Gemini AI, modul Tera & Uji Takar Dispenser, notifikasi Telegram, dashboard tren losses/susut, jadwal maintenance aset/tera metrologi, dan modul konversi tangki).\par
+
+\pard\sb180\sa40\brdrt\brdrs\brdrw10\brsp60 \cf1
+\b\fs19\cf1 Lembar Paraf Kontrol Go-Live\b0\fs18\cf3\par
+\pard\sb120\sa30
+\trowd\trgaph100
+\cellx3500\cellx7000\cellx10100
+\pard\intbl\b Peran\b0\cell \b Nama\b0\cell \b Paraf & Tanggal\b0\cell\row
+\trowd\trgaph100
+\cellx3500\cellx7000\cellx10100
+\pard\intbl\sb120\sa120 Admin / Pemilik\cell \cell \cell\row
+\trowd\trgaph100
+\cellx3500\cellx7000\cellx10100
+\pard\intbl\sb120\sa120 Supervisor\cell \cell \cell\row
+\trowd\trgaph100
+\cellx3500\cellx7000\cellx10100
+\pard\intbl\sb120\sa120 Bendahara KJR / RKH / MLG\cell \cell \cell\row
+\pard\sb100\fs16\cf3\i Catatan: File ini tidak memuat PIN, password, ataupun API Key demi keamanan.\i0\par
+}
