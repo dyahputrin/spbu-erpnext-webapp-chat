@@ -112,14 +112,22 @@ def main():
             "/api/resource/Account?limit_page_length=500&filters=" + urllib.parse.quote(json.dumps([["company", "=", comp]]))
         )
         have = {r["name"] for r in existing_accts.get("data", [])}
+        root_map = {
+            "Asset": f"Application of Funds (Assets) - {a}",
+            "Liability": f"Source of Funds (Liabilities) - {a}",
+            "Equity": f"Equity - {a}",
+            "Income": f"Income - {a}",
+            "Expense": f"Expenses - {a}",
+        }
         created = 0
         for row in coa_rows:
             if row["name"] in have:
                 continue
+            parent_acct = row["parent_account"].strip() or root_map.get(row["root_type"], "")
             payload = {
                 "account_name": row["account_name"],
                 "account_number": row["account_number"],
-                "parent_account": row["parent_account"],
+                "parent_account": parent_acct,
                 "is_group": int(row["is_group"]),
                 "root_type": row["root_type"],
                 "report_type": row["report_type"],
@@ -129,8 +137,13 @@ def main():
             }
             if row["account_type"]:
                 payload["account_type"] = row["account_type"]
-            api_call(base_url, api_key, api_secret, "POST", "/api/resource/Account", payload)
-            created += 1
+            try:
+                api_call(base_url, api_key, api_secret, "POST", "/api/resource/Account", payload)
+                created += 1
+            except RuntimeError as e:
+                if "409" in str(e) or "already exists" in str(e).lower():
+                    continue
+                raise
         print(f"  [+] COA {a}: {created} accounts added")
 
     # 4. Warehouses (tanks + Gudang Non-BBM)
@@ -153,7 +166,23 @@ def main():
         })
         print(f"  [+] Warehouse created: {w['name']}")
 
-    # 5. Items (unified SKU across all PT)
+    # 5. Ensure required Item Groups & UOMs exist, then create Items (unified SKU across all PT)
+    for ig in sorted({it["item_group"] for it in items if it.get("item_group")}):
+        chk_ig = api_call(base_url, api_key, api_secret, "GET", "/api/resource/Item%20Group?filters=" + urllib.parse.quote(json.dumps([["name", "=", ig]])))
+        if not chk_ig.get("data"):
+            api_call(base_url, api_key, api_secret, "POST", "/api/resource/Item%20Group", {
+                "item_group_name": ig,
+                "parent_item_group": "All Item Groups",
+                "is_group": 0,
+            })
+            print(f"  [+] Item Group created: {ig}")
+
+    for uom in sorted({it["stock_uom"] for it in items if it.get("stock_uom")}):
+        chk_u = api_call(base_url, api_key, api_secret, "GET", "/api/resource/UOM?filters=" + urllib.parse.quote(json.dumps([["name", "=", uom]])))
+        if not chk_u.get("data"):
+            api_call(base_url, api_key, api_secret, "POST", "/api/resource/UOM", {"uom_name": uom})
+            print(f"  [+] UOM created: {uom}")
+
     for item in items:
         chk = api_call(
             base_url, api_key, api_secret, "GET",
@@ -171,7 +200,17 @@ def main():
         })
         print(f"  [+] Item created: {item['item_code']} ({item['item_name']})")
 
-    # 6. Customers
+    # 6. Ensure required Territory exists, then create Customers
+    for ter in sorted({cu["territory"] for cu in customers if cu.get("territory")}):
+        chk_t = api_call(base_url, api_key, api_secret, "GET", "/api/resource/Territory?filters=" + urllib.parse.quote(json.dumps([["name", "=", ter]])))
+        if not chk_t.get("data"):
+            api_call(base_url, api_key, api_secret, "POST", "/api/resource/Territory", {
+                "territory_name": ter,
+                "parent_territory": "All Territories",
+                "is_group": 0,
+            })
+            print(f"  [+] Territory created: {ter}")
+
     seen_cust = set()
     for cu in customers:
         if cu["customer_name"] in seen_cust:

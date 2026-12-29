@@ -4,6 +4,29 @@
 
 ---
 
+## 2026-12-29 19:28 WIB — Impor Penuh Master Data PT Asli (`KJR`, `RKH`, `MLG`) ke ERPNext v16 & Paket Deploy Web Form Produksi
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Eksekusi:**
+  1. **API Key Produksi/Impor:** Dibuat API Key baru khusus pada user `sistemspbuarjuna@gmail.com` (**System Manager**) tanpa menyentuh `email.airlangga@gmail.com`, `Administrator`, maupun key Web Form Demo. *(Catatan: key di Script Properties Demo sempat gagal `401` saat dites dari luar; tidak diubah).*
+  2. **Penanganan Benturan `MLG` (ERPNext v16.64.1):** Di ERPNext v16, `abbr` bersifat *read-only* dan `replace_abbr` telah dihapus. `SPBU Malang (DEMO)` (`MLG`) memiliki `0 GL Entry` dan hanya 18 draft latihan — atas persetujuan User (Opsi A), seluruh 18 draft & `SPBU Malang (DEMO)` dihapus agar `MLG` bersih untuk `PT. DUA PUTRI AIRLANGGA`. *(Demo `DEMO` & `RNG` tetap utuh).*
+  3. **Impor PT Asli Berhasil 100% (`import_pt_asli_to_erpnext.py --apply`):**
+     - **3 Company:** `CV. EKA PATRA` (`KJR`), `PT. ARJUNA TRI PATRA` (`RKH`), `PT. DUA PUTRI AIRLANGGA` (`MLG`).
+     - **COA:** `KJR` (+222 akun), `RKH` (+223 akun), `MLG` (+222 akun) terpasang rapi di bawah root standar ERPNext (`1139 - Piutang EDC BNI` & seluruh rekening bank riil masuk).
+     - **Warehouses:** `17` Warehouse (`Gudang Non-BBM` + `14` tangki pendam lintas `KJR`/`RKH`/`MLG`).
+     - **Master Items & Customer:** `Item Group` (`LPG`, `Pelumas`), `UOM` (`Botol`, `Galon`), `19` Item Non-BBM baru (+ `6` BBM = **25 SKU seragam**), `Territory` (`Indonesia`), dan Customer **`BUS SUROBOYO`**.
+  4. **Perbaikan Script Impor:** Otomatis mapping root `parent_account` ke root standar ERPNext + auto-create `Item Group`, `UOM`, dan `Territory` jika belum ada (idempoten).
+  5. **Paket Web Form Produksi Lengkap (`webapp_gas_prod/`):** Terpisah 100% dari Demo (`webapp_gas/`), lolos cek sintaks (`SYNTAX_OK`): `PT_Asli_Config.gs`, `Code.gs`, `Index.html` (`EDC BNI 1139`, `BUS SUROBOYO`, tombol Cetak PDF A4 & Download CSV Rekap MYOB Tab 8), `appsscript.json`, `README_SETUP_PROD.md`.
+- **File yang Dibuat/Diubah:**
+  - `master_data/pt_asli/import_pt_asli_to_erpnext.py`
+  - `webapp_gas_prod/Code.gs`, `webapp_gas_prod/Index.html`, `webapp_gas_prod/appsscript.json`, `webapp_gas_prod/README_SETUP_PROD.md`
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - Buat Google Sheet Produksi baru, pasang file dari `webapp_gas_prod/`, jalankan `setupSheetsAndProperties()`, isi Script Properties (`ERPNEXT_API_KEY` & `ERPNEXT_API_SECRET` milik `sistemspbuarjuna@gmail.com`), lalu **Deploy Web App**.
+  - Admin input harga jual & harga beli awal 25 SKU per **1 Jan 2027**.
+  - *(Opsional)* Buat ulang `SPBU Malang (DEMO)` dengan singkatan `DMLG` jika masih diperlukan untuk latihan operator.
+
+---
+
 ## 2026-12-29 10:08 WIB — Finalisasi Audit Data & Pembuatan Paket Master Data PT Asli (`KJR`, `RKH`, `MLG`) + Config Web Form Produksi
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Keputusan yang Dikunci:**
