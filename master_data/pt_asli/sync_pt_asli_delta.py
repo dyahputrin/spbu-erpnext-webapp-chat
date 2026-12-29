@@ -147,16 +147,44 @@ def main():
             print(f"  [!] STOP AMAN: Lebih dari 1 kandidat Tangki 1 di {abbr}: {candidates}. Rename manual dulu.")
             continue
         old_name = candidates[0]
-        api_call(base_url, api_key, api_secret, "POST", "/api/method/frappe.client.rename_doc", {
-            "doctype": "Warehouse",
-            "old_name": old_name,
-            "new_name": target_name,
-            "merge": 0,
-        })
-        api_call(base_url, api_key, api_secret, "PUT", "/api/resource/Warehouse/" + urllib.parse.quote(target_name), {
-            "warehouse_name": target_wh_label,
-        })
-        print(f"  [RENAME] {old_name} -> {target_name}")
+        target_row = next((w for w in warehouses if w["name"] == target_name), None)
+        if not target_row:
+            print(f"  [!] Baris {target_name} tidak ditemukan di Warehouses_PT_Asli.csv.")
+            continue
+        # Try rename first; in ERPNext v16 Warehouse rename may be disallowed
+        try:
+            api_call(base_url, api_key, api_secret, "POST", "/api/method/frappe.client.rename_doc", {
+                "doctype": "Warehouse",
+                "old_name": old_name,
+                "new_name": target_name,
+                "merge": 0,
+            })
+            api_call(base_url, api_key, api_secret, "PUT", "/api/resource/Warehouse/" + urllib.parse.quote(target_name), {
+                "warehouse_name": target_wh_label,
+            })
+            print(f"  [RENAME] {old_name} -> {target_name}")
+        except RuntimeError as e:
+            if "not allowed to be renamed" not in str(e).lower():
+                raise
+            # Safe fallback: only replace if old warehouse has 0 Stock Ledger Entries
+            sle = api_call(
+                base_url, api_key, api_secret, "GET",
+                "/api/resource/Stock%20Ledger%20Entry?limit_page_length=1&filters="
+                + urllib.parse.quote(json.dumps([["warehouse", "=", old_name]]))
+            ).get("data", [])
+            if sle:
+                print(f"  [!] STOP AMAN: {old_name} sudah punya transaksi Stock Ledger Entry. Tidak dihapus.")
+                continue
+            api_call(base_url, api_key, api_secret, "DELETE", "/api/resource/Warehouse/" + urllib.parse.quote(old_name))
+            api_call(base_url, api_key, api_secret, "POST", "/api/resource/Warehouse", {
+                "warehouse_name": target_row["warehouse_name"],
+                "parent_warehouse": target_row["parent_warehouse"],
+                "is_group": int(target_row["is_group"]),
+                "account": target_row["account"],
+                "company": target_row["company"],
+                "disabled": int(target_row["disabled"]),
+            })
+            print(f"  [REPLACE 0-SLE] {old_name} dihapus & diganti -> {target_name}")
 
     # 3. Create BBM Dalam Perjalanan warehouses
     print("\n[3/4] Sinkronisasi Warehouse BBM Dalam Perjalanan...")

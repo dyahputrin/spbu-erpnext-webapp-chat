@@ -4,6 +4,24 @@
 
 ---
 
+## 2026-12-29 22:15 WIB — Delta-Sync ERPNext Produksi Selesai 100% (`11331–11333`, `BBM Dalam Perjalanan`, Tangki 1 `Pertamax Turbo`)
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Eksekusi (Tanpa Menyentuh Data Demo / Tanpa Menyimpan Kredensial di Repo):**
+  1. **Akun COA Baru (`KJR`, `RKH`, `MLG`):** Dibuat **9 akun baru**: `11331` (Piutang QRIS Mandiri), `11332` (Piutang QRIS BRI), `11333` (Piutang QRIS BNI) di ketiga PT Asli. Akun `1153` (Persediaan BBM Dalam Perjalanan) sudah ada & terverifikasi.
+  2. **Koreksi Tangki 1 `RKH` & `MLG` (0 SLE):** ERPNext v16 menolak `rename_doc` untuk `Warehouse` (`Warehouse not allowed to be renamed`). `sync_pt_asli_delta.py` diperbarui dengan fallback aman *0-SLE replace* (`DELETE` lama hanya jika `Stock Ledger Entry = 0`, lalu `POST` baru):
+     - `Tangki 1 Pertamax 2 - RKH` → **`Tangki 1 Pertamax Turbo - RKH`**
+     - `Tangki 1 Pertamax 2 - MLG` → **`Tangki 1 Pertamax Turbo - MLG`**
+  3. **Warehouse Transit Baru:** Dibuat **`BBM Dalam Perjalanan - KJR`**, **`BBM Dalam Perjalanan - RKH`**, dan **`BBM Dalam Perjalanan - MLG`** (terhubung ke akun `1153`).
+  4. **Deskripsi Item:** Diperbarui `BBM-PERTAMAX` & `BBM-PERTAMAX-TURBO` (`Tangki 1 KJR 15 KL + RKH 15 KL + MLG 24 KL`).
+- **File yang Diubah:**
+  - `master_data/pt_asli/sync_pt_asli_delta.py` *(ditambah fallback aman 0-SLE replace untuk ERPNext v16)*
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - Isi `master_data/pt_asli/Template_Harga_Awal_2027.csv` (harga beli & jual awal 25 SKU per 1 Jan 2027) → input ke ERPNext Produksi.
+  - Finalisasi saldo awal tutup buku MYOB per 31 Des 2026 (2–7 Jan 2027).
+
+---
+
 ## 2026-12-29 22:11 WIB — Script Delta-Sync ERPNext Produksi, Perbaikan `Items_PT_Asli.csv`, & Template Harga Awal 2027
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Keputusan & Hasil:**
