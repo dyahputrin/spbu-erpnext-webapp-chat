@@ -20,8 +20,13 @@
   - `master_data/pt_asli/import_pt_asli_to_erpnext.py`
   - `webapp_gas_prod/Code.gs`, `webapp_gas_prod/Index.html`, `webapp_gas_prod/appsscript.json`, `webapp_gas_prod/README_SETUP_PROD.md`
   - `LOG_DISKUSI.md`
+  - *(Update 19:33 WIB)* **`SPBU Malang (DEMO)` (`DMLG`)** sudah dibuat ulang di ERPNext agar tetap terpisah dari `PT. DUA PUTRI AIRLANGGA` (`MLG`).
+  - *(Update 19:33 WIB)* **Google Sheet & Apps Script Produksi sudah dibuat:**
+    - Spreadsheet: `SPBU PT Asli - Log Produksi` (`1Fyiq0OJNXvTYCgtOI0jtIJV_hegzfpYrI8YWoA2IIJM`)
+    - Apps Script: `SPBU PT Asli - Web Form Produksi` (`1lYYPDZICggNi1sNCI4k2REQKdV6n5y1BJDNJfFjZ8YvC0oEIqAGdVFk7`)
+    - Script Properties sudah diisi (`ERPNEXT_URL`, `ERPNEXT_API_KEY` & `ERPNEXT_API_SECRET` milik `sistemspbuarjuna@gmail.com`, `ENABLE_MYOB_REKAP = true`, `ENV = PRODUCTION`).
 - **Langkah Selanjutnya:**
-  - Buat Google Sheet Produksi baru, pasang file dari `webapp_gas_prod/`, jalankan `setupSheetsAndProperties()`, isi Script Properties (`ERPNEXT_API_KEY` & `ERPNEXT_API_SECRET` milik `sistemspbuarjuna@gmail.com`), lalu **Deploy Web App**.
+  - *Paste* 3 file dari `webapp_gas_prod/`, jalankan `setupSheetsAndProperties()`, lalu **Deploy Web App**.
   - Admin input harga jual & harga beli awal 25 SKU per **1 Jan 2027**.
   - *(Opsional)* Buat ulang `SPBU Malang (DEMO)` dengan singkatan `DMLG` jika masih diperlukan untuk latihan operator.
 
