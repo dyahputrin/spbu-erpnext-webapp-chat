@@ -17,7 +17,7 @@
   - `webapp_gas/README_SETUP_GAS.md`
   - `LOG_DISKUSI.md`
 - **Langkah Selanjutnya:**
-  - *(Update 22:38 WIB)* **Web Form Demo v1.2 LIVE & TERDEPLOY (`@12`)** via `clasp` ke `1VGOyCHvCxWnTk_vDWzGJxuyldUHC8pehMJkixjtjKKbGNPf1RaZCO9kc` (`AKfycbzrsz30yAZvy8s1r5LNVTaKX2YZcAW_i1C8efJbcCy0k7BwpjSRsRgYkb5-CPkO2yVC` **`@12`**, URL tetap sama). Seluruh 4 file (`appsscript.json`, `Demo_Config.gs`, `Code.gs`, `Index.html`) terunggah sempurna.
+  - *(Update 22:50 WIB)* `setupDemoOperatorsAndPriceSheet` dijalankan (`Harga_Aktif` terisi 6 BBM `DEMO_SEED`). Tab `Master_Operator` Spreadsheet Demo di-upgrade dari **4 kolom lama → 5 kolom v1.2** (`Locked_Abbr`: `DEMO`, `DMLG`, `RNG`; `Aktif = YA`; PIN lama tidak diubah). Live Web App Demo **`@12`** terverifikasi visual HTTP 200: judul `SPBU DEMO — Input Harian v1.2`, semua 8 tab tampil tanpa error, 5 operator aktif muncul normal.
   - Isi `Template_Harga_Awal_2027.csv` & cut-off fisik 31 Des 2026 menuju Go-Live 1 Jan 2027.
 
 ---
