@@ -20,7 +20,8 @@
   - `webapp_gas_prod/PT_Asli_Config.gs`, `webapp_gas/Demo_Config.gs`
   - `LOG_DISKUSI.md`
 - **Langkah Selanjutnya:**
-  - Jalankan `master_data/pt_asli/sync_pt_asli_delta.py --apply` (dengan env var `ERPNEXT_URL`, `ERPNEXT_API_KEY`, `ERPNEXT_API_SECRET`) agar gudang Tangki 1 `RKH` & `MLG` di server **ERPNext Produksi** ikut kembali menjadi `Tangki 1 Pertamax 2 - RKH` & `Tangki 1 Pertamax 2 - MLG`.
+  - *(Update 23:06 WIB)* **Sinkronisasi ERPNext Produksi SELESAI 100%:** `Tangki 1 Pertamax Turbo - RKH` → **`Tangki 1 Pertamax 2 - RKH`** & `Tangki 1 Pertamax Turbo - MLG` → **`Tangki 1 Pertamax 2 - MLG`** (`0-SLE replace`), `11331–11333` & `1153` & `BBM Dalam Perjalanan` tetap utuh, deskripsi `BBM-PERTAMAX` & `BBM-PERTAMAX-TURBO` diperbarui.
+  - Isi `Template_Harga_Awal_2027.csv` → input ke ERPNext → cut-off fisik 31 Des 2026 → Go-Live 1 Jan 2027.
 
 ---
 
