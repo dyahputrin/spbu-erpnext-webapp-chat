@@ -1,7 +1,7 @@
 item_code,item_name,item_group,stock_uom,isi_per_dos,income_account_no,expense_account_no,pph22_account_no,spbu_aktif,myob_ref_note
 BBM-PERTALITE,Pertalite,BBM,Litre,1,4101,5101,7101,"KJR,RKH,MLG",
-BBM-PERTAMAX,Pertamax,BBM,Litre,1,4102,5102,7102,"KJR,RKH,MLG",RKH & MLG punya 2 tangki Pertamax
-BBM-PERTAMAX-TURBO,Pertamax Turbo,BBM,Litre,1,4103,5103,7103,KJR,
+BBM-PERTAMAX,Pertamax,BBM,Litre,1,4102,5102,7102,"KJR,RKH,MLG",
+BBM-PERTAMAX-TURBO,Pertamax Turbo,BBM,Litre,1,4103,5103,7103,"KJR,RKH,MLG",Tangki 1 KJR (15 KL) + RKH (15 KL) + MLG (24 KL)
 BBM-BIOSOLAR,Bio Solar / Solar,BBM,Litre,1,4104,5104,7104,"KJR,MLG",
 BBM-DEXLITE,Dexlite,BBM,Litre,1,4105,5105,7105,"KJR,RKH",Antisipasi konversi ke Pertamina Dex via tangki baru
 BBM-PERTAMINA-DEX,Pertamina Dex,BBM,Litre,1,4106,5106,7106,MLG,

@@ -4,6 +4,30 @@
 
 ---
 
+## 2026-12-29 22:11 WIB — Script Delta-Sync ERPNext Produksi, Perbaikan `Items_PT_Asli.csv`, & Template Harga Awal 2027
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Keputusan & Hasil:**
+  1. **Perbaikan `Items_PT_Asli.csv`:** `BBM-PERTAMAX-TURBO` diperbarui `spbu_aktif` dari `KJR` → **`KJR,RKH,MLG`** dan catatan lama `RKH & MLG punya 2 tangki Pertamax` pada `BBM-PERTAMAX` dihapus agar konsisten dengan koreksi Tangki 1.
+  2. **Script Delta-Sync Siap-Pakai (`master_data/pt_asli/sync_pt_asli_delta.py`):** Lolos `py_compile` & `--dry-run`. Idempoten untuk:
+     - Menambah akun `11331`, `11332`, `11333`, `1153` di `KJR`, `RKH`, `MLG`.
+     - Me-*rename* aman `Tangki 1` lama (`RKH` & `MLG`) → `Tangki 1 Pertamax Turbo - RKH/MLG` via `frappe.client.rename_doc` (mencegah duplikat tangki lama).
+     - Membuat gudang `BBM Dalam Perjalanan - KJR/RKH/MLG` (link ke akun `1153`).
+     - Memperbarui deskripsi `BBM-PERTAMAX` & `BBM-PERTAMAX-TURBO`.
+     - *(Belum dieksekusi ke server karena env var `ERPNEXT_API_KEY`/`ERPNEXT_API_SECRET` tidak tersedia di sesi ini.)*
+  3. **Keputusan Web Form Demo (`webapp_gas/`):** **Ditunda / tidak di-redeploy** (kode 5 tangki `MLG` sudah diperbarui di repo; `clasp list` tidak menampilkan script Demo & prioritas Go-Live adalah Produksi `@3`).
+  4. **Template Harga Awal 2027 (`master_data/pt_asli/Template_Harga_Awal_2027.csv`):** 25 SKU siap diisi harga beli & jual awal per `2027-01-01` oleh User/Admin.
+- **File yang Diubah/Dibuat:**
+  - `master_data/pt_asli/Items_PT_Asli.csv`
+  - `master_data/pt_asli/sync_pt_asli_delta.py`
+  - `master_data/pt_asli/Template_Harga_Awal_2027.csv`
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - User/Admin menjalankan `sync_pt_asli_delta.py --apply` (dengan env var `ERPNEXT_URL`, `ERPNEXT_API_KEY`, `ERPNEXT_API_SECRET`) untuk menyinkronkan ERPNext Produksi.
+  - Isi `Template_Harga_Awal_2027.csv` → input harga beli & jual awal 25 SKU per 1 Jan 2027.
+  - Finalisasi saldo awal tutup buku MYOB per 31 Des 2026 (2–7 Jan 2027).
+
+---
+
 ## 2026-12-29 22:02 WIB — Eksekusi 6 Koreksi Trial Bendahara, Deploy Web Form Produksi `@3`, & 3 SOP Bergambar RTF
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Perubahan:**
