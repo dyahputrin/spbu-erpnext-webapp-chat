@@ -20,6 +20,9 @@ name,account_name,account_number,parent_account,is_group,root_type,report_type,a
 1131 - Piutang Usaha - RKH,Piutang Usaha,1131,1130 - Piutang - RKH,0,Asset,Balance Sheet,Receivable,IDR,PT. ARJUNA TRI PATRA,0
 1132 - Piutang EDC - Belum Settlement - RKH,Piutang EDC - Belum Settlement,1132,1130 - Piutang - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
 1133 - Piutang QRIS - Belum Settlement - RKH,Piutang QRIS - Belum Settlement,1133,1130 - Piutang - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+11331 - Piutang QRIS Mandiri - Belum Settlement - RKH,Piutang QRIS Mandiri - Belum Settlement,11331,1130 - Piutang - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+11332 - Piutang QRIS BRI - Belum Settlement - RKH,Piutang QRIS BRI - Belum Settlement,11332,1130 - Piutang - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+11333 - Piutang QRIS BNI - Belum Settlement - RKH,Piutang QRIS BNI - Belum Settlement,11333,1130 - Piutang - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
 1134 - Piutang Karyawan / Kasbon - RKH,Piutang Karyawan / Kasbon,1134,1130 - Piutang - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
 1135 - Piutang Selisih Kurang Setor Shift - RKH,Piutang Selisih Kurang Setor Shift,1135,1130 - Piutang - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
 1136 - Piutang EDC MyPertamina - Belum Settlement - RKH,Piutang EDC MyPertamina - Belum Settlement,1136,1130 - Piutang - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0

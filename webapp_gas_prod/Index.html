@@ -276,9 +276,9 @@
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('shift', this)">1. Penjualan BBM</button>
-      <button class="tab-btn" onclick="switchTab('nonbbm', this)">2. Penjualan Oli / Non-BBM</button>
-      <button class="tab-btn" onclick="switchTab('receipt', this)">3. Pembelian / Tebus SO</button>
+      <button class="tab-btn active" onclick="switchTab('receipt', this)">1. Pembelian (BBM &amp; Non-BBM)</button>
+      <button class="tab-btn" onclick="switchTab('shift', this)">2. Penjualan BBM</button>
+      <button class="tab-btn" onclick="switchTab('nonbbm', this)">3. Penjualan Oli / Non-BBM</button>
       <button class="tab-btn" onclick="switchTab('transfer', this)">4. Mutasi Kas &amp; Bank</button>
       <button class="tab-btn" onclick="switchTab('expense', this)">5. Biaya &amp; Kas</button>
       <button class="tab-btn" onclick="switchTab('report', this)">6. Rekap Laporan</button>
@@ -303,7 +303,7 @@
       </div>
 
       <!-- TAB 1: PENJUALAN BBM (MULTI-BARIS MIRIP MYOB) -->
-      <form id="formShift" class="panel active" onsubmit="handleShiftSubmit(event)">
+      <form id="formShift" class="panel" onsubmit="handleShiftSubmit(event)">
         <div class="row">
           <div class="field">
             <label>Tanggal Transaksi (DD/MM/YYYY)</label>
@@ -337,28 +337,34 @@
 
         <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px;margin-bottom:14px;">
           <label style="margin-bottom:8px;color:#1e3a8a;">Rincian Pembayaran Non-Tunai (Opsional — Sisa Otomatis Masuk Tunai Brankas)</label>
-          <div class="row">
-            <div class="field" style="margin-bottom:8px;">
-              <label>QRIS Bank Indonesia (Rp)</label>
-              <input type="number" step="0.01" min="0" id="sQrisBi" placeholder="0" oninput="calcShiftTable()" />
-            </div>
-            <div class="field" style="margin-bottom:8px;">
-              <label>EDC MyPertamina (Rp)</label>
-              <input type="number" step="0.01" min="0" id="sMyPertamina" placeholder="0" oninput="calcShiftTable()" />
-            </div>
-          </div>
-          <div class="row">
-            <div class="field" style="margin-bottom:8px;">
+          <div class="row" style="grid-template-columns:repeat(auto-fit,minmax(175px,1fr));">
+            <div class="field" id="wrapEdcMandiri" style="margin-bottom:8px;">
               <label>EDC Mandiri (Rp)</label>
               <input type="number" step="0.01" min="0" id="sEdcMandiri" placeholder="0" oninput="calcShiftTable()" />
             </div>
-            <div class="field" style="margin-bottom:8px;">
+            <div class="field" id="wrapQrisMandiri" style="margin-bottom:8px;">
+              <label>QRIS Mandiri (Rp)</label>
+              <input type="number" step="0.01" min="0" id="sQrisMandiri" placeholder="0" oninput="calcShiftTable()" />
+            </div>
+            <div class="field" id="wrapEdcBri" style="margin-bottom:8px;">
               <label>EDC BRI (Rp)</label>
               <input type="number" step="0.01" min="0" id="sEdcBri" placeholder="0" oninput="calcShiftTable()" />
             </div>
-            <div class="field" style="margin-bottom:8px;">
+            <div class="field" id="wrapQrisBri" style="margin-bottom:8px;">
+              <label>QRIS BRI (Rp)</label>
+              <input type="number" step="0.01" min="0" id="sQrisBri" placeholder="0" oninput="calcShiftTable()" />
+            </div>
+            <div class="field" id="wrapEdcBni" style="margin-bottom:8px;">
               <label>EDC BNI (Rp) — 1139</label>
               <input type="number" step="0.01" min="0" id="sEdcBni" placeholder="0" oninput="calcShiftTable()" />
+            </div>
+            <div class="field" id="wrapQrisBni" style="margin-bottom:8px;">
+              <label>QRIS BNI (Rp) — 11333</label>
+              <input type="number" step="0.01" min="0" id="sQrisBni" placeholder="0" oninput="calcShiftTable()" />
+            </div>
+            <div class="field" id="wrapMyPertamina" style="margin-bottom:8px;">
+              <label>MyPertamina (Rp)</label>
+              <input type="number" step="0.01" min="0" id="sMyPertamina" placeholder="0" oninput="calcShiftTable()" />
             </div>
           </div>
           <div class="field" style="margin-bottom:0;">
@@ -436,7 +442,7 @@
       </form>
 
       <!-- TAB 3: PEMBELIAN / TEBUS SO & BONGKAR -->
-      <form id="formReceipt" class="panel" onsubmit="handleReceiptSubmit(event)">
+      <form id="formReceipt" class="panel active" onsubmit="handleReceiptSubmit(event)">
         <div class="row">
           <div class="field">
             <label>Jenis Proses</label>
@@ -449,8 +455,22 @@
             </select>
           </div>
           <div class="field">
-            <label>Tanggal (DD/MM/YYYY)</label>
+            <label id="rTanggalLabel">Tanggal (DD/MM/YYYY)</label>
             <input type="text" id="rTanggal" placeholder="DD/MM/YYYY" maxlength="10" inputmode="numeric" oninput="maskDateInput(this)" required />
+          </div>
+        </div>
+
+        <div id="rTransitToggleWrap" style="background:#fefce8;border:1px solid #fde047;border-radius:8px;padding:10px 12px;margin-bottom:12px;">
+          <label style="display:flex;align-items:flex-start;gap:8px;margin:0;cursor:pointer;color:#854d0e;font-weight:600;font-size:13px;">
+            <input type="checkbox" id="rDiffDate" onchange="toggleTransitDate()" style="width:auto;margin-top:2px;" />
+            <span>Tanggal DO/LO Pertamina berbeda dengan Tanggal Bongkar (lewat jam 00.00 / tertahan di jalan)?</span>
+          </label>
+          <div id="rTransitDateWrap" style="display:none;margin-top:10px;">
+            <div class="field" style="margin-bottom:0;max-width:300px;">
+              <label>Tanggal Bongkar / Terima Fisik (DD/MM/YYYY)</label>
+              <input type="text" id="rTanggalBongkar" placeholder="DD/MM/YYYY" maxlength="10" inputmode="numeric" oninput="maskDateInput(this)" />
+            </div>
+            <div style="font-size:12px;color:#854d0e;margin-top:6px;">Otomatis dicatat lewat <strong>BBM Dalam Perjalanan (1153)</strong> pada Tanggal DO, lalu dipindah ke Tangki Pendam pada Tanggal Bongkar.</div>
           </div>
         </div>
 
@@ -718,9 +738,9 @@
             <label>Filter Jenis Transaksi</label>
             <select id="repType">
               <option value="all">Semua Transaksi</option>
-              <option value="shift">1. Penjualan BBM</option>
-              <option value="non_bbm">2. Penjualan Oli / Non-BBM</option>
-              <option value="receipt">3. Pembelian / Tebus SO</option>
+              <option value="receipt">1. Pembelian (BBM &amp; Non-BBM)</option>
+              <option value="shift">2. Penjualan BBM</option>
+              <option value="non_bbm">3. Penjualan Oli / Non-BBM</option>
               <option value="transfer">4. Mutasi Kas &amp; Bank</option>
               <option value="expense">5. Biaya &amp; Kas</option>
             </select>
@@ -824,7 +844,7 @@
       const yyyy = now.getFullYear();
       const todayId = dd + '/' + mm + '/' + yyyy;
       const monthStartId = '01/' + mm + '/' + yyyy;
-      ['sTanggal', 'nTanggal', 'rTanggal', 'tTanggal', 'eTanggal', 'repEnd'].forEach((id) => {
+      ['sTanggal', 'nTanggal', 'rTanggal', 'rTanggalBongkar', 'tTanggal', 'eTanggal', 'repEnd'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.value = todayId;
       });
@@ -916,15 +936,27 @@
       const nonBbmCash = cashOpts.find((x) => x.value.includes('1114'));
       if (nonBbmCash) document.getElementById('nCashAcc').value = nonBbmCash.value;
       const nca = c.nonCashAccounts || {};
+      const channels = c.nonCashChannels || [];
+      const toggleWrap = (id, key) => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = channels.indexOf(key) >= 0 ? '' : 'none';
+      };
+      toggleWrap('wrapEdcMandiri', 'edc_mandiri');
+      toggleWrap('wrapQrisMandiri', 'qris_mandiri');
+      toggleWrap('wrapEdcBri', 'edc_bri');
+      toggleWrap('wrapQrisBri', 'qris_bri');
+      toggleWrap('wrapEdcBni', 'edc_bni');
+      toggleWrap('wrapQrisBni', 'qris_bni');
+      toggleWrap('wrapMyPertamina', 'mypertamina');
       const settlementOpts = [
-        nca.qris_bi, nca.edc_mandiri, nca.edc_bri, nca.mypertamina, nca.kartu_kredit
+        nca.edc_mandiri, nca.qris_mandiri, nca.edc_bri, nca.qris_bri, nca.edc_bni, nca.qris_bni, nca.mypertamina
       ].filter(Boolean).map((x) => ({ value: x, text: x }));
       const transferFromOpts = cashOpts.concat(settlementOpts);
       const transferToOpts = cashOpts.concat(c.ownerLoanAccount ? [{ value: c.ownerLoanAccount, text: c.ownerLoanAccount }] : []);
       fillSelect('tDari', transferFromOpts.concat(c.ownerLoanAccount ? [{ value: c.ownerLoanAccount, text: c.ownerLoanAccount }] : []));
       fillSelect('tKe', transferToOpts);
       const mdr = c.mdrAccounts || {};
-      const mdrOpts = [mdr.qris_bi, mdr.kartu_kredit, mdr.admin_bank].filter(Boolean).map((x) => ({ value: x, text: x }));
+      const mdrOpts = [mdr.edc_mandiri, mdr.qris_mandiri, mdr.admin_bank].filter(Boolean).map((x) => ({ value: x, text: x }));
       fillSelect('tMdrAcc', mdrOpts);
       const bankOpts = cashOpts.filter((x) => x.value.includes('Bank'));
       fillSelect('rBank', bankOpts.length ? bankOpts : cashOpts);
@@ -1033,6 +1065,14 @@
         'Total Qty: <strong>' + fmt(totalQty) + ' Unit</strong> | Total Penjualan Oli/Non-BBM: <strong>Rp ' + fmtRp(totalRp) + '</strong>';
     }
 
+    function toggleTransitDate() {
+      const cb = document.getElementById('rDiffDate');
+      const wrap = document.getElementById('rTransitDateWrap');
+      const lbl = document.getElementById('rTanggalLabel');
+      if (wrap) wrap.style.display = (cb && cb.checked) ? 'block' : 'none';
+      if (lbl) lbl.textContent = (cb && cb.checked) ? 'Tanggal DO/LO Pertamina (DD/MM/YYYY)' : 'Tanggal (DD/MM/YYYY)';
+    }
+
     function switchTab(name, btn) {
       document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
@@ -1055,13 +1095,15 @@
         totalRp = round2(totalRp + sub);
         document.getElementById('sSub_' + i).textContent = 'Rp ' + fmtRp(sub);
       }
-      const qrisBi = round2(document.getElementById('sQrisBi').value || 0);
-      const edcMandiri = round2(document.getElementById('sEdcMandiri').value || 0);
-      const edcBri = round2(document.getElementById('sEdcBri').value || 0);
+      const edcMandiri = round2((document.getElementById('sEdcMandiri') && document.getElementById('sEdcMandiri').value) || 0);
+      const qrisMandiri = round2((document.getElementById('sQrisMandiri') && document.getElementById('sQrisMandiri').value) || 0);
+      const edcBri = round2((document.getElementById('sEdcBri') && document.getElementById('sEdcBri').value) || 0);
+      const qrisBri = round2((document.getElementById('sQrisBri') && document.getElementById('sQrisBri').value) || 0);
       const edcBni = round2((document.getElementById('sEdcBni') && document.getElementById('sEdcBni').value) || 0);
-      const myPertamina = round2(document.getElementById('sMyPertamina').value || 0);
+      const qrisBni = round2((document.getElementById('sQrisBni') && document.getElementById('sQrisBni').value) || 0);
+      const myPertamina = round2((document.getElementById('sMyPertamina') && document.getElementById('sMyPertamina').value) || 0);
       const langganan = round2(document.getElementById('sLanggananRp').value || 0);
-      const nonCashTotal = round2(qrisBi + edcMandiri + edcBri + edcBni + myPertamina + langganan);
+      const nonCashTotal = round2(edcMandiri + qrisMandiri + edcBri + qrisBri + edcBni + qrisBni + myPertamina + langganan);
       const payMode = document.getElementById('sPayType').value;
       const tunaiSisa = (payMode === 'piutang' && nonCashTotal === 0) ? 0 : round2(totalRp - nonCashTotal);
       const warnText = nonCashTotal > totalRp ? ' <span style="color:#dc2626">(Non-Tunai melebihi total!)</span>' : '';
@@ -1203,10 +1245,10 @@
         document.getElementById('tMode').value = 'settlement';
         document.getElementById('tMdrWrap').style.display = 'grid';
         document.getElementById('tNominalLabel').textContent = 'Nominal Bruto Transaksi (Rp)';
-        if (nca.qris_bi) document.getElementById('tDari').value = nca.qris_bi;
+        if (nca.edc_mandiri) document.getElementById('tDari').value = nca.edc_mandiri;
         document.getElementById('tKe').value = bankFirst;
         document.getElementById('tMdrFee').value = '0';
-        document.getElementById('tKet').value = 'Settlement QRIS / EDC cair ke Bank';
+        document.getElementById('tKet').value = 'Settlement EDC / QRIS cair ke Bank';
       } else if (kind === 'customer_payment') {
         document.getElementById('tMode').value = 'customer_payment';
         document.getElementById('tCustWrap').style.display = 'grid';
@@ -1313,14 +1355,16 @@
       const payType = document.getElementById('sPayType').value;
       const catatan = document.getElementById('sCatatan').value;
 
-      const qrisBiRp = round2(document.getElementById('sQrisBi').value || 0);
-      const edcMandiriRp = round2(document.getElementById('sEdcMandiri').value || 0);
-      const edcBriRp = round2(document.getElementById('sEdcBri').value || 0);
+      const edcMandiriRp = round2((document.getElementById('sEdcMandiri') && document.getElementById('sEdcMandiri').value) || 0);
+      const qrisMandiriRp = round2((document.getElementById('sQrisMandiri') && document.getElementById('sQrisMandiri').value) || 0);
+      const edcBriRp = round2((document.getElementById('sEdcBri') && document.getElementById('sEdcBri').value) || 0);
+      const qrisBriRp = round2((document.getElementById('sQrisBri') && document.getElementById('sQrisBri').value) || 0);
       const edcBniRp = round2((document.getElementById('sEdcBni') && document.getElementById('sEdcBni').value) || 0);
-      const myPertaminaRp = round2(document.getElementById('sMyPertamina').value || 0);
+      const qrisBniRp = round2((document.getElementById('sQrisBni') && document.getElementById('sQrisBni').value) || 0);
+      const myPertaminaRp = round2((document.getElementById('sMyPertamina') && document.getElementById('sMyPertamina').value) || 0);
       const langgananRp = round2(document.getElementById('sLanggananRp').value || 0);
       const langgananCustomer = document.getElementById('sLanggananCust').value.trim() || 'BUS SUROBOYO';
-      const nonCashTotal = round2(qrisBiRp + edcMandiriRp + edcBriRp + edcBniRp + myPertaminaRp + langgananRp);
+      const nonCashTotal = round2(edcMandiriRp + qrisMandiriRp + edcBriRp + qrisBriRp + edcBniRp + qrisBniRp + myPertaminaRp + langgananRp);
       if (nonCashTotal > totalRp) {
         showErr('Total Non-Tunai (Rp ' + fmtRp(nonCashTotal) + ') melebihi Total Penjualan (Rp ' + fmtRp(totalRp) + ').');
         return;
@@ -1329,7 +1373,7 @@
       const payload = {
         operator, pin, companyAbbr: ACTIVE_ABBR, tanggal, paymentType: payType, shift: 'Harian',
         items, catatan, fotoBase64: foto,
-        nonCashBreakdown: { qrisBiRp, edcMandiriRp, edcBriRp, edcBniRp, myPertaminaRp, langgananRp, langgananCustomer }
+        nonCashBreakdown: { edcMandiriRp, qrisMandiriRp, edcBriRp, qrisBriRp, edcBniRp, qrisBniRp, myPertaminaRp, langgananRp, langgananCustomer }
       };
 
       const rowsHtml = summaryRows.map((r) =>
@@ -1338,10 +1382,12 @@
       ).join('');
 
       const nonCashLines = [];
-      if (qrisBiRp > 0) nonCashLines.push('QRIS BI: Rp ' + fmtRp(qrisBiRp));
       if (edcMandiriRp > 0) nonCashLines.push('EDC Mandiri: Rp ' + fmtRp(edcMandiriRp));
+      if (qrisMandiriRp > 0) nonCashLines.push('QRIS Mandiri: Rp ' + fmtRp(qrisMandiriRp));
       if (edcBriRp > 0) nonCashLines.push('EDC BRI: Rp ' + fmtRp(edcBriRp));
+      if (qrisBriRp > 0) nonCashLines.push('QRIS BRI: Rp ' + fmtRp(qrisBriRp));
       if (edcBniRp > 0) nonCashLines.push('EDC BNI: Rp ' + fmtRp(edcBniRp));
+      if (qrisBniRp > 0) nonCashLines.push('QRIS BNI: Rp ' + fmtRp(qrisBniRp));
       if (myPertaminaRp > 0) nonCashLines.push('MyPertamina: Rp ' + fmtRp(myPertaminaRp));
       if (langgananRp > 0) nonCashLines.push(escapeHtml(langgananCustomer) + ': Rp ' + fmtRp(langgananRp));
       const tunaiSisa = (payType === 'piutang' && nonCashTotal === 0) ? 0 : round2(totalRp - nonCashTotal);
@@ -1370,8 +1416,8 @@
             doneModal();
             showOk('Penjualan tersimpan (' + res.itemCount + ' item, ' + res.liter + ' L, Rp ' + fmtRp(res.totalRp) + '). Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
             for (let i = 0; i < count; i++) { document.getElementById('sQty_' + i).value = ''; }
-            ['sQrisBi', 'sEdcMandiri', 'sEdcBri', 'sEdcBni', 'sMyPertamina', 'sLanggananRp', 'sCatatan', 'sFoto'].forEach((id) => {
-              document.getElementById(id).value = '';
+            ['sEdcMandiri', 'sQrisMandiri', 'sEdcBri', 'sQrisBri', 'sEdcBni', 'sQrisBni', 'sMyPertamina', 'sLanggananRp', 'sCatatan', 'sFoto'].forEach((id) => {
+              const el = document.getElementById(id); if (el) el.value = '';
             });
             calcShiftTable();
           })
@@ -1440,9 +1486,19 @@
         return;
       }
 
+      const diffDate = Boolean(document.getElementById('rDiffDate') && document.getElementById('rDiffDate').checked);
+      let tanggalBongkar = tanggal;
+      if (diffDate && !rType.startsWith('nbbm_')) {
+        try { tanggalBongkar = getIsoDate('rTanggalBongkar'); } catch (err) { showErr(err); return; }
+        if (tanggalBongkar < tanggal) {
+          showErr('Tanggal Bongkar / Terima Fisik tidak boleh lebih awal dari Tanggal DO/LO Pertamina.');
+          return;
+        }
+      }
       const payload = {
         operator, pin, companyAbbr: ACTIVE_ABBR, receiptType: rType,
-        tanggal, noSo, noDo: noSo, bankAccount, catatan, fotoBase64: foto
+        tanggal, tanggalDo: tanggal, differentDoDate: diffDate, tanggalBongkar,
+        noSo, noDo: noSo, bankAccount, catatan, fotoBase64: foto
       };
 
       let detailHtml = '';

@@ -35,10 +35,12 @@ const PROD_COMPANY_CATALOG = {
     ],
     settlementBankMap: {
       edc_mandiri: '11202 - Bank Mandiri 0286 (EDC, QRIS, MyPertamina) - KJR',
+      qris_mandiri: '11202 - Bank Mandiri 0286 (EDC, QRIS, MyPertamina) - KJR',
       mypertamina: '11202 - Bank Mandiri 0286 (EDC, QRIS, MyPertamina) - KJR',
       edc_bri: '11203 - Bank BRI 5500 (EDC, QRIS) - KJR',
-      qris_bi: '11202 - Bank Mandiri 0286 (EDC, QRIS, MyPertamina) - KJR'
+      qris_bri: '11203 - Bank BRI 5500 (EDC, QRIS) - KJR'
     },
+    transitWarehouse: 'BBM Dalam Perjalanan - KJR',
     tanks: [
       { name: 'Tangki 1 Pertamax Turbo - KJR', itemCode: 'BBM-PERTAMAX-TURBO', label: 'Pertamax Turbo', capacityLitre: 15000, active: true, effectiveDate: '2027-01-01' },
       { name: 'Tangki 2 Pertalite - KJR', itemCode: 'BBM-PERTALITE', label: 'Pertalite', capacityLitre: 30000, active: true, effectiveDate: '2027-01-01' },
@@ -46,7 +48,7 @@ const PROD_COMPANY_CATALOG = {
       { name: 'Tangki 4 Bio Solar - KJR', itemCode: 'BBM-BIOSOLAR', label: 'Bio Solar / Solar', capacityLitre: 15000, active: true, effectiveDate: '2027-01-01' },
       { name: 'Tangki 5 Pertamax - KJR', itemCode: 'BBM-PERTAMAX', label: 'Pertamax', capacityLitre: 15000, active: true, effectiveDate: '2027-01-01' }
     ],
-    nonCashChannels: ['qris_bi', 'edc_mandiri', 'edc_bri', 'mypertamina', 'piutang_usaha'],
+    nonCashChannels: ['edc_mandiri', 'qris_mandiri', 'edc_bri', 'qris_bri', 'mypertamina', 'piutang_usaha'],
     customers: ['BUS SUROBOYO']
   },
   RKH: {
@@ -64,17 +66,19 @@ const PROD_COMPANY_CATALOG = {
     ],
     settlementBankMap: {
       edc_mandiri: '11202 - Bank Mandiri 2333 (EDC, QRIS) - RKH',
+      qris_mandiri: '11202 - Bank Mandiri 2333 (EDC, QRIS) - RKH',
       mypertamina: '11203 - Bank Mandiri 7089 (MyPertamina) - RKH',
       edc_bri: '11204 - Bank BRI 7505 (EDC, QRIS) - RKH',
-      qris_bi: '11202 - Bank Mandiri 2333 (EDC, QRIS) - RKH'
+      qris_bri: '11204 - Bank BRI 7505 (EDC, QRIS) - RKH'
     },
+    transitWarehouse: 'BBM Dalam Perjalanan - RKH',
     tanks: [
-      { name: 'Tangki 1 Pertamax 2 - RKH', itemCode: 'BBM-PERTAMAX', label: 'Pertamax (Tangki 1)', capacityLitre: 15000, active: true, effectiveDate: '2027-01-01' },
+      { name: 'Tangki 1 Pertamax Turbo - RKH', itemCode: 'BBM-PERTAMAX-TURBO', label: 'Pertamax Turbo', capacityLitre: 15000, active: true, effectiveDate: '2027-01-01' },
       { name: 'Tangki 2 Pertalite - RKH', itemCode: 'BBM-PERTALITE', label: 'Pertalite', capacityLitre: 30000, active: true, effectiveDate: '2027-01-01' },
-      { name: 'Tangki 3 Pertamax 1 - RKH', itemCode: 'BBM-PERTAMAX', label: 'Pertamax (Tangki 3)', capacityLitre: 15000, active: true, effectiveDate: '2027-01-01' },
+      { name: 'Tangki 3 Pertamax - RKH', itemCode: 'BBM-PERTAMAX', label: 'Pertamax', capacityLitre: 15000, active: true, effectiveDate: '2027-01-01' },
       { name: 'Tangki 4 Dexlite - RKH', itemCode: 'BBM-DEXLITE', label: 'Dexlite', capacityLitre: 45000, active: true, effectiveDate: '2027-01-01' }
     ],
-    nonCashChannels: ['qris_bi', 'edc_mandiri', 'edc_bri', 'mypertamina', 'piutang_usaha'],
+    nonCashChannels: ['edc_mandiri', 'qris_mandiri', 'edc_bri', 'qris_bri', 'mypertamina', 'piutang_usaha'],
     customers: ['BUS SUROBOYO']
   },
   MLG: {
@@ -91,18 +95,20 @@ const PROD_COMPANY_CATALOG = {
     ],
     settlementBankMap: {
       edc_mandiri: '11202 - Bank Mandiri 9232 (EDC, QRIS, MyPertamina) - MLG',
+      qris_mandiri: '11202 - Bank Mandiri 9232 (EDC, QRIS, MyPertamina) - MLG',
       mypertamina: '11202 - Bank Mandiri 9232 (EDC, QRIS, MyPertamina) - MLG',
       edc_bni: '11203 - Bank BNI 0408 (EDC, QRIS) - MLG',
-      qris_bi: '11203 - Bank BNI 0408 (EDC, QRIS) - MLG'
+      qris_bni: '11203 - Bank BNI 0408 (EDC, QRIS) - MLG'
     },
+    transitWarehouse: 'BBM Dalam Perjalanan - MLG',
     tanks: [
-      { name: 'Tangki 1 Pertamax 2 - MLG', itemCode: 'BBM-PERTAMAX', label: 'Pertamax (Tangki 1)', capacityLitre: 24000, active: true, effectiveDate: '2027-01-01' },
+      { name: 'Tangki 1 Pertamax Turbo - MLG', itemCode: 'BBM-PERTAMAX-TURBO', label: 'Pertamax Turbo', capacityLitre: 24000, active: true, effectiveDate: '2027-01-01' },
       { name: 'Tangki 2 Bio Solar - MLG', itemCode: 'BBM-BIOSOLAR', label: 'Bio Solar / Solar', capacityLitre: 30000, active: true, effectiveDate: '2027-01-01' },
       { name: 'Tangki 3 Pertalite - MLG', itemCode: 'BBM-PERTALITE', label: 'Pertalite', capacityLitre: 30000, active: true, effectiveDate: '2027-01-01' },
-      { name: 'Tangki 4 Pertamax 1 - MLG', itemCode: 'BBM-PERTAMAX', label: 'Pertamax (Tangki 4)', capacityLitre: 15000, active: true, effectiveDate: '2027-01-01' },
+      { name: 'Tangki 4 Pertamax - MLG', itemCode: 'BBM-PERTAMAX', label: 'Pertamax', capacityLitre: 15000, active: true, effectiveDate: '2027-01-01' },
       { name: 'Tangki 5 Pertamina Dex - MLG', itemCode: 'BBM-PERTAMINA-DEX', label: 'Pertamina Dex', capacityLitre: 15000, active: true, effectiveDate: '2027-01-01' }
     ],
-    nonCashChannels: ['qris_bi', 'edc_mandiri', 'edc_bni', 'mypertamina'],
+    nonCashChannels: ['edc_bni', 'qris_bni', 'edc_mandiri', 'qris_mandiri', 'mypertamina'],
     customers: []
   }
 };
@@ -131,10 +137,12 @@ const PROD_NON_BBM_ITEMS = [
 
 const PROD_NON_CASH_ACCOUNTS = function(abbr) {
   return {
-    qris_bi: '1133 - Piutang QRIS - Belum Settlement - ' + abbr,
     edc_mandiri: '1137 - Piutang EDC Mandiri - Belum Settlement - ' + abbr,
+    qris_mandiri: '11331 - Piutang QRIS Mandiri - Belum Settlement - ' + abbr,
     edc_bri: '1138 - Piutang EDC BRI - Belum Settlement - ' + abbr,
+    qris_bri: '11332 - Piutang QRIS BRI - Belum Settlement - ' + abbr,
     edc_bni: '1139 - Piutang EDC BNI - Belum Settlement - ' + abbr,
+    qris_bni: '11333 - Piutang QRIS BNI - Belum Settlement - ' + abbr,
     mypertamina: '1136 - Piutang EDC MyPertamina - Belum Settlement - ' + abbr,
     piutang_usaha: '1131 - Piutang Usaha - ' + abbr
   };

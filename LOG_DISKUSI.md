@@ -4,6 +4,42 @@
 
 ---
 
+## 2026-12-29 22:02 WIB — Eksekusi 6 Koreksi Trial Bendahara, Deploy Web Form Produksi `@3`, & 3 SOP Bergambar RTF
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Perubahan:**
+  1. **Pemisahan Kanal Non-Tunai (EDC vs QRIS) & Hapus QRIS BI:**
+     - `KJR` & `RKH`: `EDC Mandiri`, `QRIS Mandiri`, `EDC BRI`, `QRIS BRI`, `MyPertamina` *(tanpa BNI, tanpa QRIS BI)*.
+     - `MLG`: `EDC BNI`, `QRIS BNI`, `EDC Mandiri`, `QRIS Mandiri`, `MyPertamina` *(tanpa BRI, tanpa QRIS BI)*.
+     - Ditambahkan akun `11331 - Piutang QRIS Mandiri`, `11332 - Piutang QRIS BRI`, dan `11333 - Piutang QRIS BNI` di `COA_PT_Asli_KJR.csv`, `RKH`, `MLG`.
+  2. **Koreksi Tangki `MLG`, `RKH`, & Demo (`webapp_gas/`):**
+     - `MLG` Tangki 1 (24 KL): `Pertamax 2` → **`Pertamax Turbo`** (`BBM-PERTAMAX-TURBO`). *(Tangki 2–5 tetap: 30 KL Bio Solar, 30 KL Pertalite, 15 KL Pertamax, 15 KL Pertamina Dex).*
+     - `RKH` Tangki 1 (15 KL): `Pertamax 2` → **`Pertamax Turbo`** (`BBM-PERTAMAX-TURBO`). *(Tangki 2–4 tetap: 30 KL Pertalite, 15 KL Pertamax, 45 KL Dexlite).*
+     - Ditambahkan warehouse **`BBM Dalam Perjalanan - KJR/RKH/MLG`** (akun `1153`) di `Warehouses_PT_Asli.csv` & `PT_Asli_Config.gs`.
+     - **Web Form Demo (`webapp_gas/Code.gs`):** daftar tangki `MLG` dirapikan dari 7 menjadi **5 tangki BBM** yang benar.
+  3. **Urutan Tab Baru (`1–8`) & Rekap Laporan (`1→5`):**
+     - `1. Pembelian (BBM & Non-BBM)` (default aktif), `2. Penjualan BBM`, `3. Penjualan Oli / Non-BBM`, `4. Mutasi Kas & Bank`, `5. Biaya & Kas`, `6. Rekap Laporan` (tetap bisa diakses Bendahara; urutan isi & filter disamakan `1→5`), `7. Kelola PIN` (Admin), `8. Posting Draft` (Supervisor & Admin).
+  4. **Fitur `BBM Dalam Perjalanan` di Tab 1:**
+     - Default 1 kolom tanggal; ditambah kotak centang **`Tanggal DO/LO Pertamina berbeda dengan Tanggal Bongkar (lewat jam 00.00 / tertahan di jalan)?`**.
+     - Jika dicentang → muncul `Tanggal Bongkar / Terima Fisik` (`>= Tanggal DO/LO`); backend `submitFuelReceipt()` mencatat `Purchase Receipt` ke `BBM Dalam Perjalanan - <ABBR>` pada tanggal DO, lalu otomatis `Stock Entry (Material Transfer)` ke `Tangki Pendam` pada tanggal bongkar.
+  5. **Deploy Web Form Produksi (`@3`):** Lolos `SYNTAX_OK`, di-push & di-deploy via `clasp` ke `AKfycbzrJaQuQlhaUtM6yYKIebXlNwWp7fPvuz-h_ZIDJ9zi5YHCdn_4UGEa0wzPM2U43pAz` **`@3`** (URL tetap sama).
+  6. **3 Manual Book RTF Bergambar (Pas Kertas A4, embedded JPEG, tanpa PIN/token):**
+     - `SOP_Panduan_Bendahara_SPBU.rtf` (491 KB)
+     - `SOP_Panduan_Supervisor_SPBU.rtf` (v3.0, 484 KB)
+     - `SOP_Gabungan_Bendahara_dan_Supervisor_SPBU.rtf` (973 KB)
+- **File yang Diubah/Dibuat:**
+  - `master_data/pt_asli/COA_PT_Asli_KJR.csv`, `COA_PT_Asli_RKH.csv`, `COA_PT_Asli_MLG.csv`, `Warehouses_PT_Asli.csv`
+  - `webapp_gas_prod/PT_Asli_Config.gs`, `webapp_gas_prod/Code.gs`, `webapp_gas_prod/Index.html`
+  - `webapp_gas/Code.gs`
+  - `SOP_Panduan_Bendahara_SPBU.rtf`, `SOP_Panduan_Supervisor_SPBU.rtf`, `SOP_Gabungan_Bendahara_dan_Supervisor_SPBU.rtf`
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya (Sebelum Go-Live 1 Jan 2027):**
+  - Sinkronkan 3 perubahan master data baru ke **server ERPNext Produksi**: (a) tambah akun `11331/11332/11333` & gudang `BBM Dalam Perjalanan` (`KJR`, `RKH`, `MLG`), (b) perbarui nama/item Tangki 1 `MLG` & `RKH` → `Pertamax Turbo`.
+  - *(Opsional)* Deploy ulang Web Form Demo (`webapp_gas/`) agar tampilan 5 tangki `MLG` live.
+  - Admin input **harga beli & jual awal 25 SKU per 1 Jan 2027**.
+  - Finalisasi tutup buku **saldo awal MYOB per 31 Des 2026** (2–7 Jan 2027).
+
+---
+
 ## 2026-12-29 20:27 WIB — Verifikasi Web Form Produksi `@2`, Tombol CSV MYOB, `DRIVE_FOLDER_ID`, & Temuan Backup ERPNext v16
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Hasil:**

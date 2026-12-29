@@ -32,9 +32,7 @@ const COMPANY_CATALOG = {
       '11205 - Bank BRI - MLG',
       '11206 - Bank Mandiri - MLG'
     ],
-    extraTanks: [
-      'Tangki 7 Pertamax 2 - MLG'
-    ]
+    extraTanks: []
   },
   RNG: {
     company: 'SPBU Rangkah (DEMO)',
@@ -72,19 +70,20 @@ function buildCompanyConfig(abbr) {
     '1121 - Bank Operasional 1 - ' + a,
     '1123 - Bank Penebusan DO Pertamina - ' + a
   ];
-  const fuelItems = [
+  const fuelItems = a === 'MLG' ? [
+    { code: 'BBM-PERTAMAX-TURBO', label: 'Pertamax Turbo (Tangki 1 - 24 KL)', price: 19600, buyPrice: 18870, defaultTank: 'Tangki 6 Pertamax Turbo - MLG', income: '4103 - Penjualan Pertamax Turbo - MLG', expense: '5103 - HPP Pertamax Turbo - MLG' },
+    { code: 'BBM-BIOSOLAR', label: 'Bio Solar / Solar (Tangki 2 - 30 KL)', price: 6800, buyPrice: 6538, defaultTank: 'Tangki 4 Bio Solar - MLG', income: '4104 - Penjualan Bio Solar / Solar - MLG', expense: '5104 - HPP Bio Solar / Solar - MLG' },
+    { code: 'BBM-PERTALITE', label: 'Pertalite (Tangki 3 - 30 KL)', price: 10000, buyPrice: 9640, defaultTank: 'Tangki 1 Pertalite - MLG', income: '4101 - Penjualan Pertalite - MLG', expense: '5101 - HPP Pertalite - MLG' },
+    { code: 'BBM-PERTAMAX', label: 'Pertamax (Tangki 4 - 15 KL)', price: 15950, buyPrice: 15310, defaultTank: 'Tangki 3 Pertamax - MLG', income: '4102 - Penjualan Pertamax - MLG', expense: '5102 - HPP Pertamax - MLG' },
+    { code: 'BBM-PERTAMINA-DEX', label: 'Pertamina Dex (Tangki 5 - 15 KL)', price: 24500, buyPrice: 23800, defaultTank: 'Tangki 5 Dexlite - MLG', income: '4106 - Penjualan Pertamina Dex - MLG', expense: '5106 - HPP Pertamina Dex - MLG' }
+  ] : [
     { code: 'BBM-PERTALITE', label: 'Pertalite', price: 10000, buyPrice: 9640, defaultTank: 'Tangki 1 Pertalite - ' + a, income: '4101 - Penjualan Pertalite - ' + a, expense: '5101 - HPP Pertalite - ' + a },
-    { code: 'BBM-PERTAMAX', label: (a === 'MLG' ? 'Pertamax (Tangki 1)' : 'Pertamax'), price: 15950, buyPrice: 15310, defaultTank: 'Tangki 3 Pertamax - ' + a, income: '4102 - Penjualan Pertamax - ' + a, expense: '5102 - HPP Pertamax - ' + a }
-  ];
-  if (a === 'MLG') {
-    fuelItems.push({ code: 'BBM-PERTAMAX', label: 'Pertamax (Tangki 2)', price: 15950, buyPrice: 15310, defaultTank: 'Tangki 7 Pertamax 2 - MLG', income: '4102 - Penjualan Pertamax - MLG', expense: '5102 - HPP Pertamax - MLG', tebusHidden: true });
-  }
-  fuelItems.push(
+    { code: 'BBM-PERTAMAX', label: 'Pertamax', price: 15950, buyPrice: 15310, defaultTank: 'Tangki 3 Pertamax - ' + a, income: '4102 - Penjualan Pertamax - ' + a, expense: '5102 - HPP Pertamax - ' + a },
     { code: 'BBM-PERTAMAX-TURBO', label: 'Pertamax Turbo', price: 19600, buyPrice: 18870, defaultTank: 'Tangki 6 Pertamax Turbo - ' + a, income: '4103 - Penjualan Pertamax Turbo - ' + a, expense: '5103 - HPP Pertamax Turbo - ' + a },
     { code: 'BBM-BIOSOLAR', label: 'Bio Solar / Solar', price: 6800, buyPrice: 6538, defaultTank: 'Tangki 4 Bio Solar - ' + a, income: '4104 - Penjualan Bio Solar / Solar - ' + a, expense: '5104 - HPP Bio Solar / Solar - ' + a },
     { code: 'BBM-DEXLITE', label: 'Dexlite', price: 23700, buyPrice: 23085, defaultTank: 'Tangki 5 Dexlite - ' + a, income: '4105 - Penjualan Dexlite - ' + a, expense: '5105 - HPP Dexlite - ' + a },
     { code: 'BBM-PERTAMINA-DEX', label: 'Pertamina Dex', price: 24500, buyPrice: 23800, defaultTank: 'Tangki 5 Dexlite - ' + a, income: '4106 - Penjualan Pertamina Dex - ' + a, expense: '5106 - HPP Pertamina Dex - ' + a }
-  );
+  ];
   const baseTanks = [
     'Tangki 1 Pertalite - ' + a,
     'Tangki 2 Pertalite - ' + a,
