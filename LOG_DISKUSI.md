@@ -4,6 +4,33 @@
 
 ---
 
+## 2026-12-29 20:27 WIB — Verifikasi Web Form Produksi `@2`, Tombol CSV MYOB, `DRIVE_FOLDER_ID`, & Temuan Backup ERPNext v16
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Hasil:**
+  1. **Verifikasi `Master_Operator` & Web App Produksi:**
+     - Seluruh 5 slot operator (`Bendahara SPBU Kenjeran` `KJR`, `Bendahara SPBU Rangkah` `RKH`, `Bendahara SPBU Malang` `MLG`, `Supervisor`, `Admin`) terverifikasi aktif (`Aktif = YA`) dengan PIN acak 6 digit *(tidak dicatat di repo demi keamanan)*.
+     - Login `Admin` di Web App Produksi berjalan normal, tidak ada *"Akses Ditolak"*, dan dropdown 3 PT Asli (`KJR`, `RKH`, `MLG`) berfungsi tanpa error.
+  2. **Perbaikan & Redeploy Web Form Produksi (`@2`):**
+     - Di `webapp_gas_prod/Index.html`, ditambahkan tombol **Cetak / PDF** dan **Download CSV (MYOB)** langsung di Tab 6 (`6. Rekap Laporan`).
+     - Fungsi `downloadMyobCsv()` diperbaiki agar membaca `#reportOutput table` (seluruh tabel hasil rekap, format UTF-8 BOM + nama file dinamis sesuai PT & rentang tanggal).
+     - Push & update deployment yang sama (`AKfycbzrJaQuQlhaUtM6yYKIebXlNwWp7fPvuz-h_ZIDJ9zi5YHCdn_4UGEa0wzPM2U43pAz` `@2`) — URL tetap sama & terverifikasi visual di browser.
+  3. **Google Drive Arsip Foto Bukti (`DRIVE_FOLDER_ID`):**
+     - Folder baru **`SPBU PT Asli - Arsip Foto Bukti`** dibuat di Drive `sistemspbuarjuna@gmail.com` (`1lGX-0DKpIsj8V1kT6ZDW6pDu_P7UGioC`).
+     - `DRIVE_FOLDER_ID` sudah disimpan & diverifikasi permanen di Script Properties Apps Script Produksi.
+  4. **Temuan Penting Auto-Backup ERPNext v16.64.1:**
+     - DocType bawaan **`Google Drive` (`/app/google-drive`) tidak tersedia** pada instance ERPNext v16 ini (`404`; di menu `Integrasi -> Layanan Google` hanya ada `Google Settings`, `Google Contacts`, dan `Google Calendar`).
+     - `Google Settings` masih kosong/nonaktif (`enable = 0`). Backup bawaan di Desk hanya `Unduh Cadangan` (`/desk/build/backups`), sedangkan backup terjadwal harian tetap mengandalkan **Frappe Cloud**.
+     - **Rekomendasi sementara (Opsi A):** andalkan auto-backup harian Frappe Cloud + unduh cadangan mingguan/bulanan manual ke Google Drive. *(Otomasi upload off-site ke Drive dapat dibuat terpisah pasca Go-Live 1 Jan 2027).*
+- **File yang Diubah:**
+  - `webapp_gas_prod/Index.html`
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - Siapkan & input **harga beli & jual awal 25 SKU per 1 Jan 2027** oleh Admin (sebelum 1 Jan).
+  - Siapkan tutup buku **saldo awal MYOB 31 Des 2026** (finalisasi 2–7 Jan 2027).
+  - *(Opsional)* Uji 1 transaksi latihan / cek backup di dashboard Frappe Cloud.
+
+---
+
 ## 2026-12-29 19:28 WIB — Impor Penuh Master Data PT Asli (`KJR`, `RKH`, `MLG`) ke ERPNext v16 & Paket Deploy Web Form Produksi
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Eksekusi:**

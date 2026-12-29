@@ -725,9 +725,10 @@
               <option value="expense">5. Biaya &amp; Kas</option>
             </select>
           </div>
-          <div class="field" style="display:flex;align-items:flex-end;gap:8px;">
-            <button type="button" class="btn-submit" id="btnLoadReport" onclick="loadEntryReport()">Tampilkan Rekap</button>
-            <button type="button" class="btn-cancel" style="flex:0.6;padding:13px;" onclick="window.print()">Cetak</button>
+          <div class="field" style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-submit" id="btnLoadReport" onclick="loadEntryReport()" style="flex:1;min-width:140px;">Tampilkan Rekap</button>
+            <button type="button" class="btn-cancel" style="flex:0.6;min-width:85px;padding:13px;" onclick="printMyobRekap()">Cetak / PDF</button>
+            <button type="button" class="btn-cancel" style="flex:0.8;min-width:120px;padding:13px;border-color:#0f766e;color:#0f766e;" onclick="downloadMyobCsv()">Download CSV (MYOB)</button>
           </div>
         </div>
         <div id="reportOutput">
@@ -2020,18 +2021,33 @@
 <script>
   function printMyobRekap() { window.print(); }
   function downloadMyobCsv() {
-    const tbl = document.querySelector('#reportResult table, #reportTable, table');
-    if (!tbl) { alert('Tampilkan Rekap Harian terlebih dahulu.'); return; }
-    const rows = Array.from(tbl.querySelectorAll('tr')).map(function(tr) {
-      return Array.from(tr.querySelectorAll('th,td')).map(function(td) {
-        return '"' + (td.innerText || '').replace(/"/g, '""') + '"';
-      }).join(',');
+    const tables = Array.from(document.querySelectorAll('#reportOutput table'));
+    if (!tables.length) { alert('Tampilkan Rekap Harian terlebih dahulu.'); return; }
+    const ptEl = document.getElementById('activePt');
+    const ptCode = ptEl ? ptEl.value : 'ALL';
+    const dStart = (document.getElementById('repStart')?.value || '').replace(/\//g, '-');
+    const dEnd = (document.getElementById('repEnd')?.value || '').replace(/\//g, '-');
+    const lines = [];
+    tables.forEach(function(tbl, idx) {
+      if (idx > 0) lines.push('');
+      const prev = tbl.previousElementSibling;
+      if (prev && prev.innerText) {
+        lines.push('"' + prev.innerText.trim().replace(/"/g, '""') + '"');
+      }
+      Array.from(tbl.querySelectorAll('tr')).forEach(function(tr) {
+        lines.push(Array.from(tr.querySelectorAll('th,td')).map(function(td) {
+          return '"' + (td.innerText || '').trim().replace(/"/g, '""') + '"';
+        }).join(','));
+      });
     });
-    const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'Rekap_Harian_MYOB_PT_Asli.csv';
+    a.download = 'Rekap_Harian_MYOB_' + (ptCode || 'PT_Asli') + (dStart ? '_' + dStart : '') + (dEnd && dEnd !== dStart ? '_sd_' + dEnd : '') + '.csv';
+    document.body.appendChild(a);
     a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
   }
 </script>
 
