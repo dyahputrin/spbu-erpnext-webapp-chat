@@ -17,7 +17,8 @@
   - `webapp_gas/README_SETUP_GAS.md`
   - `LOG_DISKUSI.md`
 - **Langkah Selanjutnya:**
-  - User copy-paste 3 file (`Demo_Config.gs`, `Code.gs`, `Index.html`) ke editor Apps Script Demo → **Manage deployments → Edit → New version → Deploy** (karena project Demo tidak terdaftar di `clasp list`).
+  - *(Update 22:38 WIB)* **Web Form Demo v1.2 LIVE & TERDEPLOY (`@12`)** via `clasp` ke `1VGOyCHvCxWnTk_vDWzGJxuyldUHC8pehMJkixjtjKKbGNPf1RaZCO9kc` (`AKfycbzrsz30yAZvy8s1r5LNVTaKX2YZcAW_i1C8efJbcCy0k7BwpjSRsRgYkb5-CPkO2yVC` **`@12`**, URL tetap sama). Seluruh 4 file (`appsscript.json`, `Demo_Config.gs`, `Code.gs`, `Index.html`) terunggah sempurna.
+  - Isi `Template_Harga_Awal_2027.csv` & cut-off fisik 31 Des 2026 menuju Go-Live 1 Jan 2027.
 
 ---
 
