@@ -21,8 +21,10 @@
      - DocType bawaan **`Google Drive` (`/app/google-drive`) tidak tersedia** pada instance ERPNext v16 ini (`404`; di menu `Integrasi -> Layanan Google` hanya ada `Google Settings`, `Google Contacts`, dan `Google Calendar`).
      - `Google Settings` masih kosong/nonaktif (`enable = 0`). Backup bawaan di Desk hanya `Unduh Cadangan` (`/desk/build/backups`), sedangkan backup terjadwal harian tetap mengandalkan **Frappe Cloud**.
      - **Rekomendasi sementara (Opsi A):** andalkan auto-backup harian Frappe Cloud + unduh cadangan mingguan/bulanan manual ke Google Drive. *(Otomasi upload off-site ke Drive dapat dibuat terpisah pasca Go-Live 1 Jan 2027).*
+  5. *(Update 20:35 WIB)* Dibuat **`SOP_Panduan_Supervisor_SPBU.rtf`** (manual book khusus Supervisor siap buka di WordPad Windows: peran *Maker-Checker*, login aman tanpa PIN/token, checklist harian, **Opsi A Posting 1-Klik Tab 8**, **Opsi B Verifikasi Mendalam ERPNext**, penanganan salah `Draft` vs `Submitted`, Rekap MYOB PDF/CSV Tab 6, verifikasi usulan harga `PENDING`, backup mingguan, dan lembar tanda tangan siap cetak).
 - **File yang Diubah:**
   - `webapp_gas_prod/Index.html`
+  - `SOP_Panduan_Supervisor_SPBU.rtf`
   - `LOG_DISKUSI.md`
 - **Langkah Selanjutnya:**
   - Siapkan & input **harga beli & jual awal 25 SKU per 1 Jan 2027** oleh Admin (sebelum 1 Jan).
