@@ -21,12 +21,16 @@
   - `webapp_gas_prod/Code.gs`, `webapp_gas_prod/Index.html`, `webapp_gas_prod/appsscript.json`, `webapp_gas_prod/README_SETUP_PROD.md`
   - `LOG_DISKUSI.md`
   - *(Update 19:33 WIB)* **`SPBU Malang (DEMO)` (`DMLG`)** sudah dibuat ulang di ERPNext agar tetap terpisah dari `PT. DUA PUTRI AIRLANGGA` (`MLG`).
-  - *(Update 19:33 WIB)* **Google Sheet & Apps Script Produksi sudah dibuat:**
+  - *(Update 19:33 WIB)* **Google Sheet & Apps Script Produksi sudah dibuat & DEPLOYED v1 via `clasp`:**
     - Spreadsheet: `SPBU PT Asli - Log Produksi` (`1Fyiq0OJNXvTYCgtOI0jtIJV_hegzfpYrI8YWoA2IIJM`)
     - Apps Script: `SPBU PT Asli - Web Form Produksi` (`1lYYPDZICggNi1sNCI4k2REQKdV6n5y1BJDNJfFjZ8YvC0oEIqAGdVFk7`)
+    - File terunggah via `clasp push --force`: `appsscript.json`, `PT_Asli_Config.gs`, `Code.gs`, `Index.html`.
+    - **Deployment v1 (`@1`):** `AKfycbzrJaQuQlhaUtM6yYKIebXlNwWp7fPvuz-h_ZIDJ9zi5YHCdn_4UGEa0wzPM2U43pAz`
+    - **Live Web App URL:** `https://script.google.com/macros/s/AKfycbzrJaQuQlhaUtM6yYKIebXlNwWp7fPvuz-h_ZIDJ9zi5YHCdn_4UGEa0wzPM2U43pAz/exec`
     - Script Properties sudah diisi (`ERPNEXT_URL`, `ERPNEXT_API_KEY` & `ERPNEXT_API_SECRET` milik `sistemspbuarjuna@gmail.com`, `ENABLE_MYOB_REKAP = true`, `ENV = PRODUCTION`).
 - **Langkah Selanjutnya:**
-  - *Paste* 3 file dari `webapp_gas_prod/`, jalankan `setupSheetsAndProperties()`, lalu **Deploy Web App**.
+  - Klik **Run** fungsi **`setupSheetsAndProperties`** sekali di editor Apps Script (izinkan akses Sheets/Drive) untuk membuat seluruh tab log, 5 slot operator PIN acak 6 digit, dan `DEVICE_TOKEN`.
+  - Admin input harga jual & harga beli awal 25 SKU per **1 Jan 2027**.
   - Admin input harga jual & harga beli awal 25 SKU per **1 Jan 2027**.
   - *(Opsional)* Buat ulang `SPBU Malang (DEMO)` dengan singkatan `DMLG` jika masih diperlukan untuk latihan operator.
 
