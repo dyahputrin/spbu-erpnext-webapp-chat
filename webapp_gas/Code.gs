@@ -1,7 +1,10 @@
 /**
- * Web Form Input Manual SPBU (Tahap 1) — Google Apps Script Backend
- * Terintegrasi ke Google Sheets (Log & Antrian), Google Drive (Foto Bukti),
- * dan ERPNext REST API (Multi-Company ready, default: SPBU Demo).
+ * Web Form DEMO SPBU (DEMO, RNG, DMLG) — v1.2 — Google Apps Script Backend
+ * TERPISAH dari Web Form Produksi PT Asli (webapp_gas_prod/).
+ *
+ * Wajib dipasang bersama:
+ * - Demo_Config.gs (sumber tunggal PROD_FLAGS, PROD_COMPANY_CATALOG, PROD_NON_BBM_ITEMS, PROD_OPERATOR_SLOTS)
+ * - Index.html (antarmuka produksi dengan EDC BNI 1139, Usulan Harga, dan Rekap MYOB Tab 8)
  */
 
 const SHEET_NAMES = {
@@ -10,117 +13,117 @@ const SHEET_NAMES = {
   RECEIPT: 'Penerimaan_BBM',
   TRANSFER: 'Mutasi_Kas_Bank',
   EXPENSE: 'Biaya_Operasional',
-  OPERATOR: 'Master_Operator'
+  OPERATOR: 'Master_Operator',
+  PRICES: 'Harga_Aktif',
+  PRICE_REQ: 'Usulan_Harga'
 };
 
-const COMPANY_CATALOG = {
-  DEMO: {
-    company: 'SPBU Kenjeran (DEMO)',
-    abbr: 'DEMO',
-    extraBanks: [
-      '11201 - Bank Mandiri - DEMO'
-    ],
-    extraTanks: []
-  },
-  MLG: {
-    company: 'SPBU Malang (DEMO)',
-    abbr: 'MLG',
-    extraBanks: [
-      '11202 - Bank BCA Kas Kecil - MLG',
-      '11203 - Bank BCA - MLG',
-      '11204 - Bank BNI - MLG',
-      '11205 - Bank BRI - MLG',
-      '11206 - Bank Mandiri - MLG'
-    ],
-    extraTanks: []
-  },
-  RNG: {
-    company: 'SPBU Rangkah (DEMO)',
-    abbr: 'RNG',
-    extraBanks: [
-      '11201 - Bank BCA Oli - RNG',
-      '11202 - Bank BCA Kas Kecil - RNG',
-      '11203 - Bank Mandiri Oli - RNG',
-      '11204 - Bank Mandiri K - RNG',
-      '11206 - Bank Mandiri CV Tri Patra - RNG',
-      '11207 - Bank Mandiri PT Arjuna Tri Patra - RNG',
-      '11208 - Bank BRI KEU - RNG'
-    ],
-    extraTanks: []
-  }
-};
-
-const DEFAULT_OPERATORS = [
-  { name: 'Bendahara SPBU Kenjeran (DEMO)', pin: '1111', role: 'Bendahara', lockedAbbr: 'DEMO' },
-  { name: 'Bendahara SPBU Malang (DEMO)', pin: '2222', role: 'Bendahara', lockedAbbr: 'MLG' },
-  { name: 'Bendahara SPBU Rangkah (DEMO)', pin: '3333', role: 'Bendahara', lockedAbbr: 'RNG' },
-  { name: 'Supervisor / Pengawas', pin: '8888', role: 'Supervisor', lockedAbbr: '' },
-  { name: 'Admin Pembukuan', pin: '9999', role: 'Admin', lockedAbbr: '' }
+const FUEL_MASTER = [
+  { code: 'BBM-PERTALITE', label: 'Pertalite', incomeCode: '4101', hppCode: '5101' },
+  { code: 'BBM-PERTAMAX', label: 'Pertamax', incomeCode: '4102', hppCode: '5102' },
+  { code: 'BBM-PERTAMAX-TURBO', label: 'Pertamax Turbo', incomeCode: '4103', hppCode: '5103' },
+  { code: 'BBM-BIOSOLAR', label: 'Bio Solar / Solar', incomeCode: '4104', hppCode: '5104' },
+  { code: 'BBM-DEXLITE', label: 'Dexlite', incomeCode: '4105', hppCode: '5105' },
+  { code: 'BBM-PERTAMINA-DEX', label: 'Pertamina Dex', incomeCode: '4106', hppCode: '5106' }
 ];
 
+function getProdFuelMeta(itemCode) {
+  return FUEL_MASTER.find(function (f) { return f.code === itemCode; }) || FUEL_MASTER[0];
+}
+
+function getProdPriceMap(abbr) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName(SHEET_NAMES.PRICES);
+  const out = {};
+  if (!sh || sh.getLastRow() <= 1) return out;
+  const rows = sh.getRange(2, 1, sh.getLastRow() - 1, 6).getValues();
+  rows.forEach(function (r) {
+    const spbu = String(r[0] || '').toUpperCase();
+    const code = String(r[1] || '');
+    const buy = Number(r[2] || 0);
+    const sell = Number(r[3] || 0);
+    if ((spbu === abbr || spbu === 'ALL') && code) {
+      out[code] = { buyPrice: buy, price: sell, effectiveDate: normReportDate(r[4]) };
+    }
+  });
+  return out;
+}
+
 function buildCompanyConfig(abbr) {
-  const entry = COMPANY_CATALOG[abbr] || COMPANY_CATALOG.DEMO;
+  const entry = PROD_COMPANY_CATALOG[abbr] || PROD_COMPANY_CATALOG.DEMO;
   const a = entry.abbr;
+  const priceMap = getProdPriceMap(a);
+
+  const activeTanks = (entry.tanks || []).filter(function (t) { return t.active !== false; });
+  const fuelItems = activeTanks.map(function (t) {
+    const meta = getProdFuelMeta(t.itemCode);
+    const p = priceMap[t.itemCode] || { price: 0, buyPrice: 0 };
+    return {
+      code: t.itemCode,
+      label: t.label || meta.label,
+      price: p.price || 0,
+      buyPrice: p.buyPrice || 0,
+      defaultTank: t.name,
+      income: meta.incomeCode + ' - Penjualan ' + meta.label + ' - ' + a,
+      expense: meta.hppCode + ' - HPP ' + meta.label + ' - ' + a,
+      effectiveDate: t.effectiveDate || '2027-01-01'
+    };
+  });
+
+  const nonBbmItems = PROD_NON_BBM_ITEMS
+    .filter(function (it) { return it.spbu.indexOf(a) >= 0; })
+    .map(function (it) {
+      const p = priceMap[it.code] || { price: 0, buyPrice: 0 };
+      const isLpg = it.group === 'LPG';
+      return {
+        code: it.code,
+        label: it.label,
+        group: it.group,
+        uom: it.uom,
+        isiPerDos: it.isiPerDos || 1,
+        price: p.price || 0,
+        buyPrice: p.buyPrice || 0,
+        defaultWarehouse: 'Gudang Non-BBM - ' + a,
+        income: (isLpg ? '4202 - Penjualan LPG / Bright Gas - ' : '4201 - Penjualan Pelumas - ') + a,
+        expense: (isLpg ? '5202 - HPP LPG / Bright Gas - ' : '5201 - HPP Pelumas - ') + a,
+        myobCode: (it.myob && it.myob[a]) ? it.myob[a] : ''
+      };
+    });
+
   const baseCash = [
     '1112 - Kas Kecil (Petty Cash) - ' + a,
     '1111 - Brankas (Kas Besar) - ' + a,
     '1113 - Kas Shift - Transit Setoran Operator - ' + a,
     '1114 - Kas Non-BBM (Oli & LPG) - ' + a,
-    '1115 - Kas Gaji - ' + a,
-    '1121 - Bank Operasional 1 - ' + a,
-    '1123 - Bank Penebusan DO Pertamina - ' + a
+    '1115 - Kas Gaji - ' + a
   ];
-  const fuelItems = a === 'MLG' ? [
-    { code: 'BBM-PERTAMAX-TURBO', label: 'Pertamax Turbo (Tangki 1 - 24 KL)', price: 19600, buyPrice: 18870, defaultTank: 'Tangki 6 Pertamax Turbo - MLG', income: '4103 - Penjualan Pertamax Turbo - MLG', expense: '5103 - HPP Pertamax Turbo - MLG' },
-    { code: 'BBM-BIOSOLAR', label: 'Bio Solar / Solar (Tangki 2 - 30 KL)', price: 6800, buyPrice: 6538, defaultTank: 'Tangki 4 Bio Solar - MLG', income: '4104 - Penjualan Bio Solar / Solar - MLG', expense: '5104 - HPP Bio Solar / Solar - MLG' },
-    { code: 'BBM-PERTALITE', label: 'Pertalite (Tangki 3 - 30 KL)', price: 10000, buyPrice: 9640, defaultTank: 'Tangki 1 Pertalite - MLG', income: '4101 - Penjualan Pertalite - MLG', expense: '5101 - HPP Pertalite - MLG' },
-    { code: 'BBM-PERTAMAX', label: 'Pertamax (Tangki 4 - 15 KL)', price: 15950, buyPrice: 15310, defaultTank: 'Tangki 3 Pertamax - MLG', income: '4102 - Penjualan Pertamax - MLG', expense: '5102 - HPP Pertamax - MLG' },
-    { code: 'BBM-PERTAMINA-DEX', label: 'Pertamina Dex (Tangki 5 - 15 KL)', price: 24500, buyPrice: 23800, defaultTank: 'Tangki 5 Dexlite - MLG', income: '4106 - Penjualan Pertamina Dex - MLG', expense: '5106 - HPP Pertamina Dex - MLG' }
-  ] : [
-    { code: 'BBM-PERTALITE', label: 'Pertalite', price: 10000, buyPrice: 9640, defaultTank: 'Tangki 1 Pertalite - ' + a, income: '4101 - Penjualan Pertalite - ' + a, expense: '5101 - HPP Pertalite - ' + a },
-    { code: 'BBM-PERTAMAX', label: 'Pertamax', price: 15950, buyPrice: 15310, defaultTank: 'Tangki 3 Pertamax - ' + a, income: '4102 - Penjualan Pertamax - ' + a, expense: '5102 - HPP Pertamax - ' + a },
-    { code: 'BBM-PERTAMAX-TURBO', label: 'Pertamax Turbo', price: 19600, buyPrice: 18870, defaultTank: 'Tangki 6 Pertamax Turbo - ' + a, income: '4103 - Penjualan Pertamax Turbo - ' + a, expense: '5103 - HPP Pertamax Turbo - ' + a },
-    { code: 'BBM-BIOSOLAR', label: 'Bio Solar / Solar', price: 6800, buyPrice: 6538, defaultTank: 'Tangki 4 Bio Solar - ' + a, income: '4104 - Penjualan Bio Solar / Solar - ' + a, expense: '5104 - HPP Bio Solar / Solar - ' + a },
-    { code: 'BBM-DEXLITE', label: 'Dexlite', price: 23700, buyPrice: 23085, defaultTank: 'Tangki 5 Dexlite - ' + a, income: '4105 - Penjualan Dexlite - ' + a, expense: '5105 - HPP Dexlite - ' + a },
-    { code: 'BBM-PERTAMINA-DEX', label: 'Pertamina Dex', price: 24500, buyPrice: 23800, defaultTank: 'Tangki 5 Dexlite - ' + a, income: '4106 - Penjualan Pertamina Dex - ' + a, expense: '5106 - HPP Pertamina Dex - ' + a }
-  ];
-  const baseTanks = [
-    'Tangki 1 Pertalite - ' + a,
-    'Tangki 2 Pertalite - ' + a,
-    'Tangki 3 Pertamax - ' + a,
-    'Tangki 4 Bio Solar - ' + a,
-    'Tangki 5 Dexlite - ' + a,
-    'Tangki 6 Pertamax Turbo - ' + a
-  ];
+  const bankNames = (entry.banks || []).map(function (b) { return b.name; });
+
   return {
     company: entry.company,
+    label: entry.label,
     abbr: a,
+    entityType: entry.entityType,
+    pkp: false,
     fuelItems: fuelItems,
-    tanks: baseTanks.concat(entry.extraTanks || []),
-    nonBbmItems: [
-      { code: 'NBBM-PELUMAS', label: 'Pelumas / Oli', price: 55000, defaultWarehouse: 'Gudang Non-BBM - ' + a, income: '4201 - Penjualan Pelumas - ' + a, expense: '5201 - HPP Pelumas - ' + a },
-      { code: 'NBBM-LPG-3KG', label: 'LPG 3 kg (Botol)', price: 18000, defaultWarehouse: 'Gudang Non-BBM - ' + a, income: '4202 - Penjualan LPG / Bright Gas - ' + a, expense: '5202 - HPP LPG / Bright Gas - ' + a },
-      { code: 'NBBM-LPG-5KG', label: 'LPG / Bright Gas 5 kg (Botol)', price: 95000, defaultWarehouse: 'Gudang Non-BBM - ' + a, income: '4202 - Penjualan LPG / Bright Gas - ' + a, expense: '5202 - HPP LPG / Bright Gas - ' + a },
-      { code: 'NBBM-LPG-12KG', label: 'LPG / Bright Gas 12 kg (Botol)', price: 195000, defaultWarehouse: 'Gudang Non-BBM - ' + a, income: '4202 - Penjualan LPG / Bright Gas - ' + a, expense: '5202 - HPP LPG / Bright Gas - ' + a }
-    ],
-    nonCashAccounts: {
-      qris_bi: '1133 - Piutang QRIS - Belum Settlement - ' + a,
-      edc_mandiri: '1137 - Piutang EDC Mandiri - Belum Settlement - ' + a,
-      edc_bri: '1138 - Piutang EDC BRI - Belum Settlement - ' + a,
-      kartu_kredit: '1132 - Piutang EDC - Belum Settlement - ' + a,
-      mypertamina: '1136 - Piutang EDC MyPertamina - Belum Settlement - ' + a,
-      piutang_usaha: '1131 - Piutang Usaha - ' + a
-    },
+    tanks: activeTanks.map(function (t) { return t.name; }),
+    nonBbmItems: nonBbmItems,
+    nonCashChannels: entry.nonCashChannels || [],
+    nonCashAccounts: PROD_NON_CASH_ACCOUNTS(a),
+    settlementBankMap: entry.settlementBankMap || {},
     mdrAccounts: {
-      qris_bi: '6403 - MDR / Fee QRIS - ' + a,
       edc_mandiri: '6402 - MDR / Fee EDC - ' + a,
+      qris_mandiri: '6403 - MDR / Fee QRIS - ' + a,
       edc_bri: '6402 - MDR / Fee EDC - ' + a,
-      kartu_kredit: '6402 - MDR / Fee EDC - ' + a,
+      qris_bri: '6403 - MDR / Fee QRIS - ' + a,
+      edc_bni: '6402 - MDR / Fee EDC - ' + a,
+      qris_bni: '6403 - MDR / Fee QRIS - ' + a,
       mypertamina: '6402 - MDR / Fee EDC - ' + a,
       admin_bank: '6401 - Biaya Administrasi Bank - ' + a
     },
+    transitWarehouse: entry.transitWarehouse || ('BBM Dalam Perjalanan - ' + a),
     ownerLoanAccount: '2180 - Hutang Kepada Pemilik / Pemegang Saham - ' + a,
-    creditCustomers: ['Bus Surabaya'],
+    creditCustomers: entry.customers || [],
     expenseAccounts: [
       '6101 - Gaji & Upah Operator - ' + a,
       '6103 - Tunjangan & Bonus - ' + a,
@@ -141,39 +144,35 @@ function buildCompanyConfig(abbr) {
       '7201 - Sumbangan & Representasi - ' + a,
       '7202 - Entertainment & Insentif Tanpa Bukti Formal - ' + a
     ],
-    cashSources: baseCash.concat(entry.extraBanks || [])
+    cashSources: baseCash.concat(bankNames)
   };
 }
 
-function ensureMultiSpbuOperators(ss) {
-  const opSheet = ensureSheet(ss, SHEET_NAMES.OPERATOR, ['Nama_Operator', 'PIN', 'Role', 'Aktif']);
-  const existing = {};
-  if (opSheet.getLastRow() > 1) {
-    const vals = opSheet.getRange(2, 1, opSheet.getLastRow() - 1, 1).getValues();
-    vals.forEach(function (r) { if (r[0]) existing[String(r[0])] = true; });
+function ensureSheet(ss, name, headers) {
+  let sheet = ss.getSheetByName(name);
+  if (!sheet) {
+    sheet = ss.insertSheet(name);
+    sheet.appendRow(headers);
+    sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
+    sheet.setFrozenRows(1);
   }
-  DEFAULT_OPERATORS.forEach(function (op) {
-    if (!existing[op.name]) {
-      opSheet.appendRow([op.name, op.pin, op.role, 'YA']);
-    }
-  });
-  return opSheet;
+  return sheet;
 }
 
 function getLockedAbbrForOperator(operatorName) {
-  const found = DEFAULT_OPERATORS.find(function (o) { return o.name === operatorName; });
+  const found = PROD_OPERATOR_SLOTS.find(function (o) { return o.name === operatorName; });
   if (found) return found.lockedAbbr || '';
   const low = String(operatorName || '').toLowerCase();
   if (low.indexOf('kenjeran') >= 0) return 'DEMO';
-  if (low.indexOf('malang') >= 0) return 'MLG';
   if (low.indexOf('rangkah') >= 0) return 'RNG';
+  if (low.indexOf('malang') >= 0) return 'DMLG';
   return '';
 }
 
 function resolveCompanyContext(data) {
   const locked = getLockedAbbrForOperator(data.operator);
-  const abbr = locked || (COMPANY_CATALOG[data.companyAbbr] ? data.companyAbbr : 'DEMO');
-  const entry = COMPANY_CATALOG[abbr] || COMPANY_CATALOG.DEMO;
+  const abbr = locked || (PROD_COMPANY_CATALOG[data.companyAbbr] ? data.companyAbbr : 'DEMO');
+  const entry = PROD_COMPANY_CATALOG[abbr] || PROD_COMPANY_CATALOG.DEMO;
   return { company: entry.company, abbr: entry.abbr };
 }
 
@@ -190,22 +189,22 @@ function doGet(e) {
     return HtmlService.createHtmlOutput(
       '<div style="font-family:sans-serif;padding:24px;max-width:480px;margin:auto;">' +
       '<h2>Akses Ditolak</h2>' +
-      '<p>Perangkat ini belum terdaftar. Buka tautan Web App menggunakan parameter <code>?token=...</code> yang valid.</p>' +
+      '<p>Perangkat produksi ini belum terdaftar. Gunakan tautan Web App dengan parameter <code>?token=...</code> yang valid.</p>' +
       '</div>'
-    ).setTitle('Akses Ditolak - SPBU Web Form');
+    ).setTitle('Akses Ditolak - SPBU DEMO');
   }
 
   const ptParam = (e && e.parameter && e.parameter.pt) ? String(e.parameter.pt).toUpperCase() : '';
   const tpl = HtmlService.createTemplateFromFile('Index');
-  tpl.initialPt = COMPANY_CATALOG[ptParam] ? ptParam : '';
+  tpl.initialPt = PROD_COMPANY_CATALOG[ptParam] ? ptParam : '';
   return tpl.evaluate()
-    .setTitle('SPBU Input Harian - ERPNext')
+    .setTitle('SPBU DEMO — Input Harian v1.2')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=1');
 }
 
 /**
- * Jalankan fungsi ini SEKALI setelah menempelkan skrip di Google Sheet baru
- * untuk membuat tab sheet & Script Properties default.
+ * Jalankan SEKALI setelah menempelkan seluruh file di Google Sheet Produksi baru.
+ * Membuat semua tab log, sheet harga, sheet usulan harga, dan 5 slot operator dengan PIN acak 6 digit.
  */
 function setupSheetsAndProperties() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -213,31 +212,30 @@ function setupSheetsAndProperties() {
   ensureSheet(ss, SHEET_NAMES.SHIFT, [
     'Timestamp', 'Tanggal', 'Shift', 'Operator', 'Nozzle', 'Item_Code', 'Tangki',
     'Meter_Awal', 'Meter_Akhir', 'Liter_Terjual', 'Harga_Per_Liter', 'Total_Rp',
-    'Tunai_Rp', 'QRIS_EDC_Rp', 'Selisih_Rp', 'Foto_URL', 'Status_ERPNext', 'ERPNext_Doc', 'Catatan'
+    'Tunai_Rp', 'Non_Tunai_Rp', 'Selisih_Rp', 'Foto_URL', 'Status_ERPNext', 'ERPNext_Doc', 'Catatan'
   ]);
-
   ensureSheet(ss, SHEET_NAMES.NON_BBM, [
     'Timestamp', 'Tanggal', 'Operator', 'Pembayaran', 'Item_Code', 'Gudang',
     'Qty', 'Harga_Per_Unit', 'Total_Rp', 'Akun_Kas', 'Foto_URL', 'Status_ERPNext', 'ERPNext_Doc', 'Catatan'
   ]);
-
   ensureSheet(ss, SHEET_NAMES.RECEIPT, [
     'Timestamp', 'Tanggal', 'No_DO_LO', 'Item_Code', 'Tangki_Tujuan',
     'Liter_DO', 'Liter_Flowmeter', 'Susut_Liter', 'Harga_Beli_Per_Liter', 'Total_Beli_Rp',
     'No_Polisi', 'Awak_Tangki', 'Foto_URL', 'Status_ERPNext', 'ERPNext_Doc', 'Catatan'
   ]);
-
   ensureSheet(ss, SHEET_NAMES.EXPENSE, [
     'Timestamp', 'Tanggal', 'Operator_Kasir', 'Akun_Beban', 'Sumber_Dana',
     'Nominal_Rp', 'Keterangan', 'Foto_URL', 'Status_ERPNext', 'ERPNext_Doc'
   ]);
-
   ensureSheet(ss, SHEET_NAMES.TRANSFER, [
     'Timestamp', 'Tanggal', 'Operator_Kasir', 'Dari_Akun', 'Ke_Akun',
     'Nominal_Rp', 'Keterangan', 'Foto_URL', 'Status_ERPNext', 'ERPNext_Doc'
   ]);
+  ensureSheet(ss, SHEET_NAMES.PRICES, [
+    'SPBU', 'Item_Code', 'Harga_Beli', 'Harga_Jual', 'Tanggal_Efektif', 'Diupdate_Oleh'
+  ]);
 
-  ensureMultiSpbuOperators(ss);
+  setupDemoOperatorsAndPriceSheet();
 
   const props = PropertiesService.getScriptProperties();
   const defaults = {
@@ -247,54 +245,42 @@ function setupSheetsAndProperties() {
     ERPNEXT_API_KEY: '',
     ERPNEXT_API_SECRET: '',
     DRIVE_FOLDER_ID: '',
-    DEVICE_TOKEN: ''
+    ENABLE_MYOB_REKAP: 'true',
+    ENV: 'PRODUCTION'
   };
   Object.keys(defaults).forEach(function (k) {
-    if (props.getProperty(k) === null) {
-      props.setProperty(k, defaults[k]);
-    }
+    if (props.getProperty(k) === null) props.setProperty(k, defaults[k]);
   });
 }
 
-function ensureSheet(ss, name, headers) {
-  let sheet = ss.getSheetByName(name);
-  if (!sheet) {
-    sheet = ss.insertSheet(name);
-    sheet.appendRow(headers);
-    sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
-    sheet.setFrozenRows(1);
-  }
-  return sheet;
-}
-
-/**
- * Mengambil konfigurasi dropdown awal untuk form (tanpa membocorkan PIN atau API Secret).
- */
 function getInitialConfig() {
   const props = PropertiesService.getScriptProperties();
   const erpConfigured = Boolean(props.getProperty('ERPNEXT_API_KEY') && props.getProperty('ERPNEXT_API_SECRET'));
+  const myobRekapEnabled = (props.getProperty('ENABLE_MYOB_REKAP') || String(PROD_FLAGS.ENABLE_MYOB_REKAP)) === 'true';
 
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const opSheet = ensureMultiSpbuOperators(ss);
+  const opSheet = ss.getSheetByName(SHEET_NAMES.OPERATOR);
   const operators = [];
   if (opSheet && opSheet.getLastRow() > 1) {
-    const rows = opSheet.getRange(2, 1, opSheet.getLastRow() - 1, 4).getValues();
+    const rows = opSheet.getRange(2, 1, opSheet.getLastRow() - 1, 5).getValues();
     rows.forEach(function (r) {
-      if (String(r[3]).toUpperCase() === 'YA' && r[0]) {
+      if (String(r[4]).toUpperCase() === 'YA' && r[0]) {
         const name = String(r[0]);
-        operators.push({ name: name, role: String(r[2] || ''), lockedAbbr: getLockedAbbrForOperator(name) });
+        operators.push({ name: name, role: String(r[2] || ''), lockedAbbr: String(r[3] || getLockedAbbrForOperator(name)) });
       }
     });
   }
 
   const companies = {
     DEMO: buildCompanyConfig('DEMO'),
-    MLG: buildCompanyConfig('MLG'),
-    RNG: buildCompanyConfig('RNG')
+    RNG: buildCompanyConfig('RNG'),
+    DMLG: buildCompanyConfig('DMLG')
   };
   const defCfg = companies.DEMO;
 
   return {
+    env: 'PRODUCTION',
+    enableMyobRekap: myobRekapEnabled,
     company: defCfg.company,
     abbr: defCfg.abbr,
     erpConfigured: erpConfigured,
@@ -311,20 +297,46 @@ function getInitialConfig() {
 
 function verifyOperatorPin(operatorName, pin) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const opSheet = ensureMultiSpbuOperators(ss);
+  const opSheet = ss.getSheetByName(SHEET_NAMES.OPERATOR);
   if (!opSheet || opSheet.getLastRow() <= 1) {
-    throw new Error('Sheet Master_Operator belum memiliki data.');
+    throw new Error('Sheet Master_Operator belum di-setup. Jalankan setupSheetsAndProperties.');
   }
-  const rows = opSheet.getRange(2, 1, opSheet.getLastRow() - 1, 4).getValues();
+  const rows = opSheet.getRange(2, 1, opSheet.getLastRow() - 1, 5).getValues();
   for (let i = 0; i < rows.length; i++) {
-    if (String(rows[i][0]) === String(operatorName) && String(rows[i][3]).toUpperCase() === 'YA') {
-      if (String(rows[i][1]) === String(pin)) {
-        return true;
-      }
+    if (String(rows[i][0]) === String(operatorName) && String(rows[i][4]).toUpperCase() === 'YA') {
+      if (String(rows[i][1]) === String(pin)) return true;
       throw new Error('PIN Operator salah.');
     }
   }
   throw new Error('Operator tidak ditemukan atau nonaktif.');
+}
+
+function getOperatorRole(operatorName) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const opSheet = ss.getSheetByName(SHEET_NAMES.OPERATOR);
+  if (!opSheet || opSheet.getLastRow() <= 1) return '';
+  const rows = opSheet.getRange(2, 1, opSheet.getLastRow() - 1, 5).getValues();
+  for (let i = 0; i < rows.length; i++) {
+    if (String(rows[i][0]) === String(operatorName)) return String(rows[i][2] || '');
+  }
+  return '';
+}
+
+function requireAdminAuth(data) {
+  verifyOperatorPin(data.operator, data.pin);
+  if (getOperatorRole(data.operator).toLowerCase() !== 'admin') {
+    throw new Error('Akses khusus Admin.');
+  }
+  return true;
+}
+
+function requirePrivilegedAuth(data) {
+  verifyOperatorPin(data.operator, data.pin);
+  const role = getOperatorRole(data.operator).toLowerCase();
+  if (role !== 'admin' && role !== 'supervisor') {
+    throw new Error('Akses khusus Supervisor atau Admin.');
+  }
+  return true;
 }
 
 function savePhotoToDrive(base64Data, filename) {
@@ -332,21 +344,16 @@ function savePhotoToDrive(base64Data, filename) {
   const props = PropertiesService.getScriptProperties();
   const folderId = props.getProperty('DRIVE_FOLDER_ID');
   const parts = base64Data.split(',');
-  const mimeMatch = parts[0].match(/:(.*?);/);
-  const mimeType = mimeMatch ? mimeMatch[1] : 'image/jpeg';
-  const bytes = Utilities.base64Decode(parts[1]);
-  const blob = Utilities.newBlob(bytes, mimeType, filename);
-
-  const file = folderId
-    ? DriveApp.getFolderById(folderId).createFile(blob)
-    : DriveApp.createFile(blob);
+  const mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/jpeg';
+  const blob = Utilities.newBlob(Utilities.base64Decode(parts[1] || parts[0]), mime, filename);
+  const folder = folderId ? DriveApp.getFolderById(folderId) : DriveApp.getRootFolder();
+  const file = folder.createFile(blob);
   file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
   return file.getUrl();
 }
 
 function submitShiftSale(data) {
   verifyOperatorPin(data.operator, data.pin);
-
   const ctx = resolveCompanyContext(data);
   const abbr = ctx.abbr;
   const company = ctx.company;
@@ -359,35 +366,22 @@ function submitShiftSale(data) {
     'BBM-PERTAMINA-DEX': '5106 - HPP Pertamina Dex - ' + abbr
   };
 
-  // Mendukung multi-baris BBM sekaligus (versi Bendahara) maupun 1 baris
-  const rawItems = Array.isArray(data.items) && data.items.length > 0
-    ? data.items
-    : [{
-        itemCode: data.itemCode,
-        tangki: data.tangki,
-        liter: data.inputMode === 'teller'
-          ? Number((Number(data.meterAkhir || 0) - Number(data.meterAwal || 0)).toFixed(3))
-          : Number(data.literLangsung || 0),
-        harga: Number(data.harga || 0)
-      }];
+  const rawItems = Array.isArray(data.items) && data.items.length > 0 ? data.items : [{
+    itemCode: data.itemCode,
+    tangki: data.tangki,
+    liter: data.inputMode === 'teller'
+      ? Number((Number(data.meterAkhir || 0) - Number(data.meterAwal || 0)).toFixed(3))
+      : Number(data.literLangsung || 0),
+    harga: Number(data.harga || 0)
+  }];
 
-  const validItems = rawItems
-    .map(function (it) {
-      const liter = Number(Number(it.liter || 0).toFixed(3));
-      const harga = Number(it.harga || 0);
-      return {
-        itemCode: it.itemCode,
-        tangki: it.tangki,
-        liter: liter,
-        harga: harga,
-        subtotal: round2(liter * harga)
-      };
-    })
-    .filter(function (it) { return it.liter > 0; });
+  const validItems = rawItems.map(function (it) {
+    const liter = Number(Number(it.liter || 0).toFixed(3));
+    const harga = Number(it.harga || 0);
+    return { itemCode: it.itemCode, tangki: it.tangki, liter: liter, harga: harga, subtotal: round2(liter * harga) };
+  }).filter(function (it) { return it.liter > 0; });
 
-  if (validItems.length === 0) {
-    throw new Error('Isi minimal 1 jenis BBM dengan liter lebih dari 0.');
-  }
+  if (validItems.length === 0) throw new Error('Isi minimal 1 jenis BBM dengan liter lebih dari 0.');
 
   let totalLiter = 0;
   let totalRp = 0;
@@ -407,34 +401,29 @@ function submitShiftSale(data) {
 
   const tipeBayar = data.paymentType || 'tunai';
   const nc = data.nonCashBreakdown || {};
-  const qrisBiRp = round2(nc.qrisBiRp || 0);
   const edcMandiriRp = round2(nc.edcMandiriRp || 0);
+  const qrisMandiriRp = round2(nc.qrisMandiriRp || 0);
   const edcBriRp = round2(nc.edcBriRp || 0);
-  const kartuKreditRp = round2(nc.kartuKreditRp || 0);
+  const qrisBriRp = round2(nc.qrisBriRp || 0);
+  const edcBniRp = round2(nc.edcBniRp || 0);
+  const qrisBniRp = round2(nc.qrisBniRp || 0);
   const myPertaminaRp = round2(nc.myPertaminaRp || 0);
   const langgananRp = round2(nc.langgananRp || 0);
-  const langgananCustomer = String(nc.langgananCustomer || 'Bus Surabaya').trim() || 'Bus Surabaya';
-  const nonCashTotal = round2(qrisBiRp + edcMandiriRp + edcBriRp + kartuKreditRp + myPertaminaRp + langgananRp);
+  const allowedCust = (PROD_COMPANY_CATALOG[abbr].customers || []);
+  const langgananCustomer = String(nc.langgananCustomer || allowedCust[0] || '').trim();
+  const nonCashTotal = round2(edcMandiriRp + qrisMandiriRp + edcBriRp + qrisBriRp + edcBniRp + qrisBniRp + myPertaminaRp + langgananRp);
 
-  if (nonCashTotal > totalRp) {
-    throw new Error('Total Non-Tunai (Rp ' + nonCashTotal + ') tidak boleh melebihi Total Penjualan (Rp ' + totalRp + ').');
-  }
+  if (nonCashTotal > totalRp) throw new Error('Total Non-Tunai tidak boleh melebihi Total Penjualan.');
+  if (langgananRp > 0 && !langgananCustomer) throw new Error('Pilih/isi nama Pelanggan Kontrak (1131) untuk piutang usaha.');
 
-  const tunaiRp = tipeBayar === 'piutang' && nonCashTotal === 0
-    ? 0
-    : round2(totalRp - nonCashTotal);
-  const piutangAkhirRp = round2(totalRp - tunaiRp);
-
-  const fotoUrl = data.fotoBase64
-    ? savePhotoToDrive(data.fotoBase64, 'PENJUALAN_' + data.tanggal + '_' + tipeBayar.toUpperCase() + '.jpg')
-    : '';
+  const tunaiRp = tipeBayar === 'piutang' && nonCashTotal === 0 ? 0 : round2(totalRp - nonCashTotal);
+  const fotoUrl = data.fotoBase64 ? savePhotoToDrive(data.fotoBase64, 'PENJUALAN_' + abbr + '_' + data.tanggal + '.jpg') : '';
 
   let erpStatus = 'QUEUED (API belum diisi)';
   let erpDoc = '';
-
   const props = PropertiesService.getScriptProperties();
   if (props.getProperty('ERPNEXT_API_KEY') && props.getProperty('ERPNEXT_API_SECRET')) {
-    const pureSingleCustomer = (tunaiRp === 0 && langgananRp === totalRp && qrisBiRp === 0 && edcMandiriRp === 0 && edcBriRp === 0 && kartuKreditRp === 0 && myPertaminaRp === 0);
+    const pureSingleCustomer = (tunaiRp === 0 && langgananRp === totalRp && nonCashTotal === langgananRp);
     const invPayload = {
       company: company,
       customer: pureSingleCustomer ? langgananCustomer : 'Pelanggan Umum SPBU',
@@ -442,61 +431,37 @@ function submitShiftSale(data) {
       set_posting_time: 1,
       update_stock: 1,
       remarks: 'Pembayaran: ' + (nonCashTotal > 0 ? 'CAMPURAN/NON-TUNAI' : tipeBayar.toUpperCase()) +
-        (qrisBiRp > 0 ? ' | QRIS BI: ' + qrisBiRp : '') +
         (edcMandiriRp > 0 ? ' | EDC Mandiri: ' + edcMandiriRp : '') +
+        (qrisMandiriRp > 0 ? ' | QRIS Mandiri: ' + qrisMandiriRp : '') +
         (edcBriRp > 0 ? ' | EDC BRI: ' + edcBriRp : '') +
-        (kartuKreditRp > 0 ? ' | Kartu Kredit: ' + kartuKreditRp : '') +
+        (qrisBriRp > 0 ? ' | QRIS BRI: ' + qrisBriRp : '') +
+        (edcBniRp > 0 ? ' | EDC BNI: ' + edcBniRp : '') +
+        (qrisBniRp > 0 ? ' | QRIS BNI: ' + qrisBniRp : '') +
         (myPertaminaRp > 0 ? ' | MyPertamina: ' + myPertaminaRp : '') +
         (langgananRp > 0 ? ' | ' + langgananCustomer + ': ' + langgananRp : '') +
         ' | Input: ' + data.operator + (data.catatan ? ' | ' + data.catatan : '') + (fotoUrl ? ' | Foto: ' + fotoUrl : ''),
       items: erpItems
     };
-
     if (tunaiRp > 0) {
       invPayload.is_pos = 1;
-      invPayload.payments = [
-        {
-          mode_of_payment: 'Cash',
-          account: '1111 - Brankas (Kas Besar) - ' + abbr,
-          amount: tunaiRp
-        }
-      ];
+      invPayload.payments = [{ mode_of_payment: 'Cash', account: '1111 - Brankas (Kas Besar) - ' + abbr, amount: tunaiRp }];
     }
-
     const res = postToErpNext('/api/resource/Sales Invoice', invPayload);
     if (res.ok) {
       erpStatus = 'DRAFT_ERPNEXT';
       erpDoc = res.name || '';
-
-      // Reklasifikasi porsi Non-Tunai dari Pelanggan Umum SPBU ke akun Piutang masing-masing kanal/customer
       if (!pureSingleCustomer && nonCashTotal > 0) {
-        const piutangUsahaAcc = '1131 - Piutang Usaha - ' + abbr;
+        const ncAcc = PROD_NON_CASH_ACCOUNTS(abbr);
         const jeAccounts = [];
-        if (qrisBiRp > 0) {
-          jeAccounts.push({ account: '1133 - Piutang QRIS - Belum Settlement - ' + abbr, debit_in_account_currency: qrisBiRp });
-        }
-        if (edcMandiriRp > 0) {
-          jeAccounts.push({ account: '1137 - Piutang EDC Mandiri - Belum Settlement - ' + abbr, debit_in_account_currency: edcMandiriRp });
-        }
-        if (edcBriRp > 0) {
-          jeAccounts.push({ account: '1138 - Piutang EDC BRI - Belum Settlement - ' + abbr, debit_in_account_currency: edcBriRp });
-        }
-        if (kartuKreditRp > 0) {
-          jeAccounts.push({ account: '1132 - Piutang EDC - Belum Settlement - ' + abbr, debit_in_account_currency: kartuKreditRp });
-        }
-        if (myPertaminaRp > 0) {
-          jeAccounts.push({ account: '1136 - Piutang EDC MyPertamina - Belum Settlement - ' + abbr, debit_in_account_currency: myPertaminaRp });
-        }
-        if (langgananRp > 0) {
-          jeAccounts.push({ account: piutangUsahaAcc, party_type: 'Customer', party: langgananCustomer, debit_in_account_currency: langgananRp });
-        }
-        jeAccounts.push({
-          account: piutangUsahaAcc,
-          party_type: 'Customer',
-          party: 'Pelanggan Umum SPBU',
-          credit_in_account_currency: nonCashTotal
-        });
-
+        if (edcMandiriRp > 0) jeAccounts.push({ account: ncAcc.edc_mandiri, debit_in_account_currency: edcMandiriRp });
+        if (qrisMandiriRp > 0) jeAccounts.push({ account: ncAcc.qris_mandiri, debit_in_account_currency: qrisMandiriRp });
+        if (edcBriRp > 0) jeAccounts.push({ account: ncAcc.edc_bri, debit_in_account_currency: edcBriRp });
+        if (qrisBriRp > 0) jeAccounts.push({ account: ncAcc.qris_bri, debit_in_account_currency: qrisBriRp });
+        if (edcBniRp > 0) jeAccounts.push({ account: ncAcc.edc_bni, debit_in_account_currency: edcBniRp });
+        if (qrisBniRp > 0) jeAccounts.push({ account: ncAcc.qris_bni, debit_in_account_currency: qrisBniRp });
+        if (myPertaminaRp > 0) jeAccounts.push({ account: ncAcc.mypertamina, debit_in_account_currency: myPertaminaRp });
+        if (langgananRp > 0) jeAccounts.push({ account: ncAcc.piutang_usaha, party_type: 'Customer', party: langgananCustomer, debit_in_account_currency: langgananRp });
+        jeAccounts.push({ account: ncAcc.piutang_usaha, party_type: 'Customer', party: 'Pelanggan Umum SPBU', credit_in_account_currency: nonCashTotal });
         const jeRes = postToErpNext('/api/resource/Journal Entry', {
           company: company,
           posting_date: data.tanggal,
@@ -504,9 +469,7 @@ function submitShiftSale(data) {
           user_remark: 'Reklasifikasi Non-Tunai dari ' + erpDoc + ' | Input: ' + data.operator,
           accounts: jeAccounts
         });
-        if (jeRes.ok && jeRes.name) {
-          erpDoc = erpDoc + ' + ' + jeRes.name;
-        }
+        if (jeRes.ok && jeRes.name) erpDoc += ' | JE: ' + jeRes.name;
       }
     } else {
       erpStatus = 'ERROR: ' + res.error;
@@ -514,234 +477,53 @@ function submitShiftSale(data) {
   }
 
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const shiftSheet = ss.getSheetByName(SHEET_NAMES.SHIFT);
+  const sh = ss.getSheetByName(SHEET_NAMES.SHIFT);
   validItems.forEach(function (it, idx) {
-    const shareNonCash = idx === 0 ? piutangAkhirRp : 0;
-    const shareTunai = idx === 0 ? tunaiRp : 0;
-    shiftSheet.appendRow([
-      new Date(), data.tanggal, data.shift || 'Harian', data.operator, 'REKAP', it.itemCode, it.tangki,
-      0, it.liter, it.liter, it.harga, it.subtotal, shareTunai, shareNonCash, 0,
-      fotoUrl, erpStatus, erpDoc, data.catatan || ''
+    sh.appendRow([
+      new Date(), data.tanggal, data.shift || '-', data.operator, data.nozzle || '-', it.itemCode, it.tangki,
+      data.meterAwal || 0, data.meterAkhir || 0, it.liter, it.harga, it.subtotal,
+      (idx === 0 ? tunaiRp : 0), (idx === 0 ? nonCashTotal : 0), 0, fotoUrl, erpStatus, erpDoc,
+      '[SPBU: ' + abbr + '] ' + (data.catatan || '')
     ]);
   });
 
-  return { ok: true, liter: totalLiter, totalRp: totalRp, tunaiRp: tunaiRp, nonCashTotal: piutangAkhirRp, itemCount: validItems.length, erpStatus: erpStatus, erpDoc: erpDoc };
-}
-
-function submitFuelReceipt(data) {
-  verifyOperatorPin(data.operator, data.pin);
-
-  const actionType = data.receiptType || 'tebus_do';
-  const ctx = resolveCompanyContext(data);
-  const abbr = ctx.abbr;
-  const company = ctx.company;
-  const noSo = String(data.noSo || data.noDo || '').trim();
-
-  const fotoUrl = data.fotoBase64
-    ? savePhotoToDrive(data.fotoBase64, 'SO_' + data.tanggal + '_' + noSo + '.jpg')
-    : '';
-
-  let erpStatus = 'QUEUED (API belum diisi)';
-  let erpDoc = '';
-  const props = PropertiesService.getScriptProperties();
-  const hasApi = Boolean(props.getProperty('ERPNEXT_API_KEY') && props.getProperty('ERPNEXT_API_SECRET'));
-
-  if (actionType === 'tebus_do') {
-    const pphMap = {
-      'BBM-PERTALITE': '7101 - PPh 22 Final - Pertalite - ' + abbr,
-      'BBM-PERTAMAX': '7102 - PPh 22 Final - Pertamax - ' + abbr,
-      'BBM-PERTAMAX-TURBO': '7103 - PPh 22 Final - Pertamax Turbo - ' + abbr,
-      'BBM-BIOSOLAR': '7104 - PPh 22 Final - Bio Solar / Solar - ' + abbr,
-      'BBM-DEXLITE': '7105 - PPh 22 Final - Dexlite - ' + abbr,
-      'BBM-PERTAMINA-DEX': '7106 - PPh 22 Final - Pertamina Dex - ' + abbr
-    };
-    const rawItems = Array.isArray(data.items) && data.items.length > 0
-      ? data.items
-      : [{ itemCode: data.itemCode, literDo: data.literDo, hargaBeli: data.hargaBeli, pph22: data.pph22 || 0 }];
-    const validItems = rawItems
-      .map(function (it) {
-        const l = Number(it.literDo || 0);
-        const h = Number(it.hargaBeli || 0);
-        const pph = round2(it.pph22 || 0);
-        return { itemCode: it.itemCode, literDo: l, hargaBeli: h, subtotal: round2(l * h), pph22: pph };
-      })
-      .filter(function (it) { return it.literDo > 0; });
-
-    if (validItems.length === 0) {
-      throw new Error('Isi minimal 1 jenis BBM yang ditebus SO.');
-    }
-
-    const totalBeli = round2(validItems.reduce(function (s, it) { return s + it.subtotal; }, 0));
-    const hasGlobalPph = data.pph22Total !== undefined && data.pph22Total !== null && Number(data.pph22Total) > 0;
-    let totalPph = 0;
-    if (hasGlobalPph) {
-      totalPph = round2(data.pph22Total);
-      let allocated = 0;
-      validItems.forEach(function (it, idx) {
-        if (idx === validItems.length - 1) {
-          it.pph22 = round2(totalPph - allocated);
-        } else {
-          const share = totalBeli > 0 ? round2(totalPph * (it.subtotal / totalBeli)) : 0;
-          it.pph22 = share;
-          allocated = round2(allocated + share);
-        }
-      });
-    } else {
-      totalPph = round2(validItems.reduce(function (s, it) { return s + it.pph22; }, 0));
-    }
-    const ringkasan = validItems.map(function (it) { return it.itemCode + ' ' + it.literDo + 'L'; }).join(', ');
-
-    let pphDoc = '';
-    if (hasApi) {
-      const bankAccount = data.bankAccount || ('1121 - Bank Operasional 1 - ' + abbr);
-      const res = postToErpNext('/api/resource/Payment Entry', {
-        company: company,
-        payment_type: 'Pay',
-        party_type: 'Supplier',
-        party: 'PT Pertamina Patra Niaga',
-        posting_date: data.tanggal,
-        paid_from: bankAccount,
-        paid_to: '2111 - Hutang Usaha - Pertamina - ' + abbr,
-        paid_amount: totalBeli,
-        received_amount: totalBeli,
-        reference_no: noSo,
-        reference_date: data.tanggal,
-        remarks: 'Tebus SO (Belum Bongkar): ' + ringkasan + ' | SO: ' + noSo + (totalPph > 0 ? ' | PPh 22: Rp ' + totalPph : '') + (fotoUrl ? ' | Foto: ' + fotoUrl : '')
-      });
-      if (res.ok) {
-        erpStatus = 'DRAFT_ERPNEXT';
-        erpDoc = res.name || '';
-      } else {
-        erpStatus = 'ERROR: ' + res.error;
-      }
-
-      if (totalPph > 0) {
-        const pphByAcc = {};
-        validItems.forEach(function (it) {
-          if (it.pph22 > 0) {
-            const acc = pphMap[it.itemCode] || ('7101 - PPh 22 Final - Pertalite - ' + abbr);
-            pphByAcc[acc] = round2((pphByAcc[acc] || 0) + it.pph22);
-          }
-        });
-        const pphAccounts = Object.keys(pphByAcc).map(function (acc) {
-          return { account: acc, debit_in_account_currency: pphByAcc[acc] };
-        });
-        pphAccounts.push({ account: bankAccount, credit_in_account_currency: totalPph });
-        const pphRes = postToErpNext('/api/resource/Journal Entry', {
-          company: company,
-          posting_date: data.tanggal,
-          voucher_type: 'Bank Entry',
-          user_remark: 'PPh 22 Final Tebus SO ' + noSo + ' | Input: ' + data.operator,
-          accounts: pphAccounts
-        });
-        if (pphRes.ok && pphRes.name) {
-          pphDoc = pphRes.name;
-          erpDoc = erpDoc ? (erpDoc + ' + ' + pphDoc) : pphDoc;
-        }
-      }
-    }
-
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const recSheet = ss.getSheetByName(SHEET_NAMES.RECEIPT);
-    validItems.forEach(function (it) {
-      const cat = '[SPBU: ' + abbr + '] ' + (data.catatan ? data.catatan + ' | ' : '') + (it.pph22 > 0 ? 'PPh 22: Rp ' + it.pph22 : '');
-      recSheet.appendRow([
-        new Date(), data.tanggal, noSo, it.itemCode, 'BELUM BONGKAR (TEBUS SO)',
-        it.literDo, it.literDo, 0, it.hargaBeli, it.subtotal,
-        '', '', fotoUrl, erpStatus, erpDoc, cat
-      ]);
-    });
-
-    return { ok: true, susut: 0, totalBeli: totalBeli, totalPph: totalPph, erpStatus: erpStatus, erpDoc: erpDoc };
-  }
-
-  // Mode Bongkar ke Tangki
-  const literDo = Number(data.literDo);
-  const literFlow = Number(data.literFlow || literDo);
-  const susut = Number((literDo - literFlow).toFixed(3));
-  const hargaBeli = Number(data.hargaBeli);
-  const totalBeli = round2(literFlow * hargaBeli);
-
-  if (hasApi) {
-    const res = postToErpNext('/api/resource/Purchase Receipt', {
-      company: company,
-      supplier: 'PT Pertamina Patra Niaga',
-      posting_date: data.tanggal,
-      set_posting_time: 1,
-      remarks: 'SO: ' + noSo + ' | Nopol: ' + (data.nopol || '-') + ' | Susut: ' + susut + ' L' + (fotoUrl ? ' | Foto: ' + fotoUrl : ''),
-      items: [
-        {
-          item_code: data.itemCode,
-          qty: literFlow,
-          rate: hargaBeli,
-          warehouse: data.tangki
-        }
-      ]
-    });
-    if (res.ok) {
-      erpStatus = 'DRAFT_ERPNEXT';
-      erpDoc = res.name || '';
-    } else {
-      erpStatus = 'ERROR: ' + res.error;
-    }
-  }
-
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  ss.getSheetByName(SHEET_NAMES.RECEIPT).appendRow([
-    new Date(), data.tanggal, noSo, data.itemCode, data.tangki,
-    literDo, literFlow, susut, hargaBeli, totalBeli,
-    data.nopol || '', data.awak || '', fotoUrl, erpStatus, erpDoc, data.catatan || ''
-  ]);
-
-  return { ok: true, susut: susut, totalBeli: totalBeli, erpStatus: erpStatus, erpDoc: erpDoc };
+  return { ok: true, totalLiter: totalLiter, totalRp: totalRp, tunaiRp: tunaiRp, nonCashTotal: nonCashTotal, erpStatus: erpStatus, erpDoc: erpDoc };
 }
 
 function submitCashTransfer(data) {
   verifyOperatorPin(data.operator, data.pin);
-
   const mode = data.transferMode || 'normal';
   const nominal = round2(data.nominal);
   const mdrFee = round2(data.mdrFee || 0);
-  if (nominal <= 0) {
-    throw new Error('Nominal mutasi harus lebih dari 0.');
-  }
-  if (mdrFee < 0 || mdrFee >= nominal) {
-    throw new Error('Potongan MDR / biaya admin harus >= 0 dan lebih kecil dari nominal bruto.');
-  }
+  if (nominal <= 0) throw new Error('Nominal mutasi harus lebih dari 0.');
+  if (mdrFee < 0 || mdrFee >= nominal) throw new Error('Potongan MDR harus >= 0 dan < nominal bruto.');
 
   const ctx = resolveCompanyContext(data);
   const abbr = ctx.abbr;
   const company = ctx.company;
+  const entry = PROD_COMPANY_CATALOG[abbr];
   const ownerLoanAcc = '2180 - Hutang Kepada Pemilik / Pemegang Saham - ' + abbr;
 
   let dariLabel = data.dariAkun || '';
   let keLabel = data.keAkun || '';
-  if (mode === 'normal' && dariLabel === keLabel) {
-    throw new Error('Akun asal dan akun tujuan tidak boleh sama.');
+  if (mode === 'settlement' && data.settlementChannel && entry.settlementBankMap[data.settlementChannel]) {
+    // Kunci ketat rekening bank penampung sesuai kanal settlement
+    keLabel = entry.settlementBankMap[data.settlementChannel];
   }
-  if (mode === 'owner_loan_in') {
-    dariLabel = ownerLoanAcc;
-    keLabel = data.keAkun;
-  } else if (mode === 'owner_loan_out') {
-    dariLabel = data.dariAkun;
-    keLabel = ownerLoanAcc;
-  } else if (mode === 'customer_payment') {
-    dariLabel = 'Customer: ' + (data.customerName || 'Bus Surabaya');
-    keLabel = data.keAkun;
-  }
+  if (mode === 'normal' && dariLabel === keLabel) throw new Error('Akun asal dan tujuan tidak boleh sama.');
+  if (mode === 'owner_loan_in') dariLabel = ownerLoanAcc;
+  if (mode === 'owner_loan_out') keLabel = ownerLoanAcc;
+  if (mode === 'customer_payment') dariLabel = 'Customer: ' + (data.customerName || '');
 
-  const fotoUrl = data.fotoBase64
-    ? savePhotoToDrive(data.fotoBase64, 'MUTASI_' + mode.toUpperCase() + '_' + data.tanggal + '.jpg')
-    : '';
-
+  const fotoUrl = data.fotoBase64 ? savePhotoToDrive(data.fotoBase64, 'MUTASI_' + abbr + '_' + mode.toUpperCase() + '_' + data.tanggal + '.jpg') : '';
   let erpStatus = 'QUEUED (API belum diisi)';
   let erpDoc = '';
-
   const props = PropertiesService.getScriptProperties();
   if (props.getProperty('ERPNEXT_API_KEY') && props.getProperty('ERPNEXT_API_SECRET')) {
     let res = null;
     if (mode === 'customer_payment') {
-      const cust = String(data.customerName || 'Bus Surabaya').trim();
+      const cust = String(data.customerName || '').trim();
+      if (!cust) throw new Error('Nama pelanggan kontrak wajib diisi.');
       res = postToErpNext('/api/resource/Payment Entry', {
         company: company,
         payment_type: 'Receive',
@@ -749,28 +531,23 @@ function submitCashTransfer(data) {
         party: cust,
         posting_date: data.tanggal,
         paid_from: '1131 - Piutang Usaha - ' + abbr,
-        paid_to: data.keAkun,
+        paid_to: keLabel,
         paid_amount: nominal,
         received_amount: nominal,
         reference_no: String(data.referenceNo || ('LUNAS-' + data.tanggal)).trim(),
         reference_date: data.tanggal,
-        remarks: data.keterangan + ' | Customer: ' + cust + ' | Input: ' + data.operator + (fotoUrl ? ' | Bukti: ' + fotoUrl : '')
+        remarks: (data.keterangan || '') + ' | Customer: ' + cust + ' | Input: ' + data.operator + (fotoUrl ? ' | Bukti: ' + fotoUrl : '')
       });
     } else if (mode === 'settlement') {
       const netBank = round2(nominal - mdrFee);
-      const jeAccounts = [
-        { account: data.keAkun, debit_in_account_currency: netBank }
-      ];
-      if (mdrFee > 0) {
-        const mdrAcc = data.mdrAccount || ('6402 - MDR / Fee EDC - ' + abbr);
-        jeAccounts.push({ account: mdrAcc, debit_in_account_currency: mdrFee });
-      }
-      jeAccounts.push({ account: data.dariAkun, credit_in_account_currency: nominal });
+      const jeAccounts = [{ account: keLabel, debit_in_account_currency: netBank }];
+      if (mdrFee > 0) jeAccounts.push({ account: data.mdrAccount || ('6402 - MDR / Fee EDC - ' + abbr), debit_in_account_currency: mdrFee });
+      jeAccounts.push({ account: dariLabel, credit_in_account_currency: nominal });
       res = postToErpNext('/api/resource/Journal Entry', {
         company: company,
         posting_date: data.tanggal,
         voucher_type: 'Bank Entry',
-        user_remark: data.keterangan + (mdrFee > 0 ? ' (MDR: Rp ' + mdrFee + ')' : '') + ' | Input: ' + data.operator + (fotoUrl ? ' | Bukti: ' + fotoUrl : ''),
+        user_remark: '[SETTLEMENT ' + (data.settlementChannel || '') + '] ' + (data.keterangan || '') + (mdrFee > 0 ? ' (MDR: Rp ' + mdrFee + ')' : '') + ' | Input: ' + data.operator,
         accounts: jeAccounts
       });
     } else {
@@ -779,142 +556,92 @@ function submitCashTransfer(data) {
         company: company,
         posting_date: data.tanggal,
         voucher_type: isOwnerLoan ? 'Bank Entry' : 'Contra Entry',
-        user_remark: (isOwnerLoan ? '[' + mode.toUpperCase() + '] ' : '') + data.keterangan + ' | Input: ' + data.operator + (fotoUrl ? ' | Bukti: ' + fotoUrl : ''),
+        user_remark: (isOwnerLoan ? '[' + mode.toUpperCase() + '] ' : '') + (data.keterangan || '') + ' | Input: ' + data.operator,
         accounts: [
           { account: keLabel, debit_in_account_currency: nominal },
           { account: dariLabel, credit_in_account_currency: nominal }
         ]
       });
     }
-
-    if (res && res.ok) {
-      erpStatus = 'DRAFT_ERPNEXT';
-      erpDoc = res.name || '';
-    } else {
-      erpStatus = 'ERROR: ' + (res ? res.error : 'Gagal');
-    }
+    if (res && res.ok) { erpStatus = 'DRAFT_ERPNEXT'; erpDoc = res.name || ''; }
+    else { erpStatus = 'ERROR: ' + (res ? res.error : 'Gagal'); }
   }
 
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  ss.getSheetByName(SHEET_NAMES.TRANSFER).appendRow([
+  SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAMES.TRANSFER).appendRow([
     new Date(), data.tanggal, data.operator, dariLabel, keLabel,
-    nominal, data.keterangan + (mdrFee > 0 ? ' [MDR: ' + mdrFee + ']' : ''), fotoUrl, erpStatus, erpDoc
+    nominal, '[SPBU: ' + abbr + '] ' + (data.keterangan || '') + (mdrFee > 0 ? ' [MDR: ' + mdrFee + ']' : ''), fotoUrl, erpStatus, erpDoc
   ]);
-
-  return { ok: true, nominal: nominal, mdrFee: mdrFee, erpStatus: erpStatus, erpDoc: erpDoc };
+  return { ok: true, nominal: nominal, mdrFee: mdrFee, keAkun: keLabel, erpStatus: erpStatus, erpDoc: erpDoc };
 }
 
 function submitExpense(data) {
   verifyOperatorPin(data.operator, data.pin);
-
+  const ctx = resolveCompanyContext(data);
+  const abbr = ctx.abbr;
+  const company = ctx.company;
   const nominal = round2(data.nominal);
-  if (nominal <= 0) {
-    throw new Error('Nominal biaya harus lebih dari 0.');
-  }
-
-  const fotoUrl = data.fotoBase64
-    ? savePhotoToDrive(data.fotoBase64, 'BIAYA_' + data.tanggal + '.jpg')
-    : '';
-
+  if (nominal <= 0) throw new Error('Nominal biaya harus lebih dari 0.');
+  const fotoUrl = data.fotoBase64 ? savePhotoToDrive(data.fotoBase64, 'BIAYA_' + abbr + '_' + data.tanggal + '.jpg') : '';
   let erpStatus = 'QUEUED (API belum diisi)';
   let erpDoc = '';
-
   const props = PropertiesService.getScriptProperties();
   if (props.getProperty('ERPNEXT_API_KEY') && props.getProperty('ERPNEXT_API_SECRET')) {
-    const ctx = resolveCompanyContext(data);
-    const company = ctx.company;
     const res = postToErpNext('/api/resource/Journal Entry', {
       company: company,
       posting_date: data.tanggal,
       voucher_type: 'Cash Entry',
-      user_remark: data.keterangan + ' | Input: ' + data.operator + (fotoUrl ? ' | Nota: ' + fotoUrl : ''),
+      user_remark: (data.keterangan || '') + ' | Input: ' + data.operator + (fotoUrl ? ' | Bukti: ' + fotoUrl : ''),
       accounts: [
         { account: data.akunBeban, debit_in_account_currency: nominal },
         { account: data.sumberDana, credit_in_account_currency: nominal }
       ]
     });
-    if (res.ok) {
-      erpStatus = 'DRAFT_ERPNEXT';
-      erpDoc = res.name || '';
-    } else {
-      erpStatus = 'ERROR: ' + res.error;
-    }
+    if (res.ok) { erpStatus = 'DRAFT_ERPNEXT'; erpDoc = res.name || ''; }
+    else { erpStatus = 'ERROR: ' + res.error; }
   }
-
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  ss.getSheetByName(SHEET_NAMES.EXPENSE).appendRow([
+  SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAMES.EXPENSE).appendRow([
     new Date(), data.tanggal, data.operator, data.akunBeban, data.sumberDana,
-    nominal, data.keterangan, fotoUrl, erpStatus, erpDoc
+    nominal, '[SPBU: ' + abbr + '] ' + (data.keterangan || ''), fotoUrl, erpStatus, erpDoc
   ]);
-
   return { ok: true, nominal: nominal, erpStatus: erpStatus, erpDoc: erpDoc };
 }
 
 function submitNonBbmSale(data) {
   verifyOperatorPin(data.operator, data.pin);
-
   const ctx = resolveCompanyContext(data);
   const abbr = ctx.abbr;
   const company = ctx.company;
-  const incomeMap = {
-    'NBBM-PELUMAS': '4201 - Penjualan Pelumas - ' + abbr,
-    'NBBM-LPG-BRIGHTGAS': '4202 - Penjualan LPG / Bright Gas - ' + abbr,
-    'NBBM-LPG-3KG': '4202 - Penjualan LPG / Bright Gas - ' + abbr,
-    'NBBM-LPG-5KG': '4202 - Penjualan LPG / Bright Gas - ' + abbr,
-    'NBBM-LPG-12KG': '4202 - Penjualan LPG / Bright Gas - ' + abbr
-  };
-  const hppMap = {
-    'NBBM-PELUMAS': '5201 - HPP Pelumas - ' + abbr,
-    'NBBM-LPG-BRIGHTGAS': '5202 - HPP LPG / Bright Gas - ' + abbr,
-    'NBBM-LPG-3KG': '5202 - HPP LPG / Bright Gas - ' + abbr,
-    'NBBM-LPG-5KG': '5202 - HPP LPG / Bright Gas - ' + abbr,
-    'NBBM-LPG-12KG': '5202 - HPP LPG / Bright Gas - ' + abbr
-  };
   const defaultWh = 'Gudang Non-BBM - ' + abbr;
 
   const rawItems = Array.isArray(data.items) && data.items.length > 0
     ? data.items
     : [{ itemCode: data.itemCode, qty: data.qty, harga: data.harga, warehouse: data.warehouse || defaultWh }];
-
-  const validItems = rawItems
-    .map(function (it) {
-      const qty = Number(it.qty || 0);
-      const harga = Number(it.harga || 0);
-      return {
-        itemCode: it.itemCode,
-        warehouse: it.warehouse || defaultWh,
-        qty: qty,
-        harga: harga,
-        subtotal: round2(qty * harga)
-      };
-    })
-    .filter(function (it) { return it.qty > 0; });
-
-  if (validItems.length === 0) {
-    throw new Error('Isi minimal 1 item Oli / Non-BBM dengan jumlah > 0.');
-  }
+  const validItems = rawItems.map(function (it) {
+    const qty = Number(it.qty || 0);
+    const harga = Number(it.harga || 0);
+    return { itemCode: it.itemCode, warehouse: it.warehouse || defaultWh, qty: qty, harga: harga, subtotal: round2(qty * harga) };
+  }).filter(function (it) { return it.qty > 0; });
+  if (validItems.length === 0) throw new Error('Isi minimal 1 item Pelumas/LPG dengan jumlah > 0.');
 
   let totalQty = 0;
   let totalRp = 0;
   const erpItems = validItems.map(function (it) {
     totalQty += it.qty;
     totalRp += it.subtotal;
+    const isLpg = String(it.itemCode).indexOf('LPG-') === 0;
     return {
       item_code: it.itemCode,
       qty: it.qty,
       rate: it.harga,
       warehouse: it.warehouse,
-      income_account: incomeMap[it.itemCode] || ('4201 - Penjualan Pelumas - ' + abbr),
-      expense_account: hppMap[it.itemCode] || ('5201 - HPP Pelumas - ' + abbr)
+      income_account: (isLpg ? '4202 - Penjualan LPG / Bright Gas - ' : '4201 - Penjualan Pelumas - ') + abbr,
+      expense_account: (isLpg ? '5202 - HPP LPG / Bright Gas - ' : '5201 - HPP Pelumas - ') + abbr
     };
   });
   totalRp = round2(totalRp);
-
   const tipeBayar = data.paymentType || 'tunai';
   const akunKas = data.cashAccount || ('1114 - Kas Non-BBM (Oli & LPG) - ' + abbr);
-  const fotoUrl = data.fotoBase64
-    ? savePhotoToDrive(data.fotoBase64, 'OLI_NONBBM_' + data.tanggal + '.jpg')
-    : '';
+  const fotoUrl = data.fotoBase64 ? savePhotoToDrive(data.fotoBase64, 'NONBBM_' + abbr + '_' + data.tanggal + '.jpg') : '';
 
   let erpStatus = 'QUEUED (API belum diisi)';
   let erpDoc = '';
@@ -926,7 +653,7 @@ function submitNonBbmSale(data) {
       posting_date: data.tanggal,
       set_posting_time: 1,
       update_stock: 1,
-      remarks: 'Penjualan Oli/Non-BBM (' + tipeBayar.toUpperCase() + ') | Input: ' + data.operator + (data.catatan ? ' | ' + data.catatan : '') + (fotoUrl ? ' | Foto: ' + fotoUrl : ''),
+      remarks: 'Penjualan Non-BBM (' + tipeBayar.toUpperCase() + ') | Input: ' + data.operator + (data.catatan ? ' | ' + data.catatan : '') + (fotoUrl ? ' | Foto: ' + fotoUrl : ''),
       items: erpItems
     };
     if (tipeBayar === 'tunai') {
@@ -934,28 +661,84 @@ function submitNonBbmSale(data) {
       invPayload.payments = [{ mode_of_payment: 'Cash', account: akunKas, amount: totalRp }];
     }
     const res = postToErpNext('/api/resource/Sales Invoice', invPayload);
-    if (res.ok) {
+    if (res.ok) { erpStatus = 'DRAFT_ERPNEXT'; erpDoc = res.name || ''; }
+    else { erpStatus = 'ERROR: ' + res.error; }
+  }
+
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAMES.NON_BBM);
+  validItems.forEach(function (it) {
+    sh.appendRow([new Date(), data.tanggal, data.operator, tipeBayar, it.itemCode, it.warehouse, it.qty, it.harga, it.subtotal, (tipeBayar === 'tunai' ? akunKas : 'Piutang'), fotoUrl, erpStatus, erpDoc, '[SPBU: ' + abbr + '] ' + (data.catatan || '')]);
+  });
+  return { ok: true, totalQty: totalQty, totalRp: totalRp, itemCount: validItems.length, erpStatus: erpStatus, erpDoc: erpDoc };
+}
+
+function submitFuelReceipt(data) {
+  verifyOperatorPin(data.operator, data.pin);
+  const ctx = resolveCompanyContext(data);
+  const company = ctx.company;
+  const abbr = ctx.abbr;
+  const entry = PROD_COMPANY_CATALOG[abbr];
+  const transitWh = entry.transitWarehouse || ('BBM Dalam Perjalanan - ' + abbr);
+  const tanggalDo = String(data.tanggalDo || data.tanggal || '').trim();
+  const isTransit = Boolean(data.differentDoDate && data.tanggalBongkar && data.tanggalBongkar !== tanggalDo);
+  const tanggalBongkar = isTransit ? String(data.tanggalBongkar).trim() : tanggalDo;
+  if (isTransit && tanggalBongkar < tanggalDo) {
+    throw new Error('Tanggal Bongkar / Terima Fisik harus sama atau lebih besar dari Tanggal DO/LO.');
+  }
+
+  const noDo = String(data.noDo || '').trim();
+  const itemCode = String(data.itemCode || '').trim();
+  const tangkiTujuan = String(data.tangki || '').trim();
+  const literDo = Number(data.literDo || 0);
+  const literFlow = Number(data.literFlow || literDo);
+  const susutLiter = Number((literDo - literFlow).toFixed(3));
+  const hargaBeli = round2(data.hargaBeli || 0);
+  const totalBeli = round2(literDo * hargaBeli);
+  if (!itemCode || !tangkiTujuan || literDo <= 0 || hargaBeli <= 0) {
+    throw new Error('Produk BBM, Tangki, Liter DO (>0), dan Harga Beli (>0) wajib diisi.');
+  }
+
+  const fotoUrl = data.fotoBase64 ? savePhotoToDrive(data.fotoBase64, 'DO_' + abbr + '_' + tanggalDo + '.jpg') : '';
+  let erpStatus = 'QUEUED (API belum diisi)';
+  let erpDoc = '';
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty('ERPNEXT_API_KEY') && props.getProperty('ERPNEXT_API_SECRET')) {
+    const destWh = isTransit ? transitWh : tangkiTujuan;
+    const prRes = postToErpNext('/api/resource/Purchase Receipt', {
+      company: company,
+      supplier: data.supplier || 'PT Pertamina Patra Niaga',
+      posting_date: tanggalDo,
+      set_posting_time: 1,
+      remarks: 'DO/LO: ' + noDo + (isTransit ? ' | [TRANSIT] Tgl DO: ' + tanggalDo + ', Tgl Bongkar: ' + tanggalBongkar : '') +
+        ' | Susut: ' + susutLiter + ' L | Input: ' + data.operator + (fotoUrl ? ' | Foto: ' + fotoUrl : ''),
+      items: [{ item_code: itemCode, qty: isTransit ? literDo : literFlow, rate: hargaBeli, warehouse: destWh }]
+    });
+    if (prRes.ok) {
       erpStatus = 'DRAFT_ERPNEXT';
-      erpDoc = res.name || '';
+      erpDoc = prRes.name || '';
+      if (isTransit) {
+        const seRes = postToErpNext('/api/resource/Stock Entry', {
+          company: company,
+          stock_entry_type: 'Material Transfer',
+          posting_date: tanggalBongkar,
+          set_posting_time: 1,
+          remarks: 'Transfer BBM Dalam Perjalanan -> ' + tangkiTujuan + ' dari ' + erpDoc + ' (DO: ' + noDo + ')',
+          items: [{ item_code: itemCode, qty: literFlow, s_warehouse: transitWh, t_warehouse: tangkiTujuan, basic_rate: hargaBeli }]
+        });
+        if (seRes.ok && seRes.name) erpDoc += ' | SE: ' + seRes.name;
+      }
     } else {
-      erpStatus = 'ERROR: ' + res.error;
+      erpStatus = 'ERROR: ' + prRes.error;
     }
   }
 
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const nonBbmSheet = ensureSheet(ss, SHEET_NAMES.NON_BBM, [
-    'Timestamp', 'Tanggal', 'Operator', 'Pembayaran', 'Item_Code', 'Gudang',
-    'Qty', 'Harga_Per_Unit', 'Total_Rp', 'Akun_Kas', 'Foto_URL', 'Status_ERPNext', 'ERPNext_Doc', 'Catatan'
+  SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAMES.RECEIPT).appendRow([
+    new Date(), tanggalDo, noDo, itemCode, (isTransit ? transitWh + ' -> ' + tangkiTujuan : tangkiTujuan),
+    literDo, literFlow, susutLiter, hargaBeli, totalBeli,
+    data.noPolisi || '', data.awakTangki || '', fotoUrl, erpStatus, erpDoc,
+    '[SPBU: ' + abbr + ']' + (isTransit ? ' [TRANSIT DO ' + tanggalDo + ' -> BONGKAR ' + tanggalBongkar + ']' : '') + (data.catatan ? ' ' + data.catatan : '')
   ]);
-  validItems.forEach(function (it) {
-    nonBbmSheet.appendRow([
-      new Date(), data.tanggal, data.operator, tipeBayar, it.itemCode, it.warehouse,
-      it.qty, it.harga, it.subtotal, (tipeBayar === 'tunai' ? akunKas : 'Piutang'),
-      fotoUrl, erpStatus, erpDoc, data.catatan || ''
-    ]);
-  });
-
-  return { ok: true, totalQty: totalQty, totalRp: totalRp, itemCount: validItems.length, erpStatus: erpStatus, erpDoc: erpDoc };
+  return { ok: true, isTransit: isTransit, susutLiter: susutLiter, totalBeli: totalBeli, erpStatus: erpStatus, erpDoc: erpDoc };
 }
 
 function submitNonBbmPurchase(data) {
@@ -963,43 +746,33 @@ function submitNonBbmPurchase(data) {
   const ctx = resolveCompanyContext(data);
   const abbr = ctx.abbr;
   const company = ctx.company;
-  const mode = data.nonBbmMode || 'barang_datang'; // 'barang_datang' | 'bayar' | 'invoice'
+  const mode = data.nonBbmMode || 'barang_datang';
   const supplier = String(data.supplier || 'Supplier Non-BBM').trim() || 'Supplier Non-BBM';
   const refNo = String(data.refNo || '').trim();
-  const itemCode = data.itemCode || 'NBBM-PELUMAS';
+  const itemCode = data.itemCode || 'OLI-MESRAN-SUPER-1L';
   const warehouse = 'Gudang Non-BBM - ' + abbr;
-  const fotoUrl = data.fotoBase64
-    ? savePhotoToDrive(data.fotoBase64, 'NONBBM_' + mode.toUpperCase() + '_' + data.tanggal + '.jpg')
-    : '';
+  const fotoUrl = data.fotoBase64 ? savePhotoToDrive(data.fotoBase64, 'BELI_NONBBM_' + abbr + '_' + mode.toUpperCase() + '_' + data.tanggal + '.jpg') : '';
 
   let erpStatus = 'QUEUED (API belum diisi)';
   let erpDoc = '';
   let totalRp = 0;
   let detailLabel = '';
-
   const props = PropertiesService.getScriptProperties();
   const hasApi = Boolean(props.getProperty('ERPNEXT_API_KEY') && props.getProperty('ERPNEXT_API_SECRET'));
 
   if (mode === 'barang_datang') {
-    const isLpg = String(itemCode).indexOf('NBBM-LPG') === 0;
+    const isLpg = String(itemCode).indexOf('LPG-') === 0;
     const qtyKemasan = Number(data.qtyKemasan || 0);
     const isiPerKemasan = isLpg ? 1 : Math.max(1, Number(data.isiPerKemasan || 1));
     const qtyUnit = Number((qtyKemasan * isiPerKemasan).toFixed(2));
     const hargaPerUnit = round2(data.hargaPerUnit || 0);
     totalRp = round2(qtyUnit * hargaPerUnit);
-    if (qtyUnit <= 0) throw new Error('Jumlah barang datang harus lebih dari 0.');
-    detailLabel = isLpg
-      ? (itemCode + ' ' + qtyUnit + ' Botol')
-      : (itemCode + ' ' + qtyKemasan + ' DOS (' + qtyUnit + ' Botol/Unit)');
-
+    if (qtyUnit <= 0) throw new Error('Jumlah barang datang harus > 0.');
+    detailLabel = isLpg ? (itemCode + ' ' + qtyUnit + ' Botol') : (itemCode + ' ' + qtyKemasan + ' DOS (' + qtyUnit + ' Unit)');
     if (hasApi) {
       const res = postToErpNext('/api/resource/Purchase Receipt', {
-        company: company,
-        supplier: supplier,
-        posting_date: data.tanggal,
-        set_posting_time: 1,
-        remarks: '[NON-BBM] Surat Jalan: ' + refNo + ' | ' + detailLabel +
-          (data.catatan ? ' | ' + data.catatan : '') + (fotoUrl ? ' | Foto: ' + fotoUrl : ''),
+        company: company, supplier: supplier, posting_date: data.tanggal, set_posting_time: 1,
+        remarks: '[NON-BBM] SJ: ' + refNo + ' | ' + detailLabel + (fotoUrl ? ' | Foto: ' + fotoUrl : ''),
         items: [{ item_code: itemCode, qty: qtyUnit, rate: hargaPerUnit, warehouse: warehouse }]
       });
       if (res.ok) { erpStatus = 'DRAFT_ERPNEXT'; erpDoc = res.name || ''; }
@@ -1007,25 +780,16 @@ function submitNonBbmPurchase(data) {
     }
   } else if (mode === 'bayar') {
     totalRp = round2(data.nominal || 0);
-    if (totalRp <= 0) throw new Error('Nominal pembayaran harus lebih dari 0.');
-    const sumberDana = data.bankAccount || ('1121 - Bank Operasional 1 - ' + abbr);
-    detailLabel = 'Bayar Supplier ' + supplier + ' dari ' + sumberDana;
-
+    if (totalRp <= 0) throw new Error('Nominal pembayaran harus > 0.');
+    const bankAcc = data.bankAccount || (PROD_COMPANY_CATALOG[abbr].banks[0].name);
+    detailLabel = 'Bayar ' + supplier + ' dari ' + bankAcc;
     if (hasApi) {
       const res = postToErpNext('/api/resource/Payment Entry', {
-        company: company,
-        payment_type: 'Pay',
-        party_type: 'Supplier',
-        party: supplier,
-        posting_date: data.tanggal,
-        paid_from: sumberDana,
-        paid_to: '2112 - Hutang Usaha - Supplier Non-BBM - ' + abbr,
-        paid_amount: totalRp,
-        received_amount: totalRp,
-        reference_no: refNo || ('BYR-NBBM-' + data.tanggal),
-        reference_date: data.tanggal,
-        remarks: '[NON-BBM] Pembayaran Non-Tunai/Transfer ke ' + supplier +
-          (data.catatan ? ' | ' + data.catatan : '') + (fotoUrl ? ' | Foto: ' + fotoUrl : '')
+        company: company, payment_type: 'Pay', party_type: 'Supplier', party: supplier, posting_date: data.tanggal,
+        paid_from: bankAcc, paid_to: '2112 - Hutang Usaha - Supplier Non-BBM - ' + abbr,
+        paid_amount: totalRp, received_amount: totalRp,
+        reference_no: refNo || ('BYR-NBBM-' + data.tanggal), reference_date: data.tanggal,
+        remarks: '[NON-BBM] Bayar ' + supplier + (fotoUrl ? ' | Foto: ' + fotoUrl : '')
       });
       if (res.ok) { erpStatus = 'DRAFT_ERPNEXT'; erpDoc = res.name || ''; }
       else { erpStatus = 'ERROR: ' + res.error; }
@@ -1033,58 +797,135 @@ function submitNonBbmPurchase(data) {
   } else if (mode === 'invoice') {
     const qtyUnit = Number(data.qtyUnit || 1);
     totalRp = round2(data.nominal || 0);
-    if (totalRp <= 0 || qtyUnit <= 0) throw new Error('Nominal Invoice/Faktur dan Qty harus > 0.');
-    const rate = round2(totalRp / qtyUnit);
+    if (totalRp <= 0 || qtyUnit <= 0) throw new Error('Nominal Invoice dan Qty harus > 0.');
     detailLabel = 'Invoice Final Non-PKP ' + itemCode + ' (' + qtyUnit + ' Unit)';
-
     if (hasApi) {
       const res = postToErpNext('/api/resource/Purchase Invoice', {
-        company: company,
-        supplier: supplier,
-        posting_date: data.tanggal,
-        set_posting_time: 1,
-        update_stock: 0,
-        bill_no: refNo,
-        bill_date: data.tanggal,
-        remarks: '[NON-BBM NON-PKP] Invoice/Faktur Final (PPN melekat ke HPP) | Ref: ' + refNo +
-          (data.catatan ? ' | ' + data.catatan : '') + (fotoUrl ? ' | Foto: ' + fotoUrl : ''),
-        items: [{ item_code: itemCode, qty: qtyUnit, rate: rate, warehouse: warehouse }]
+        company: company, supplier: supplier, posting_date: data.tanggal, set_posting_time: 1, update_stock: 0,
+        bill_no: refNo, bill_date: data.tanggal,
+        remarks: '[NON-BBM NON-PKP] Invoice Final (PPN melekat ke HPP) | Ref: ' + refNo,
+        items: [{ item_code: itemCode, qty: qtyUnit, rate: round2(totalRp / qtyUnit), warehouse: warehouse }]
       });
       if (res.ok) { erpStatus = 'DRAFT_ERPNEXT'; erpDoc = res.name || ''; }
       else { erpStatus = 'ERROR: ' + res.error; }
     }
   }
 
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  ss.getSheetByName(SHEET_NAMES.RECEIPT).appendRow([
+  SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAMES.RECEIPT).appendRow([
     new Date(), data.tanggal, refNo || ('NBBM-' + mode.toUpperCase()), itemCode, 'GUDANG NON-BBM (' + mode.toUpperCase() + ')',
-    0, 0, 0, 0, totalRp,
-    '', supplier, fotoUrl, erpStatus, erpDoc, '[SPBU: ' + abbr + '] ' + detailLabel + (data.catatan ? ' | ' + data.catatan : '')
+    0, 0, 0, 0, totalRp, '', supplier, fotoUrl, erpStatus, erpDoc, '[SPBU: ' + abbr + '] ' + detailLabel
   ]);
-
   return { ok: true, totalBeli: totalRp, totalPph: 0, mode: mode, erpStatus: erpStatus, erpDoc: erpDoc };
 }
 
-function getOperatorRole(operatorName) {
+/* ==================== ALUR HARGA (ADMIN AWAL + BENDAHARA PENDING -> SUPERVISOR) ==================== */
+
+function setInitialPriceByAdmin(data) {
+  requireAdminAuth(data);
+  const spbu = String(data.companyAbbr || 'ALL').toUpperCase();
+  const itemCode = String(data.itemCode || '').trim();
+  const buyPrice = round2(data.buyPrice || 0);
+  const sellPrice = round2(data.sellPrice || 0);
+  const effDate = normReportDate(data.effectiveDate || '2027-01-01');
+  if (!itemCode || sellPrice <= 0) throw new Error('Item Code dan Harga Jual (> 0) wajib diisi.');
+
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const opSheet = ss.getSheetByName(SHEET_NAMES.OPERATOR);
-  if (!opSheet || opSheet.getLastRow() <= 1) return '';
-  const rows = opSheet.getRange(2, 1, opSheet.getLastRow() - 1, 4).getValues();
-  for (let i = 0; i < rows.length; i++) {
-    if (String(rows[i][0]) === String(operatorName)) {
-      return String(rows[i][2] || '');
+  const sh = ensureSheet(ss, SHEET_NAMES.PRICES, ['SPBU', 'Item_Code', 'Harga_Beli', 'Harga_Jual', 'Tanggal_Efektif', 'Diupdate_Oleh']);
+  upsertPriceRow(sh, spbu, itemCode, buyPrice, sellPrice, effDate, data.operator);
+  return { ok: true, spbu: spbu, itemCode: itemCode, buyPrice: buyPrice, sellPrice: sellPrice, effectiveDate: effDate };
+}
+
+function upsertPriceRow(sh, spbu, itemCode, buyPrice, sellPrice, effDate, actor) {
+  if (sh.getLastRow() > 1) {
+    const vals = sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues();
+    for (let i = 0; i < vals.length; i++) {
+      if (String(vals[i][0]).toUpperCase() === spbu && String(vals[i][1]) === itemCode) {
+        sh.getRange(i + 2, 3, 1, 4).setValues([[buyPrice, sellPrice, effDate, actor]]);
+        return;
+      }
     }
   }
-  return '';
+  sh.appendRow([spbu, itemCode, buyPrice, sellPrice, effDate, actor]);
 }
+
+function proposePriceChange(data) {
+  verifyOperatorPin(data.operator, data.pin);
+  const ctx = resolveCompanyContext(data);
+  const spbu = ctx.abbr;
+  const itemCode = String(data.itemCode || '').trim();
+  const hargaBaru = round2(data.hargaBaru || 0);
+  const effDate = normReportDate(data.effectiveDate || '');
+  if (!itemCode || hargaBaru <= 0 || !effDate) throw new Error('Item, Harga Baru, dan Tanggal Efektif wajib diisi.');
+
+  const cur = getProdPriceMap(spbu)[itemCode] || { price: 0 };
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ensureSheet(ss, SHEET_NAMES.PRICE_REQ, [
+    'ID', 'Tanggal_Pengajuan', 'SPBU', 'Item_Code', 'Harga_Lama', 'Harga_Baru', 'Tanggal_Efektif',
+    'Diajukan_Oleh', 'Status', 'Diverifikasi_Oleh', 'Tanggal_Verifikasi', 'Catatan'
+  ]);
+  const reqId = 'HRG-' + Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyyMMdd-HHmmss');
+  sh.appendRow([reqId, new Date(), spbu, itemCode, cur.price, hargaBaru, effDate, data.operator, 'PENDING', '', '', data.catatan || '']);
+  return { ok: true, id: reqId, status: 'PENDING', spbu: spbu, itemCode: itemCode, hargaLama: cur.price, hargaBaru: hargaBaru, effectiveDate: effDate };
+}
+
+function getPendingPriceChanges(data) {
+  requirePrivilegedAuth(data);
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName(SHEET_NAMES.PRICE_REQ);
+  if (!sh || sh.getLastRow() <= 1) return { ok: true, rows: [] };
+  const rows = sh.getRange(2, 1, sh.getLastRow() - 1, 12).getValues();
+  const out = [];
+  rows.forEach(function (r, idx) {
+    if (String(r[8]).toUpperCase() === 'PENDING') {
+      out.push({
+        rowIndex: idx + 2, id: String(r[0]), spbu: String(r[2]), itemCode: String(r[3]),
+        hargaLama: round2(r[4]), hargaBaru: round2(r[5]), effectiveDate: normReportDate(r[6]),
+        diajukanOleh: String(r[7]), status: 'PENDING', catatan: String(r[11] || '')
+      });
+    }
+  });
+  return { ok: true, rows: out };
+}
+
+function verifyPriceChange(data) {
+  requirePrivilegedAuth(data);
+  const id = String(data.id || '').trim();
+  const decision = String(data.decision || '').toUpperCase(); // 'APPROVED' | 'REJECTED'
+  if (decision !== 'APPROVED' && decision !== 'REJECTED') throw new Error('Keputusan harus APPROVED atau REJECTED.');
+
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName(SHEET_NAMES.PRICE_REQ);
+  if (!sh || sh.getLastRow() <= 1) throw new Error('Tidak ada usulan harga.');
+  const rows = sh.getRange(2, 1, sh.getLastRow() - 1, 12).getValues();
+  for (let i = 0; i < rows.length; i++) {
+    if (String(rows[i][0]) === id && String(rows[i][8]).toUpperCase() === 'PENDING') {
+      sh.getRange(i + 2, 9, 1, 4).setValues([[decision, data.operator, new Date(), data.catatan || '']]);
+      if (decision === 'APPROVED') {
+        const spbu = String(rows[i][2]).toUpperCase();
+        const itemCode = String(rows[i][3]);
+        const newSell = round2(rows[i][5]);
+        const effDate = normReportDate(rows[i][6]);
+        const priceSh = ensureSheet(ss, SHEET_NAMES.PRICES, ['SPBU', 'Item_Code', 'Harga_Beli', 'Harga_Jual', 'Tanggal_Efektif', 'Diupdate_Oleh']);
+        const existingBuy = (getProdPriceMap(spbu)[itemCode] || { buyPrice: 0 }).buyPrice || 0;
+        upsertPriceRow(priceSh, spbu, itemCode, existingBuy, newSell, effDate, data.operator);
+      }
+      return { ok: true, id: id, status: decision };
+    }
+  }
+  throw new Error('Usulan harga tidak ditemukan atau sudah diproses.');
+}
+
+/* ==================== LAPORAN & REKAP HARIAN SIAP ENTRY MYOB (TAB 8) ==================== */
 
 function normReportDate(val) {
   if (!val) return '';
-  if (val instanceof Date) {
-    return Utilities.formatDate(val, Session.getScriptTimeZone(), 'yyyy-MM-dd');
-  }
+  if (val instanceof Date) return Utilities.formatDate(val, 'Asia/Jakarta', 'yyyy-MM-dd');
   const s = String(val).trim();
   if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+  if (/^\d{2}\/\d{2}\/\d{4}$/.test(s)) {
+    const p = s.split('/');
+    return p[2] + '-' + p[1] + '-' + p[0];
+  }
   return s;
 }
 
@@ -1093,7 +934,6 @@ function matchesCompanyAbbr(text, targetAbbr) {
   const s = String(text || '');
   if (s.indexOf('[SPBU: ' + targetAbbr + ']') >= 0) return true;
   if (s.slice(-(' - ' + targetAbbr).length) === (' - ' + targetAbbr)) return true;
-  if (targetAbbr === 'DEMO' && s.indexOf(' - MLG') < 0 && s.indexOf(' - RNG') < 0 && s.indexOf('[SPBU:') < 0) return true;
   return false;
 }
 
@@ -1105,399 +945,143 @@ function getEntryReport(data) {
   const targetAbbr = lockedAbbr || (data.companyAbbr || 'ALL');
   const startDate = normReportDate(data.startDate || '2000-01-01');
   const endDate = normReportDate(data.endDate || '2099-12-31');
-  const txType = data.txType || 'all';
-
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const rowsOut = [];
-  const summary = { shiftRp: 0, shiftLiter: 0, nonBbmRp: 0, receiptRp: 0, pphRp: 0, transferRp: 0, expenseRp: 0 };
+  const summary = { shiftRp: 0, shiftLiter: 0, nonBbmRp: 0, receiptRp: 0, transferRp: 0, expenseRp: 0 };
 
-  function inRange(d) {
-    return d && d >= startDate && d <= endDate;
+  function inRange(d) { return d && d >= startDate && d <= endDate; }
+
+  const shRec = ss.getSheetByName(SHEET_NAMES.RECEIPT);
+  if (shRec && shRec.getLastRow() > 1) {
+    shRec.getRange(2, 1, shRec.getLastRow() - 1, 16).getValues().forEach(function (r) {
+      const tgl = normReportDate(r[1]);
+      if (!inRange(tgl) || !matchesCompanyAbbr(r[4] + ' ' + r[15], targetAbbr)) return;
+      summary.receiptRp = round2(summary.receiptRp + round2(r[9]));
+      rowsOut.push({ tanggal: tgl, jenis: 'Pembelian (BBM & Non-BBM)', spbu: targetAbbr, detail: r[3] + ' -> ' + r[4] + (r[2] ? ' (DO: ' + r[2] + ')' : ''), nominal: round2(r[9]), status: String(r[13] || ''), doc: String(r[14] || ''), catatan: String(r[15] || '') });
+    });
+  }
+  const shShift = ss.getSheetByName(SHEET_NAMES.SHIFT);
+  if (shShift && shShift.getLastRow() > 1) {
+    shShift.getRange(2, 1, shShift.getLastRow() - 1, 19).getValues().forEach(function (r) {
+      const tgl = normReportDate(r[1]);
+      if (!inRange(tgl) || !matchesCompanyAbbr(r[6] + ' ' + r[18], targetAbbr)) return;
+      if (!isPrivileged && r[3] && r[3] !== data.operator) return;
+      summary.shiftLiter += Number(r[9] || 0);
+      summary.shiftRp = round2(summary.shiftRp + round2(r[11]));
+      rowsOut.push({ tanggal: tgl, jenis: 'Penjualan BBM', spbu: targetAbbr, detail: r[5] + ' (' + r[9] + ' L, ' + r[6] + ')', nominal: round2(r[11]), status: String(r[16] || ''), doc: String(r[17] || ''), catatan: String(r[18] || '') });
+    });
+  }
+  const shNbbm = ss.getSheetByName(SHEET_NAMES.NON_BBM);
+  if (shNbbm && shNbbm.getLastRow() > 1) {
+    shNbbm.getRange(2, 1, shNbbm.getLastRow() - 1, 14).getValues().forEach(function (r) {
+      const tgl = normReportDate(r[1]);
+      if (!inRange(tgl) || !matchesCompanyAbbr(r[5] + ' ' + r[13], targetAbbr)) return;
+      if (!isPrivileged && r[2] && r[2] !== data.operator) return;
+      summary.nonBbmRp = round2(summary.nonBbmRp + round2(r[8]));
+      rowsOut.push({ tanggal: tgl, jenis: 'Penjualan Non-BBM', spbu: targetAbbr, detail: r[4] + ' (' + r[6] + ' Unit)', nominal: round2(r[8]), status: String(r[11] || ''), doc: String(r[12] || ''), catatan: String(r[13] || '') });
+    });
+  }
+  const shTrf = ss.getSheetByName(SHEET_NAMES.TRANSFER);
+  if (shTrf && shTrf.getLastRow() > 1) {
+    shTrf.getRange(2, 1, shTrf.getLastRow() - 1, 10).getValues().forEach(function (r) {
+      const tgl = normReportDate(r[1]);
+      if (!inRange(tgl) || !matchesCompanyAbbr(r[3] + ' ' + r[6], targetAbbr)) return;
+      summary.transferRp = round2(summary.transferRp + round2(r[5]));
+      rowsOut.push({ tanggal: tgl, jenis: 'Mutasi Kas/Bank', spbu: targetAbbr, detail: r[3] + ' -> ' + r[4], nominal: round2(r[5]), status: String(r[8] || ''), doc: String(r[9] || ''), catatan: String(r[6] || '') });
+    });
+  }
+  const shExp = ss.getSheetByName(SHEET_NAMES.EXPENSE);
+  if (shExp && shExp.getLastRow() > 1) {
+    shExp.getRange(2, 1, shExp.getLastRow() - 1, 10).getValues().forEach(function (r) {
+      const tgl = normReportDate(r[1]);
+      if (!inRange(tgl) || !matchesCompanyAbbr(r[3] + ' ' + r[6], targetAbbr)) return;
+      summary.expenseRp = round2(summary.expenseRp + round2(r[5]));
+      rowsOut.push({ tanggal: tgl, jenis: 'Biaya & Kas', spbu: targetAbbr, detail: r[3] + ' (' + r[4] + ')', nominal: round2(r[5]), status: String(r[8] || ''), doc: String(r[9] || ''), catatan: String(r[6] || '') });
+    });
   }
 
-  if (txType === 'all' || txType === 'shift') {
-    const sh = ss.getSheetByName(SHEET_NAMES.SHIFT);
-    if (sh && sh.getLastRow() > 1) {
-      const vals = sh.getRange(2, 1, sh.getLastRow() - 1, 19).getValues();
-      vals.forEach(function (r) {
-        const tgl = normReportDate(r[1]);
-        const op = String(r[3] || '');
-        if (!inRange(tgl)) return;
-        if (!matchesCompanyAbbr(r[6], targetAbbr)) return;
-        if (!isPrivileged && op && op !== data.operator) return;
-        const liter = Number(r[9] || 0);
-        const rp = round2(r[11] || 0);
-        summary.shiftLiter += liter;
-        summary.shiftRp = round2(summary.shiftRp + rp);
-        rowsOut.push({
-          tanggal: tgl, jenis: 'Penjualan BBM', operator: op,
-          detail: r[5] + ' (' + liter + ' L, ' + r[6] + ')',
-          nominal: rp, status: String(r[16] || ''), doc: String(r[17] || ''), catatan: String(r[18] || '')
-        });
-      });
-    }
-  }
-
-  if (txType === 'all' || txType === 'non_bbm') {
-    const sh = ss.getSheetByName(SHEET_NAMES.NON_BBM);
-    if (sh && sh.getLastRow() > 1) {
-      const vals = sh.getRange(2, 1, sh.getLastRow() - 1, 14).getValues();
-      vals.forEach(function (r) {
-        const tgl = normReportDate(r[1]);
-        const op = String(r[2] || '');
-        if (!inRange(tgl)) return;
-        if (!matchesCompanyAbbr(r[5], targetAbbr)) return;
-        if (!isPrivileged && op && op !== data.operator) return;
-        const rp = round2(r[8] || 0);
-        summary.nonBbmRp = round2(summary.nonBbmRp + rp);
-        rowsOut.push({
-          tanggal: tgl, jenis: 'Penjualan Oli/Non-BBM', operator: op,
-          detail: r[4] + ' (' + r[6] + ' Unit, ' + r[3] + ')',
-          nominal: rp, status: String(r[11] || ''), doc: String(r[12] || ''), catatan: String(r[13] || '')
-        });
-      });
-    }
-  }
-
-  if (txType === 'all' || txType === 'receipt') {
-    const sh = ss.getSheetByName(SHEET_NAMES.RECEIPT);
-    if (sh && sh.getLastRow() > 1) {
-      const vals = sh.getRange(2, 1, sh.getLastRow() - 1, 16).getValues();
-      vals.forEach(function (r) {
-        const tgl = normReportDate(r[1]);
-        if (!inRange(tgl)) return;
-        const cat = String(r[15] || '');
-        if (!matchesCompanyAbbr(r[4] + ' ' + cat, targetAbbr)) return;
-        const rp = round2(r[9] || 0);
-        const pphMatch = cat.match(/PPh 22:\s*Rp\s*([0-9.]+)/i);
-        const pphVal = pphMatch ? round2(pphMatch[1]) : 0;
-        summary.receiptRp = round2(summary.receiptRp + rp);
-        summary.pphRp = round2(summary.pphRp + pphVal);
-        rowsOut.push({
-          tanggal: tgl, jenis: 'Pembelian / SO', operator: '-',
-          detail: r[2] + ' | ' + r[3] + ' (' + r[6] + ' L)',
-          nominal: rp, status: String(r[13] || ''), doc: String(r[14] || ''), catatan: cat
-        });
-      });
-    }
-  }
-
-  if (txType === 'all' || txType === 'transfer') {
-    const sh = ss.getSheetByName(SHEET_NAMES.TRANSFER);
-    if (sh && sh.getLastRow() > 1) {
-      const vals = sh.getRange(2, 1, sh.getLastRow() - 1, 10).getValues();
-      vals.forEach(function (r) {
-        const tgl = normReportDate(r[1]);
-        const op = String(r[2] || '');
-        if (!inRange(tgl)) return;
-        if (!matchesCompanyAbbr(r[3], targetAbbr)) return;
-        if (!isPrivileged && op && op !== data.operator) return;
-        const rp = round2(r[5] || 0);
-        summary.transferRp = round2(summary.transferRp + rp);
-        rowsOut.push({
-          tanggal: tgl, jenis: 'Mutasi Kas & Bank', operator: op,
-          detail: r[3] + ' -> ' + r[4],
-          nominal: rp, status: String(r[8] || ''), doc: String(r[9] || ''), catatan: String(r[6] || '')
-        });
-      });
-    }
-  }
-
-  if (txType === 'all' || txType === 'expense') {
-    const sh = ss.getSheetByName(SHEET_NAMES.EXPENSE);
-    if (sh && sh.getLastRow() > 1) {
-      const vals = sh.getRange(2, 1, sh.getLastRow() - 1, 10).getValues();
-      vals.forEach(function (r) {
-        const tgl = normReportDate(r[1]);
-        const op = String(r[2] || '');
-        if (!inRange(tgl)) return;
-        if (!matchesCompanyAbbr(r[3], targetAbbr)) return;
-        if (!isPrivileged && op && op !== data.operator) return;
-        const rp = round2(r[5] || 0);
-        summary.expenseRp = round2(summary.expenseRp + rp);
-        rowsOut.push({
-          tanggal: tgl, jenis: 'Biaya & Kas', operator: op,
-          detail: r[3] + ' (' + r[4] + ')',
-          nominal: rp, status: String(r[8] || ''), doc: String(r[9] || ''), catatan: String(r[6] || '')
-        });
-      });
-    }
-  }
-
-  rowsOut.sort(function (a, b) { return b.tanggal.localeCompare(a.tanggal); });
-  summary.shiftLiter = Number(summary.shiftLiter.toFixed(3));
-
-  return {
-    ok: true,
-    role: role || 'Operator',
-    isPrivileged: isPrivileged,
-    companyAbbr: targetAbbr,
-    startDate: startDate,
-    endDate: endDate,
-    totalRows: rowsOut.length,
-    summary: summary,
-    rows: rowsOut.slice(0, 500)
+  const orderMap = {
+    'Pembelian (BBM & Non-BBM)': 1,
+    'Penjualan BBM': 2,
+    'Penjualan Non-BBM': 3,
+    'Mutasi Kas/Bank': 4,
+    'Biaya & Kas': 5
   };
+  rowsOut.sort(function (a, b) {
+    if (b.tanggal !== a.tanggal) return b.tanggal.localeCompare(a.tanggal);
+    return (orderMap[a.jenis] || 9) - (orderMap[b.jenis] || 9);
+  });
+  return { ok: true, myobRekapEnabled: PROD_FLAGS.ENABLE_MYOB_REKAP, isPrivileged: isPrivileged, companyAbbr: targetAbbr, startDate: startDate, endDate: endDate, totalRows: rowsOut.length, summary: summary, rows: rowsOut.slice(0, 500) };
 }
 
-function requireAdminAuth(data) {
-  verifyOperatorPin(data.operator, data.pin);
-  const role = getOperatorRole(data.operator);
-  if (role.toLowerCase() !== 'admin') {
-    throw new Error('Akses ditolak: hanya Admin yang memiliki otoritas melihat dan mengubah PIN.');
-  }
+function getMyobDailyRekap(data) {
+  const rep = getEntryReport(data);
+  if (!rep.myobRekapEnabled) throw new Error('Fitur Rekap Harian MYOB sedang dinonaktifkan.');
+  return rep;
 }
+
+/* ==================== ADMIN PIN & POSTING DRAFT ERPNEXT ==================== */
 
 function getOperatorPinsForAdmin(data) {
   requireAdminAuth(data);
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const opSheet = ensureMultiSpbuOperators(ss);
-  const rows = opSheet.getLastRow() > 1
-    ? opSheet.getRange(2, 1, opSheet.getLastRow() - 1, 4).getValues()
-    : [];
-  const operators = rows
-    .filter(function (r) { return Boolean(r[0]); })
-    .map(function (r, idx) {
-      return {
-        rowNum: idx + 2,
-        name: String(r[0]),
-        pin: String(r[1] || ''),
-        role: String(r[2] || ''),
-        active: String(r[3] || 'YA')
-      };
-    });
-  return { ok: true, operators: operators };
+  const sh = ss.getSheetByName(SHEET_NAMES.OPERATOR);
+  const rows = sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues();
+  return {
+    ok: true,
+    operators: rows.map(function (r) {
+      return { name: String(r[0]), pin: String(r[1]), role: String(r[2]), lockedAbbr: String(r[3]), aktif: String(r[4]) };
+    })
+  };
 }
 
 function updateOperatorPinByAdmin(data) {
   requireAdminAuth(data);
-  const targetName = String(data.targetOperator || '').trim();
   const newPin = String(data.newPin || '').trim();
-  const newActive = data.active ? String(data.active).toUpperCase() : '';
-  if (!targetName) {
-    throw new Error('Nama petugas wajib dipilih.');
-  }
-  if (!/^\d{4,8}$/.test(newPin)) {
-    throw new Error('PIN baru harus berupa 4–8 digit angka.');
-  }
-
+  if (!/^\d{6}$/.test(newPin)) throw new Error('PIN produksi wajib 6 digit angka.');
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const opSheet = ensureMultiSpbuOperators(ss);
-  const lastRow = opSheet.getLastRow();
-  if (lastRow <= 1) {
-    throw new Error('Data Master_Operator kosong.');
-  }
-  const names = opSheet.getRange(2, 1, lastRow - 1, 1).getValues();
-  for (let i = 0; i < names.length; i++) {
-    if (String(names[i][0]) === targetName) {
-      const rowIdx = i + 2;
-      const pinCell = opSheet.getRange(rowIdx, 2);
-      pinCell.setNumberFormat('@');
-      pinCell.setValue(newPin);
-      if (newActive === 'YA' || newActive === 'TIDAK') {
-        opSheet.getRange(rowIdx, 4).setValue(newActive);
-      }
-      return { ok: true, targetOperator: targetName, newPin: newPin };
+  const sh = ss.getSheetByName(SHEET_NAMES.OPERATOR);
+  const rows = sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues();
+  for (let i = 0; i < rows.length; i++) {
+    if (String(rows[i][0]) === String(data.targetOperator)) {
+      sh.getRange(i + 2, 2).setValue(newPin);
+      return { ok: true, targetOperator: data.targetOperator };
     }
   }
-  throw new Error('Petugas "' + targetName + '" tidak ditemukan di Master_Operator.');
-}
-
-function requirePrivilegedAuth(data) {
-  verifyOperatorPin(data.operator, data.pin);
-  const role = getOperatorRole(data.operator).toLowerCase();
-  if (role !== 'admin' && role !== 'supervisor') {
-    throw new Error('Akses ditolak: hanya Supervisor atau Admin yang berhak melakukan aksi ini.');
-  }
-  return role;
-}
-
-function getOpenPurchaseSOs(data) {
-  verifyOperatorPin(data.operator, data.pin);
-  const ctx = resolveCompanyContext(data);
-  const company = ctx.company;
-
-  const peFilters = JSON.stringify([
-    ['company', '=', company],
-    ['payment_type', '=', 'Pay'],
-    ['party', '=', 'PT Pertamina Patra Niaga'],
-    ['docstatus', '!=', 2]
-  ]);
-  const peFields = JSON.stringify(['name', 'posting_date', 'reference_no', 'paid_amount', 'remarks', 'docstatus']);
-  const peUrl = '/api/resource/Payment Entry?fields=' + encodeURIComponent(peFields) +
-    '&filters=' + encodeURIComponent(peFilters) + '&order_by=' + encodeURIComponent('posting_date desc') + '&limit_page_length=30';
-  const peRes = erpRequest('get', peUrl, null);
-  if (!peRes.ok) {
-    return { ok: false, error: peRes.error, items: [] };
-  }
-
-  const prFilters = JSON.stringify([['company', '=', company], ['docstatus', '!=', 2]]);
-  const prFields = JSON.stringify(['name', 'remarks']);
-  const prUrl = '/api/resource/Purchase Receipt?fields=' + encodeURIComponent(prFields) +
-    '&filters=' + encodeURIComponent(prFilters) + '&limit_page_length=60';
-  const prRes = erpRequest('get', prUrl, null);
-  const prRemarksList = (prRes.ok && Array.isArray(prRes.data)) ? prRes.data.map(function (p) { return String(p.remarks || ''); }) : [];
-
-  const list = (peRes.data || []).map(function (pe) {
-    const rawSo = String(pe.reference_no || '').replace(/^SO[-\s]*/i, '').trim() || pe.name;
-    const matchedPrCount = prRemarksList.filter(function (rm) { return rm.indexOf(rawSo) >= 0; }).length;
-    return {
-      peName: pe.name,
-      noSo: rawSo,
-      tanggal: pe.posting_date,
-      paidAmount: Number(pe.paid_amount || 0),
-      remarks: String(pe.remarks || ''),
-      bongkarCount: matchedPrCount,
-      docstatus: pe.docstatus
-    };
-  });
-
-  return { ok: true, items: list };
+  throw new Error('Operator tidak ditemukan.');
 }
 
 function getDraftDocuments(data) {
   requirePrivilegedAuth(data);
-  const ctx = resolveCompanyContext(data);
-  const company = ctx.company;
+  const targetAbbr = data.companyAbbr || 'DEMO';
+  const entry = PROD_COMPANY_CATALOG[targetAbbr];
+  if (!entry) throw new Error('SPBU tidak valid.');
   const doctypes = ['Sales Invoice', 'Purchase Receipt', 'Payment Entry', 'Journal Entry'];
-  const allDocs = [];
-
+  const drafts = [];
   doctypes.forEach(function (dt) {
-    const filters = JSON.stringify([['company', '=', company], ['docstatus', '=', 0]]);
-    const fields = dt === 'Sales Invoice' ? ['name', 'posting_date', 'customer', 'grand_total', 'remarks']
-      : dt === 'Purchase Receipt' ? ['name', 'posting_date', 'supplier', 'grand_total', 'remarks']
-      : dt === 'Payment Entry' ? ['name', 'posting_date', 'party', 'paid_amount', 'reference_no', 'remarks']
-      : ['name', 'posting_date', 'voucher_type', 'total_debit', 'user_remark'];
-    const url = '/api/resource/' + encodeURIComponent(dt) +
-      '?fields=' + encodeURIComponent(JSON.stringify(fields)) +
-      '&filters=' + encodeURIComponent(filters) +
-      '&order_by=' + encodeURIComponent('posting_date asc') + '&limit_page_length=100';
-    const res = erpRequest('get', url, null);
+    const q = '?filters=' + encodeURIComponent(JSON.stringify([['company', '=', entry.company], ['docstatus', '=', 0]])) +
+      '&fields=' + encodeURIComponent(JSON.stringify(['name', 'posting_date', 'modified'])) + '&limit_page_length=100';
+    const res = erpRequest('get', '/api/resource/' + encodeURIComponent(dt) + q);
     if (res.ok && Array.isArray(res.data)) {
-      res.data.forEach(function (d) {
-        allDocs.push({
-          doctype: dt,
-          name: d.name,
-          postingDate: d.posting_date,
-          party: d.customer || d.supplier || d.party || d.voucher_type || '-',
-          amount: Number(d.grand_total || d.paid_amount || d.total_debit || 0),
-          remark: String(d.remarks || d.user_remark || d.reference_no || '')
-        });
-      });
+      res.data.forEach(function (d) { drafts.push({ doctype: dt, name: d.name, posting_date: d.posting_date }); });
     }
   });
-
-  allDocs.sort(function (a, b) { return a.postingDate.localeCompare(b.postingDate); });
-  return { ok: true, company: company, count: allDocs.length, docs: allDocs };
-}
-
-function autoSettlePurchaseReceiptSO(prName) {
-  const prRes = erpRequest('get', '/api/resource/Purchase Receipt/' + encodeURIComponent(prName), null);
-  if (!prRes.ok || !prRes.data) return { settled: false, reason: 'PR tidak ditemukan' };
-  const pr = prRes.data;
-  if (pr.supplier !== 'PT Pertamina Patra Niaga' || !Array.isArray(pr.items) || pr.items.length === 0) {
-    return { settled: false, reason: 'Bukan PR BBM Pertamina' };
-  }
-
-  const m = String(pr.remarks || '').match(/SO[:\s-]*([A-Za-z0-9]+)/i);
-  const noSo = m ? m[1] : '';
-  let advances = [];
-
-  if (noSo) {
-    const peFilters = JSON.stringify([
-      ['company', '=', pr.company],
-      ['payment_type', '=', 'Pay'],
-      ['party', '=', 'PT Pertamina Patra Niaga'],
-      ['docstatus', '=', 1],
-      ['unallocated_amount', '>', 0]
-    ]);
-    const peFields = JSON.stringify(['name', 'reference_no', 'remarks', 'unallocated_amount']);
-    const peUrl = '/api/resource/Payment Entry?fields=' + encodeURIComponent(peFields) +
-      '&filters=' + encodeURIComponent(peFilters) + '&order_by=' + encodeURIComponent('posting_date asc') + '&limit_page_length=30';
-    const peRes = erpRequest('get', peUrl, null);
-    if (peRes.ok && Array.isArray(peRes.data)) {
-      const matchedPe = peRes.data.find(function (pe) {
-        return String(pe.reference_no || '').indexOf(noSo) >= 0 || String(pe.remarks || '').indexOf(noSo) >= 0;
-      });
-      if (matchedPe) {
-        const unalloc = round2(matchedPe.unallocated_amount || 0);
-        const targetAmt = round2(pr.grand_total || 0);
-        const allocAmt = Math.min(unalloc, targetAmt);
-        if (allocAmt > 0) {
-          advances.push({
-            reference_type: 'Payment Entry',
-            reference_name: matchedPe.name,
-            advance_amount: unalloc,
-            allocated_amount: allocAmt
-          });
-        }
-      }
-    }
-  }
-
-  if (advances.length === 0) {
-    return { settled: false, reason: 'Tidak ada Uang Muka SO yang siap dipotong' };
-  }
-
-  const invPayload = {
-    company: pr.company,
-    supplier: pr.supplier,
-    posting_date: pr.posting_date,
-    set_posting_time: 1,
-    update_stock: 0,
-    docstatus: 1,
-    remarks: 'Pelunasan otomatis SO ' + noSo + ' dari ' + pr.name,
-    items: pr.items.map(function (it) {
-      return {
-        item_code: it.item_code,
-        qty: it.qty,
-        rate: it.rate,
-        warehouse: it.warehouse,
-        purchase_receipt: pr.name,
-        pr_detail: it.name
-      };
-    }),
-    advances: advances
-  };
-  const invRes = postToErpNext('/api/resource/Purchase Invoice', invPayload);
-  if (invRes.ok) {
-    return { settled: true, pinv: invRes.name, pe: advances[0].reference_name };
-  }
-  return { settled: false, reason: invRes.error };
+  return { ok: true, company: entry.company, drafts: drafts };
 }
 
 function postDraftDocuments(data) {
   requirePrivilegedAuth(data);
   const docs = Array.isArray(data.docs) ? data.docs : [];
-  if (docs.length === 0) {
-    throw new Error('Pilih minimal 1 dokumen Draft untuk di-posting.');
-  }
-
-  // Pastikan Payment Entry di-submit lebih dulu sebelum Purchase Receipt agar uang muka SO bisa langsung dipotong
-  const orderWeight = { 'Payment Entry': 1, 'Sales Invoice': 2, 'Journal Entry': 3, 'Purchase Receipt': 4 };
-  const sortedDocs = docs.slice().sort(function (a, b) {
-    return (orderWeight[a.doctype] || 9) - (orderWeight[b.doctype] || 9);
+  if (docs.length === 0) throw new Error('Pilih minimal 1 dokumen Draft.');
+  const weight = { 'Payment Entry': 1, 'Sales Invoice': 2, 'Journal Entry': 3, 'Purchase Receipt': 4 };
+  const sorted = docs.slice().sort(function (a, b) { return (weight[a.doctype] || 9) - (weight[b.doctype] || 9); });
+  let okCount = 0;
+  const results = sorted.map(function (item) {
+    const res = erpRequest('put', '/api/resource/' + encodeURIComponent(item.doctype) + '/' + encodeURIComponent(item.name), { docstatus: 1 });
+    if (res.ok) okCount++;
+    return { doctype: item.doctype, name: item.name, ok: res.ok, error: res.ok ? '' : res.error };
   });
-
-  const results = [];
-  let successCount = 0;
-  let settledCount = 0;
-  sortedDocs.forEach(function (item) {
-    const endpoint = '/api/resource/' + encodeURIComponent(item.doctype) + '/' + encodeURIComponent(item.name);
-    const res = erpRequest('put', endpoint, { docstatus: 1 });
-    if (res.ok) {
-      successCount++;
-      let settleInfo = null;
-      if (item.doctype === 'Purchase Receipt') {
-        settleInfo = autoSettlePurchaseReceiptSO(item.name);
-        if (settleInfo && settleInfo.settled) settledCount++;
-      }
-      results.push({ doctype: item.doctype, name: item.name, ok: true, settleInfo: settleInfo });
-    } else {
-      results.push({ doctype: item.doctype, name: item.name, ok: false, error: res.error });
-    }
-  });
-  return { ok: true, successCount: successCount, settledCount: settledCount, totalCount: sortedDocs.length, results: results };
+  return { ok: true, successCount: okCount, totalCount: sorted.length, results: results };
 }
 
 function erpRequest(method, endpoint, payload) {
@@ -1505,10 +1089,7 @@ function erpRequest(method, endpoint, payload) {
   const baseUrl = (props.getProperty('ERPNEXT_URL') || '').replace(/\/+$/, '');
   const apiKey = props.getProperty('ERPNEXT_API_KEY');
   const apiSecret = props.getProperty('ERPNEXT_API_SECRET');
-  if (!baseUrl || !apiKey || !apiSecret) {
-    return { ok: false, error: 'Kredensial API ERPNext belum dikonfigurasi.' };
-  }
-
+  if (!baseUrl || !apiKey || !apiSecret) return { ok: false, error: 'Kredensial API ERPNext belum dikonfigurasi.' };
   try {
     const opts = {
       method: method,
@@ -1516,9 +1097,7 @@ function erpRequest(method, endpoint, payload) {
       headers: { Authorization: 'token ' + apiKey + ':' + apiSecret },
       muteHttpExceptions: true
     };
-    if (payload !== null && payload !== undefined) {
-      opts.payload = JSON.stringify(payload);
-    }
+    if (payload !== null && payload !== undefined) opts.payload = JSON.stringify(payload);
     const resp = UrlFetchApp.fetch(baseUrl + endpoint, opts);
     const code = resp.getResponseCode();
     const json = JSON.parse(resp.getContentText() || '{}');

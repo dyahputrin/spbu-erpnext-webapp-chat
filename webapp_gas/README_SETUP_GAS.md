@@ -1,22 +1,20 @@
-# Panduan Deploy Web Form Input Manual (Google Apps Script)
+# Panduan Deploy Web Form DEMO SPBU v1.2 (Google Apps Script)
 
-Web Form ini digunakan untuk pencatatan **Penjualan Shift**, **Penerimaan BBM (DO/Flowmeter)**, dan **Biaya Operasional / Kas Kecil** dari Chrome tablet lapangan maupun PC pembukuan.
+Web Form **DEMO** ini sudah **disamakan 100% dengan Web Form Produksi v1.2** (`@3`), namun **terpisah total dari PT Asli** (`DEMO` = SPBU Kenjeran DEMO, `RNG` = SPBU Rangkah DEMO, `DMLG` = SPBU Malang DEMO).
 
-## Langkah Pemasangan (5 Menit)
-1. Buka Google Drive Anda $\rightarrow$ buat **Google Spreadsheet** baru (beri nama mis. `SPBU Input Harian - Log`).
-2. Di menu atas Spreadsheet, klik **Extensions (Ekstensi) $\rightarrow$ Apps Script**.
-3. Hapus isi `Code.gs` bawaan, lalu salin seluruh isi file `webapp_gas/Code.gs` ke dalamnya.
-4. Klik ikon **+** di sebelah *Files* $\rightarrow$ pilih **HTML** $\rightarrow$ beri nama `Index` (`Index.html`), lalu salin seluruh isi `webapp_gas/Index.html`.
-5. Simpan (`Ctrl+S`), lalu di toolbar atas pilih fungsi **`setupSheetsAndProperties`** $\rightarrow$ klik **Run** (izinkan akses Sheets & Drive saat diminta).
-   - Ini otomatis membuat 4 tab: `Penjualan_Shift`, `Penerimaan_BBM`, `Biaya_Operasional`, dan `Master_Operator` (PIN demo default: `1234` untuk `Operator Demo 1`).
-6. *(Untuk langsung terhubung ke ERPNext `SPBU Demo`):*
-   - Di ERPNext, buat API Key & API Secret (*My Settings $\rightarrow$ API Access $\rightarrow$ Generate Keys*).
-   - Di Apps Script, buka **Project Settings (ikon roda gigi) $\rightarrow$ Script Properties**, lalu isi:
-     - `ERPNEXT_API_KEY`: `<API Key Anda>`
-     - `ERPNEXT_API_SECRET`: `<API Secret Anda>`
-     - *(Opsional)* `DRIVE_FOLDER_ID`: ID folder Google Drive untuk menyimpan foto bukti.
-     - *(Opsional)* `DEVICE_TOKEN`: token acak agar hanya perangkat yang membuka URL dengan `?token=...` yang bisa mengakses form.
-7. Klik **Deploy $\rightarrow$ New deployment $\rightarrow$ Web app**:
-   - *Execute as:* **Me**
-   - *Who has access:* **Anyone** (atau **Anyone with Google account**, diamankan dengan `DEVICE_TOKEN` + `PIN Operator`).
-8. Buka URL Web App di Chrome tablet/PC. Jika API Key belum diisi, form tetap berjalan dan mencatat semua input rapi ke Google Sheets (`Status_ERPNext = QUEUED`).
+Yang sudah masuk di v1.2 Demo:
+- Urutan Tab 1–8 baru (`1. Pembelian` → `2. Penjualan BBM` → `3. Penjualan Oli/Non-BBM` → `4. Mutasi Kas & Bank` → `5. Biaya & Kas` → `6. Rekap Laporan` → `7. Kelola PIN` → `8. Posting Draft`).
+- Pemisahan kanal `EDC` vs `QRIS` per bank, tanpa QRIS BI.
+- Tangki 1 `RNG` & `DMLG` = `Pertamax Turbo`; `DMLG` dirapikan menjadi **5 tangki BBM**.
+- Opsi centang `BBM Dalam Perjalanan` (`1153`) di Tab 1.
+- PIN demo default: `1111` (DEMO), `2222` (DMLG), `3333` (RNG), `8888` (Supervisor), `9999` (Admin).
+
+## Langkah Update / Deploy Ulang Web Form Demo (3 Menit)
+1. Buka editor Apps Script **Demo** Anda (dari Spreadsheet Demo → **Extensions → Apps Script**).
+2. Pastikan ada **3 file** dengan nama persis ini dan salin isinya dari folder `webapp_gas/`:
+   - **`Demo_Config.gs`** *(Script baru — klik `+` → Script → beri nama `Demo_Config`)*
+   - **`Code.gs`** *(ganti seluruh isi lama)*
+   - **`Index.html`** *(ganti seluruh isi lama)*
+3. Simpan (`Ctrl+S`). Jika ini pemasangan baru, jalankan **`setupSheetsAndProperties`** sekali.
+4. Klik **Deploy → Manage deployments → Edit (ikon pensil) → Version: New version → Deploy** *(URL Web Form Demo tetap sama!)*.
+5. Refresh (hard refresh `Ctrl+Shift+R`) halaman Web Form Demo di browser.

@@ -4,6 +4,23 @@
 
 ---
 
+## 2026-12-29 22:35 WIB — Sinkronisasi Web Form Demo (`webapp_gas/`) ke v1.2 (Tetap Terpisah dari PT Asli)
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Perubahan:**
+  1. **`webapp_gas/` (Demo) di-upgrade penuh ke v1.2** agar identik dengan Web Form Produksi `@3` (Tab 1–8 baru, EDC vs QRIS per bank tanpa QRIS BI, opsi centang `BBM Dalam Perjalanan` `1153`, Tangki 1 `RNG` & `DMLG` = `Pertamax Turbo`, `DMLG` 5 tangki BBM, tombol Cetak PDF & CSV Rekap Laporan).
+  2. **Isolasi Aman Demo vs PT Asli:** Ditambahkan `webapp_gas/Demo_Config.gs` khusus untuk `DEMO`, `RNG`, dan `DMLG` (PIN latihan `1111/2222/3333/8888/9999` + harga simulasi `DEMO_DEFAULT_PRICES`). Tidak ada referensi `KJR`/`RKH`/`MLG`/PT Asli di kode Demo (`companies.KJR` → `companies.DEMO`). Lolos `node --check` (`SYNTAX_CFG=0`, `SYNTAX_CODE=0`).
+  3. **`webapp_gas_prod/` (PT Asli `@3`)** sudah v1.2 terbaru & tersinkron 100% dengan ERPNext Produksi.
+- **File yang Dibuat/Diubah:**
+  - `webapp_gas/Demo_Config.gs` (baru)
+  - `webapp_gas/Code.gs` (di-upgrade ke v1.2 Demo)
+  - `webapp_gas/Index.html` (disamakan ke v1.2)
+  - `webapp_gas/README_SETUP_GAS.md`
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - User copy-paste 3 file (`Demo_Config.gs`, `Code.gs`, `Index.html`) ke editor Apps Script Demo → **Manage deployments → Edit → New version → Deploy** (karena project Demo tidak terdaftar di `clasp list`).
+
+---
+
 ## 2026-12-29 22:21 WIB — Pembuatan Checklist Go-Live 1 Jan 2027 (Format RTF)
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan:** Disusun panduan & checklist siap cetak A4 (`Checklist_GoLive_SPBU_1_Jan_2027.rtf`, tanpa kredensial/PIN) mencakup langkah 30–31 Des 2026, Hari-H 1 Jan 2027, finalisasi saldo awal MYOB 2–7 Jan 2027, dan rutinitas/roadmap pasca 7 Jan 2027.
