@@ -2023,7 +2023,7 @@
   function downloadMyobCsv() {
     const tables = Array.from(document.querySelectorAll('#reportOutput table'));
     if (!tables.length) { alert('Tampilkan Rekap Harian terlebih dahulu.'); return; }
-    const ptEl = document.getElementById('activePt');
+    const ptEl = document.getElementById('globalCompany');
     const ptCode = ptEl ? ptEl.value : 'ALL';
     const dStart = (document.getElementById('repStart')?.value || '').replace(/\//g, '-');
     const dEnd = (document.getElementById('repEnd')?.value || '').replace(/\//g, '-');

@@ -22,6 +22,7 @@
      - `Google Settings` masih kosong/nonaktif (`enable = 0`). Backup bawaan di Desk hanya `Unduh Cadangan` (`/desk/build/backups`), sedangkan backup terjadwal harian tetap mengandalkan **Frappe Cloud**.
      - **Rekomendasi sementara (Opsi A):** andalkan auto-backup harian Frappe Cloud + unduh cadangan mingguan/bulanan manual ke Google Drive. *(Otomasi upload off-site ke Drive dapat dibuat terpisah pasca Go-Live 1 Jan 2027).*
   5. *(Update 20:35 WIB)* Dibuat **`SOP_Panduan_Supervisor_SPBU.rtf`** (manual book khusus Supervisor siap buka di WordPad Windows: peran *Maker-Checker*, login aman tanpa PIN/token, checklist harian, **Opsi A Posting 1-Klik Tab 8**, **Opsi B Verifikasi Mendalam ERPNext**, penanganan salah `Draft` vs `Submitted`, Rekap MYOB PDF/CSV Tab 6, verifikasi usulan harga `PENDING`, backup mingguan, dan lembar tanda tangan siap cetak).
+  6. *(Update 20:46 WIB)* **`SOP_Panduan_Supervisor_SPBU.rtf` di-upgrade ke v2.0 Bergambar (A4, 4 halaman, 677 KB):** menyisipkan 3 tangkapan layar asli tampilan Web Form yang ter-embed langsung di dalam `.rtf` (`\pict\jpegblip`) lengkap dengan kotak & nomor langkah (Gambar 1 Login `1→3`, Gambar 2 Tab 6 Rekap & CSV MYOB `1→4`, Gambar 3 Tab 8 Posting Draft `1→4`). Sekalian memperbaiki ID `activePt` → `globalCompany` pada `downloadMyobCsv()` di `webapp_gas_prod/Index.html`.
 - **File yang Diubah:**
   - `webapp_gas_prod/Index.html`
   - `SOP_Panduan_Supervisor_SPBU.rtf`
