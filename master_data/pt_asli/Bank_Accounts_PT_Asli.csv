@@ -1,0 +1,11 @@
+company,abbr,account_number,coa_account,bank,bank_account_no,fungsi_kanal
+CV. EKA PATRA,KJR,11201,11201 - Bank Mandiri 6478 (Operasional & DO) - KJR,Mandiri,1400015386478,"Operasional, Tebus DO BBM, Pembelian Oli, Gaji Staf, Penarikan Laba"
+CV. EKA PATRA,KJR,11202,"11202 - Bank Mandiri 0286 (EDC, QRIS, MyPertamina) - KJR",Mandiri,1420021250286,"Penampungan EDC Mandiri, QRIS, MyPertamina"
+CV. EKA PATRA,KJR,11203,"11203 - Bank BRI 5500 (EDC, QRIS) - KJR",BRI,115601083325500,"Penampungan EDC BRI, QRIS"
+PT. ARJUNA TRI PATRA,RKH,11201,11201 - Bank Mandiri 5758 (Operasional & DO) - RKH,Mandiri,1400083875758,"Operasional, Tebus DO BBM, Pembelian Oli, Gaji Staf, Penarikan Laba"
+PT. ARJUNA TRI PATRA,RKH,11202,"11202 - Bank Mandiri 2333 (EDC, QRIS) - RKH",Mandiri,1400033552333,"Penampungan EDC Mandiri, QRIS"
+PT. ARJUNA TRI PATRA,RKH,11203,11203 - Bank Mandiri 7089 (MyPertamina) - RKH,Mandiri,1400017927089,Penampungan MyPertamina
+PT. ARJUNA TRI PATRA,RKH,11204,"11204 - Bank BRI 7505 (EDC, QRIS) - RKH",BRI,115601039317505,"Penampungan EDC BRI, QRIS"
+PT. DUA PUTRI AIRLANGGA,MLG,11201,11201 - Bank BNI 1380 (Operasional & DO) - MLG,BNI,0039651380,"Operasional, Tebus DO BBM, Pembelian Oli, Gaji Staf, Penarikan Laba"
+PT. DUA PUTRI AIRLANGGA,MLG,11202,"11202 - Bank Mandiri 9232 (EDC, QRIS, MyPertamina) - MLG",Mandiri,1420082929232,"Penampungan EDC Mandiri, QRIS, MyPertamina"
+PT. DUA PUTRI AIRLANGGA,MLG,11203,"11203 - Bank BNI 0408 (EDC, QRIS) - MLG",BNI,2024000408,"Penampungan EDC BNI, QRIS"

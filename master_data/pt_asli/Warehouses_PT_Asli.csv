@@ -1,0 +1,21 @@
+name,warehouse_name,parent_warehouse,is_group,account,company,abbr,item_code,capacity_litre,active,effective_date,disabled
+All Warehouses - KJR,All Warehouses,,1,,CV. EKA PATRA,KJR,,,1,2027-01-01,0
+Gudang Non-BBM - KJR,Gudang Non-BBM,All Warehouses - KJR,0,"1152 - Persediaan Non-BBM (Pelumas, LPG, Mitan) - KJR",CV. EKA PATRA,KJR,,,1,2027-01-01,0
+Tangki 1 Pertamax Turbo - KJR,Tangki 1 Pertamax Turbo,All Warehouses - KJR,0,1151 - Persediaan BBM - KJR,CV. EKA PATRA,KJR,BBM-PERTAMAX-TURBO,15000,1,2027-01-01,0
+Tangki 2 Pertalite - KJR,Tangki 2 Pertalite,All Warehouses - KJR,0,1151 - Persediaan BBM - KJR,CV. EKA PATRA,KJR,BBM-PERTALITE,30000,1,2027-01-01,0
+Tangki 3 Dexlite - KJR,Tangki 3 Dexlite,All Warehouses - KJR,0,1151 - Persediaan BBM - KJR,CV. EKA PATRA,KJR,BBM-DEXLITE,30000,1,2027-01-01,0
+Tangki 4 Bio Solar - KJR,Tangki 4 Bio Solar,All Warehouses - KJR,0,1151 - Persediaan BBM - KJR,CV. EKA PATRA,KJR,BBM-BIOSOLAR,15000,1,2027-01-01,0
+Tangki 5 Pertamax - KJR,Tangki 5 Pertamax,All Warehouses - KJR,0,1151 - Persediaan BBM - KJR,CV. EKA PATRA,KJR,BBM-PERTAMAX,15000,1,2027-01-01,0
+All Warehouses - RKH,All Warehouses,,1,,PT. ARJUNA TRI PATRA,RKH,,,1,2027-01-01,0
+Gudang Non-BBM - RKH,Gudang Non-BBM,All Warehouses - RKH,0,"1152 - Persediaan Non-BBM (Pelumas, LPG, Mitan) - RKH",PT. ARJUNA TRI PATRA,RKH,,,1,2027-01-01,0
+Tangki 1 Pertamax 2 - RKH,Tangki 1 Pertamax 2,All Warehouses - RKH,0,1151 - Persediaan BBM - RKH,PT. ARJUNA TRI PATRA,RKH,BBM-PERTAMAX,15000,1,2027-01-01,0
+Tangki 2 Pertalite - RKH,Tangki 2 Pertalite,All Warehouses - RKH,0,1151 - Persediaan BBM - RKH,PT. ARJUNA TRI PATRA,RKH,BBM-PERTALITE,30000,1,2027-01-01,0
+Tangki 3 Pertamax 1 - RKH,Tangki 3 Pertamax 1,All Warehouses - RKH,0,1151 - Persediaan BBM - RKH,PT. ARJUNA TRI PATRA,RKH,BBM-PERTAMAX,15000,1,2027-01-01,0
+Tangki 4 Dexlite - RKH,Tangki 4 Dexlite,All Warehouses - RKH,0,1151 - Persediaan BBM - RKH,PT. ARJUNA TRI PATRA,RKH,BBM-DEXLITE,45000,1,2027-01-01,0
+All Warehouses - MLG,All Warehouses,,1,,PT. DUA PUTRI AIRLANGGA,MLG,,,1,2027-01-01,0
+Gudang Non-BBM - MLG,Gudang Non-BBM,All Warehouses - MLG,0,"1152 - Persediaan Non-BBM (Pelumas, LPG, Mitan) - MLG",PT. DUA PUTRI AIRLANGGA,MLG,,,1,2027-01-01,0
+Tangki 1 Pertamax 2 - MLG,Tangki 1 Pertamax 2,All Warehouses - MLG,0,1151 - Persediaan BBM - MLG,PT. DUA PUTRI AIRLANGGA,MLG,BBM-PERTAMAX,24000,1,2027-01-01,0
+Tangki 2 Bio Solar - MLG,Tangki 2 Bio Solar,All Warehouses - MLG,0,1151 - Persediaan BBM - MLG,PT. DUA PUTRI AIRLANGGA,MLG,BBM-BIOSOLAR,30000,1,2027-01-01,0
+Tangki 3 Pertalite - MLG,Tangki 3 Pertalite,All Warehouses - MLG,0,1151 - Persediaan BBM - MLG,PT. DUA PUTRI AIRLANGGA,MLG,BBM-PERTALITE,30000,1,2027-01-01,0
+Tangki 4 Pertamax 1 - MLG,Tangki 4 Pertamax 1,All Warehouses - MLG,0,1151 - Persediaan BBM - MLG,PT. DUA PUTRI AIRLANGGA,MLG,BBM-PERTAMAX,15000,1,2027-01-01,0
+Tangki 5 Pertamina Dex - MLG,Tangki 5 Pertamina Dex,All Warehouses - MLG,0,1151 - Persediaan BBM - MLG,PT. DUA PUTRI AIRLANGGA,MLG,BBM-PERTAMINA-DEX,15000,1,2027-01-01,0

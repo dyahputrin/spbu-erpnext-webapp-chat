@@ -1,0 +1,26 @@
+item_code,item_name,item_group,stock_uom,isi_per_dos,income_account_no,expense_account_no,pph22_account_no,spbu_aktif,myob_ref_note
+BBM-PERTALITE,Pertalite,BBM,Litre,1,4101,5101,7101,"KJR,RKH,MLG",
+BBM-PERTAMAX,Pertamax,BBM,Litre,1,4102,5102,7102,"KJR,RKH,MLG",RKH & MLG punya 2 tangki Pertamax
+BBM-PERTAMAX-TURBO,Pertamax Turbo,BBM,Litre,1,4103,5103,7103,KJR,
+BBM-BIOSOLAR,Bio Solar / Solar,BBM,Litre,1,4104,5104,7104,"KJR,MLG",
+BBM-DEXLITE,Dexlite,BBM,Litre,1,4105,5105,7105,"KJR,RKH",Antisipasi konversi ke Pertamina Dex via tangki baru
+BBM-PERTAMINA-DEX,Pertamina Dex,BBM,Litre,1,4106,5106,7106,MLG,
+OLI-MESRANIA-2T-1L,Mesrania 2T Super 1 L,Pelumas,Botol,20,4201,5201,,RKH,RKH: 2-101
+OLI-MEDITRAN-SC-1L,Meditran SC 1 L,Pelumas,Botol,20,4201,5201,,MLG,MLG: 2-191
+OLI-MEDITRAN-SC-5L,Meditran SC 5 L,Pelumas,Galon,4,4201,5201,,MLG,MLG: 2-195
+OLI-MESRAN-PRIMA-XP-1L,Mesran Prima XP 1 L,Pelumas,Botol,6,4201,5201,,"KJR,RKH,MLG",KJR/RKH/MLG: 2-41
+OLI-MESRAN-PRIMA-XP-4L,Mesran Prima XP 4 L,Pelumas,Galon,6,4201,5201,,"RKH,MLG",RKH/MLG: 2-43
+OLI-MESRAN-SUPER-1L,Mesran Super 1 L,Pelumas,Botol,20,4201,5201,,"KJR,RKH,MLG",KJR/RKH/MLG: 2-51
+OLI-MESRAN-SUPER-MTR-08L,"Mesran Super Motor 0,8 L",Pelumas,Botol,24,4201,5201,,KJR,KJR: 2-51A
+OLI-MESRAN-SUPER-4L,Mesran Super 4 L,Pelumas,Galon,6,4201,5201,,"KJR,RKH,MLG",KJR/RKH/MLG: 2-53
+OLI-MESRAN-B40-1L,Mesran B40 1 L,Pelumas,Botol,20,4201,5201,,"KJR,RKH,MLG",KJR/RKH/MLG: 2-61
+OLI-MESRAN-B40-4L,Mesran B40 4 L,Pelumas,Galon,6,4201,5201,,"KJR,RKH",KJR/RKH: 2-63
+OLI-MESRAN-B40-5L,Mesran B40 5 L,Pelumas,Galon,4,4201,5201,,MLG,MLG: 2-65
+OLI-MESRAN-40-1L,Mesran 40 1 L,Pelumas,Botol,20,4201,5201,,MLG,MLG: 2-71
+OLI-MESRAN-40-4L,Mesran 40 4 L,Pelumas,Galon,6,4201,5201,,MLG,MLG: 2-73
+OLI-ENDURO-MATIC-08L,"Enduro Matic 0,8 L",Pelumas,Botol,6,4201,5201,,MLG,MLG: 2-80 (fisik dikonfirmasi 1 dos = 6)
+OLI-ENDURO-4T-1L,Enduro 4T 1 L,Pelumas,Botol,6,4201,5201,,"RKH,MLG",RKH: 2-84 | MLG: 2-81 (disatukan)
+OLI-ENDURO-4T-RACING-1L,Enduro 4T Racing 1 L,Pelumas,Botol,6,4201,5201,,KJR,KJR: 2-82 (dipisah dari Enduro 4T)
+OLI-FASTRON-TECHNO-1L,Fastron Techno 10W-40 1 L,Pelumas,Botol,6,4201,5201,,"KJR,RKH,MLG",KJR/RKH: 2-83 | MLG: 2-91 (disatukan)
+LPG-5.5KG,"LPG / Bright Gas 5,5 Kg",LPG,Botol,1,4202,5202,,"KJR,RKH,MLG",KJR/RKH/MLG: 2-93
+LPG-12KG,LPG / Bright Gas 12 Kg,LPG,Botol,1,4202,5202,,"KJR,RKH,MLG",KJR/RKH/MLG: 2-94

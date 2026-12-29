@@ -1,0 +1,224 @@
+name,account_name,account_number,parent_account,is_group,root_type,report_type,account_type,account_currency,company,disabled
+1000 - ASET - RKH,ASET,1000,,1,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1100 - Aset Lancar - RKH,Aset Lancar,1100,1000 - ASET - RKH,1,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1110 - Kas - RKH,Kas,1110,1100 - Aset Lancar - RKH,1,Asset,Balance Sheet,Cash,IDR,PT. ARJUNA TRI PATRA,0
+1111 - Brankas (Kas Besar) - RKH,Brankas (Kas Besar),1111,1110 - Kas - RKH,0,Asset,Balance Sheet,Cash,IDR,PT. ARJUNA TRI PATRA,0
+1112 - Kas Kecil (Petty Cash) - RKH,Kas Kecil (Petty Cash),1112,1110 - Kas - RKH,0,Asset,Balance Sheet,Cash,IDR,PT. ARJUNA TRI PATRA,0
+1113 - Kas Shift - Transit Setoran Operator - RKH,Kas Shift - Transit Setoran Operator,1113,1110 - Kas - RKH,0,Asset,Balance Sheet,Cash,IDR,PT. ARJUNA TRI PATRA,0
+1114 - Kas Non-BBM (Oli & LPG) - RKH,Kas Non-BBM (Oli & LPG),1114,1110 - Kas - RKH,0,Asset,Balance Sheet,Cash,IDR,PT. ARJUNA TRI PATRA,0
+1115 - Kas Gaji - RKH,Kas Gaji,1115,1110 - Kas - RKH,0,Asset,Balance Sheet,Cash,IDR,PT. ARJUNA TRI PATRA,0
+1120 - Bank - RKH,Bank,1120,1100 - Aset Lancar - RKH,1,Asset,Balance Sheet,Bank,IDR,PT. ARJUNA TRI PATRA,0
+1121 - Bank Operasional 1 - RKH,Bank Operasional 1,1121,1120 - Bank - RKH,0,Asset,Balance Sheet,Bank,IDR,PT. ARJUNA TRI PATRA,0
+1122 - Bank Operasional 2 - RKH,Bank Operasional 2,1122,1120 - Bank - RKH,0,Asset,Balance Sheet,Bank,IDR,PT. ARJUNA TRI PATRA,0
+1123 - Bank Penebusan DO Pertamina - RKH,Bank Penebusan DO Pertamina,1123,1120 - Bank - RKH,0,Asset,Balance Sheet,Bank,IDR,PT. ARJUNA TRI PATRA,0
+1124 - Bank Penerimaan EDC / QRIS - RKH,Bank Penerimaan EDC / QRIS,1124,1120 - Bank - RKH,0,Asset,Balance Sheet,Bank,IDR,PT. ARJUNA TRI PATRA,0
+11201 - Bank Mandiri 5758 (Operasional & DO) - RKH,Bank Mandiri 5758 (Operasional & DO),11201,1120 - Bank - RKH,0,Asset,Balance Sheet,Bank,IDR,PT. ARJUNA TRI PATRA,0
+"11202 - Bank Mandiri 2333 (EDC, QRIS) - RKH","Bank Mandiri 2333 (EDC, QRIS)",11202,1120 - Bank - RKH,0,Asset,Balance Sheet,Bank,IDR,PT. ARJUNA TRI PATRA,0
+11203 - Bank Mandiri 7089 (MyPertamina) - RKH,Bank Mandiri 7089 (MyPertamina),11203,1120 - Bank - RKH,0,Asset,Balance Sheet,Bank,IDR,PT. ARJUNA TRI PATRA,0
+"11204 - Bank BRI 7505 (EDC, QRIS) - RKH","Bank BRI 7505 (EDC, QRIS)",11204,1120 - Bank - RKH,0,Asset,Balance Sheet,Bank,IDR,PT. ARJUNA TRI PATRA,0
+1130 - Piutang - RKH,Piutang,1130,1100 - Aset Lancar - RKH,1,Asset,Balance Sheet,Receivable,IDR,PT. ARJUNA TRI PATRA,0
+1131 - Piutang Usaha - RKH,Piutang Usaha,1131,1130 - Piutang - RKH,0,Asset,Balance Sheet,Receivable,IDR,PT. ARJUNA TRI PATRA,0
+1132 - Piutang EDC - Belum Settlement - RKH,Piutang EDC - Belum Settlement,1132,1130 - Piutang - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1133 - Piutang QRIS - Belum Settlement - RKH,Piutang QRIS - Belum Settlement,1133,1130 - Piutang - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1134 - Piutang Karyawan / Kasbon - RKH,Piutang Karyawan / Kasbon,1134,1130 - Piutang - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1135 - Piutang Selisih Kurang Setor Shift - RKH,Piutang Selisih Kurang Setor Shift,1135,1130 - Piutang - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1136 - Piutang EDC MyPertamina - Belum Settlement - RKH,Piutang EDC MyPertamina - Belum Settlement,1136,1130 - Piutang - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1137 - Piutang EDC Mandiri - Belum Settlement - RKH,Piutang EDC Mandiri - Belum Settlement,1137,1130 - Piutang - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1138 - Piutang EDC BRI - Belum Settlement - RKH,Piutang EDC BRI - Belum Settlement,1138,1130 - Piutang - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1139 - Piutang EDC BNI - Belum Settlement - RKH,Piutang EDC BNI - Belum Settlement,1139,1130 - Piutang - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1140 - Uang Muka & Deposit - RKH,Uang Muka & Deposit,1140,1100 - Aset Lancar - RKH,1,Asset,Balance Sheet,Current Asset,IDR,PT. ARJUNA TRI PATRA,0
+1141 - Uang Muka DO Pertamina (Deposit Tebus) - RKH,Uang Muka DO Pertamina (Deposit Tebus),1141,1140 - Uang Muka & Deposit - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1142 - Uang Muka Pembelian Non-BBM - RKH,Uang Muka Pembelian Non-BBM,1142,1140 - Uang Muka & Deposit - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1143 - Uang Muka Biaya & Sewa Dibayar Dimuka - RKH,Uang Muka Biaya & Sewa Dibayar Dimuka,1143,1140 - Uang Muka & Deposit - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1144 - Uang Muka Dibayar ke Supplier - RKH,Uang Muka Dibayar ke Supplier,1144,1140 - Uang Muka & Deposit - RKH,0,Asset,Balance Sheet,Payable,IDR,PT. ARJUNA TRI PATRA,0
+1150 - Persediaan - RKH,Persediaan,1150,1100 - Aset Lancar - RKH,1,Asset,Balance Sheet,Stock,IDR,PT. ARJUNA TRI PATRA,0
+1151 - Persediaan BBM - RKH,Persediaan BBM,1151,1150 - Persediaan - RKH,0,Asset,Balance Sheet,Stock,IDR,PT. ARJUNA TRI PATRA,0
+"1152 - Persediaan Non-BBM (Pelumas, LPG, Mitan) - RKH","Persediaan Non-BBM (Pelumas, LPG, Mitan)",1152,1150 - Persediaan - RKH,0,Asset,Balance Sheet,Stock,IDR,PT. ARJUNA TRI PATRA,0
+1153 - Persediaan BBM Dalam Perjalanan - RKH,Persediaan BBM Dalam Perjalanan,1153,1150 - Persediaan - RKH,0,Asset,Balance Sheet,Stock,IDR,PT. ARJUNA TRI PATRA,0
+1160 - Pajak Dibayar Dimuka - RKH,Pajak Dibayar Dimuka,1160,1100 - Aset Lancar - RKH,1,Asset,Balance Sheet,Current Asset,IDR,PT. ARJUNA TRI PATRA,0
+1161 - PPN Masukan - RKH,PPN Masukan,1161,1160 - Pajak Dibayar Dimuka - RKH,0,Asset,Balance Sheet,Tax,IDR,PT. ARJUNA TRI PATRA,0
+1162 - PPh Pasal 23 Dipotong Pihak Lain - RKH,PPh Pasal 23 Dipotong Pihak Lain,1162,1160 - Pajak Dibayar Dimuka - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1163 - PPh Pasal 25 Dibayar Dimuka - RKH,PPh Pasal 25 Dibayar Dimuka,1163,1160 - Pajak Dibayar Dimuka - RKH,0,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1200 - Aset Tetap - RKH,Aset Tetap,1200,1000 - ASET - RKH,1,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1210 - Tanah - RKH,Tanah,1210,1200 - Aset Tetap - RKH,0,Asset,Balance Sheet,Fixed Asset,IDR,PT. ARJUNA TRI PATRA,0
+1220 - Bangunan & Kanopi - RKH,Bangunan & Kanopi,1220,1200 - Aset Tetap - RKH,1,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1221 - Harga Perolehan Bangunan & Kanopi - RKH,Harga Perolehan Bangunan & Kanopi,1221,1220 - Bangunan & Kanopi - RKH,0,Asset,Balance Sheet,Fixed Asset,IDR,PT. ARJUNA TRI PATRA,0
+1222 - Akumulasi Penyusutan Bangunan & Kanopi - RKH,Akumulasi Penyusutan Bangunan & Kanopi,1222,1220 - Bangunan & Kanopi - RKH,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,PT. ARJUNA TRI PATRA,0
+1230 - Tangki Pendam & Instalasi Pipa - RKH,Tangki Pendam & Instalasi Pipa,1230,1200 - Aset Tetap - RKH,1,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1231 - Harga Perolehan Tangki Pendam & Instalasi - RKH,Harga Perolehan Tangki Pendam & Instalasi,1231,1230 - Tangki Pendam & Instalasi Pipa - RKH,0,Asset,Balance Sheet,Fixed Asset,IDR,PT. ARJUNA TRI PATRA,0
+1232 - Akumulasi Penyusutan Tangki Pendam & Instalasi - RKH,Akumulasi Penyusutan Tangki Pendam & Instalasi,1232,1230 - Tangki Pendam & Instalasi Pipa - RKH,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,PT. ARJUNA TRI PATRA,0
+1240 - Dispenser & Pompa - RKH,Dispenser & Pompa,1240,1200 - Aset Tetap - RKH,1,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1241 - Harga Perolehan Dispenser & Pompa - RKH,Harga Perolehan Dispenser & Pompa,1241,1240 - Dispenser & Pompa - RKH,0,Asset,Balance Sheet,Fixed Asset,IDR,PT. ARJUNA TRI PATRA,0
+1242 - Akumulasi Penyusutan Dispenser & Pompa - RKH,Akumulasi Penyusutan Dispenser & Pompa,1242,1240 - Dispenser & Pompa - RKH,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,PT. ARJUNA TRI PATRA,0
+1250 - Mesin & Genset - RKH,Mesin & Genset,1250,1200 - Aset Tetap - RKH,1,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1251 - Harga Perolehan Mesin & Genset - RKH,Harga Perolehan Mesin & Genset,1251,1250 - Mesin & Genset - RKH,0,Asset,Balance Sheet,Fixed Asset,IDR,PT. ARJUNA TRI PATRA,0
+1252 - Akumulasi Penyusutan Mesin & Genset - RKH,Akumulasi Penyusutan Mesin & Genset,1252,1250 - Mesin & Genset - RKH,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,PT. ARJUNA TRI PATRA,0
+1260 - Kendaraan - RKH,Kendaraan,1260,1200 - Aset Tetap - RKH,1,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1261 - Harga Perolehan Kendaraan - RKH,Harga Perolehan Kendaraan,1261,1260 - Kendaraan - RKH,0,Asset,Balance Sheet,Fixed Asset,IDR,PT. ARJUNA TRI PATRA,0
+1262 - Akumulasi Penyusutan Kendaraan - RKH,Akumulasi Penyusutan Kendaraan,1262,1260 - Kendaraan - RKH,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,PT. ARJUNA TRI PATRA,0
+1270 - Inventaris Kantor & Peralatan - RKH,Inventaris Kantor & Peralatan,1270,1200 - Aset Tetap - RKH,1,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1271 - Harga Perolehan Inventaris Kantor & Peralatan - RKH,Harga Perolehan Inventaris Kantor & Peralatan,1271,1270 - Inventaris Kantor & Peralatan - RKH,0,Asset,Balance Sheet,Fixed Asset,IDR,PT. ARJUNA TRI PATRA,0
+1272 - Akumulasi Penyusutan Inventaris Kantor & Peralatan - RKH,Akumulasi Penyusutan Inventaris Kantor & Peralatan,1272,1270 - Inventaris Kantor & Peralatan - RKH,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,PT. ARJUNA TRI PATRA,0
+1280 - Aset Dalam Penyelesaian - RKH,Aset Dalam Penyelesaian,1280,1200 - Aset Tetap - RKH,0,Asset,Balance Sheet,Capital Work in Progress,IDR,PT. ARJUNA TRI PATRA,0
+1300 - Aset Tak Berwujud - RKH,Aset Tak Berwujud,1300,1000 - ASET - RKH,1,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1310 - Perijinan SPBU & Hak Usaha - RKH,Perijinan SPBU & Hak Usaha,1310,1300 - Aset Tak Berwujud - RKH,1,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1311 - Harga Perolehan Perijinan SPBU - RKH,Harga Perolehan Perijinan SPBU,1311,1310 - Perijinan SPBU & Hak Usaha - RKH,0,Asset,Balance Sheet,Fixed Asset,IDR,PT. ARJUNA TRI PATRA,0
+1312 - Akumulasi Amortisasi Perijinan SPBU - RKH,Akumulasi Amortisasi Perijinan SPBU,1312,1310 - Perijinan SPBU & Hak Usaha - RKH,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,PT. ARJUNA TRI PATRA,0
+1900 - Akun Sementara - Aset - RKH,Akun Sementara - Aset,1900,1000 - ASET - RKH,1,Asset,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+1910 - Saldo Pembuka Sementara (Temporary Opening) - RKH,Saldo Pembuka Sementara (Temporary Opening),1910,1900 - Akun Sementara - Aset - RKH,0,Asset,Balance Sheet,Temporary,IDR,PT. ARJUNA TRI PATRA,0
+2000 - KEWAJIBAN - RKH,KEWAJIBAN,2000,,1,Liability,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+2100 - Kewajiban Lancar - RKH,Kewajiban Lancar,2100,2000 - KEWAJIBAN - RKH,1,Liability,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+2110 - Hutang Usaha - RKH,Hutang Usaha,2110,2100 - Kewajiban Lancar - RKH,1,Liability,Balance Sheet,Payable,IDR,PT. ARJUNA TRI PATRA,0
+2111 - Hutang Usaha - Pertamina - RKH,Hutang Usaha - Pertamina,2111,2110 - Hutang Usaha - RKH,0,Liability,Balance Sheet,Payable,IDR,PT. ARJUNA TRI PATRA,0
+2112 - Hutang Usaha - Supplier Non-BBM - RKH,Hutang Usaha - Supplier Non-BBM,2112,2110 - Hutang Usaha - RKH,0,Liability,Balance Sheet,Payable,IDR,PT. ARJUNA TRI PATRA,0
+2113 - Hutang Usaha - Umum - RKH,Hutang Usaha - Umum,2113,2110 - Hutang Usaha - RKH,0,Liability,Balance Sheet,Payable,IDR,PT. ARJUNA TRI PATRA,0
+2120 - Hutang Biaya & Akrual - RKH,Hutang Biaya & Akrual,2120,2100 - Kewajiban Lancar - RKH,1,Liability,Balance Sheet,Current Liability,IDR,PT. ARJUNA TRI PATRA,0
+2121 - Biaya Yang Masih Harus Dibayar - RKH,Biaya Yang Masih Harus Dibayar,2121,2120 - Hutang Biaya & Akrual - RKH,0,Liability,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+2122 - Hutang Gaji & Tunjangan - RKH,Hutang Gaji & Tunjangan,2122,2120 - Hutang Biaya & Akrual - RKH,0,Liability,Balance Sheet,Payable,IDR,PT. ARJUNA TRI PATRA,0
+2123 - Hutang BPJS & Jaminan Sosial - RKH,Hutang BPJS & Jaminan Sosial,2123,2120 - Hutang Biaya & Akrual - RKH,0,Liability,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+2130 - Hutang Pajak - RKH,Hutang Pajak,2130,2100 - Kewajiban Lancar - RKH,1,Liability,Balance Sheet,Current Liability,IDR,PT. ARJUNA TRI PATRA,0
+2131 - PPN Keluaran - RKH,PPN Keluaran,2131,2130 - Hutang Pajak - RKH,0,Liability,Balance Sheet,Tax,IDR,PT. ARJUNA TRI PATRA,0
+2132 - Hutang PPh Pasal 21 - RKH,Hutang PPh Pasal 21,2132,2130 - Hutang Pajak - RKH,0,Liability,Balance Sheet,Tax,IDR,PT. ARJUNA TRI PATRA,0
+2133 - Hutang PPh Pasal 23 - RKH,Hutang PPh Pasal 23,2133,2130 - Hutang Pajak - RKH,0,Liability,Balance Sheet,Tax,IDR,PT. ARJUNA TRI PATRA,0
+2134 - Hutang PPh Pasal 4 Ayat 2 - RKH,Hutang PPh Pasal 4 Ayat 2,2134,2130 - Hutang Pajak - RKH,0,Liability,Balance Sheet,Tax,IDR,PT. ARJUNA TRI PATRA,0
+2135 - Hutang PPh Badan (Pasal 29) - RKH,Hutang PPh Badan (Pasal 29),2135,2130 - Hutang Pajak - RKH,0,Liability,Balance Sheet,Tax,IDR,PT. ARJUNA TRI PATRA,0
+2136 - Hutang Pajak Daerah & Retribusi - RKH,Hutang Pajak Daerah & Retribusi,2136,2130 - Hutang Pajak - RKH,0,Liability,Balance Sheet,Tax,IDR,PT. ARJUNA TRI PATRA,0
+2140 - Titipan & Selisih - RKH,Titipan & Selisih,2140,2100 - Kewajiban Lancar - RKH,1,Liability,Balance Sheet,Current Liability,IDR,PT. ARJUNA TRI PATRA,0
+2141 - Titipan Selisih Lebih Setor Shift - RKH,Titipan Selisih Lebih Setor Shift,2141,2140 - Titipan & Selisih - RKH,0,Liability,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+2142 - Pendapatan Sewa Diterima Dimuka - RKH,Pendapatan Sewa Diterima Dimuka,2142,2140 - Titipan & Selisih - RKH,0,Liability,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+2143 - Uang Muka Diterima dari Pelanggan - RKH,Uang Muka Diterima dari Pelanggan,2143,2140 - Titipan & Selisih - RKH,0,Liability,Balance Sheet,Receivable,IDR,PT. ARJUNA TRI PATRA,0
+2150 - Kewajiban Stok & Aset Belum Ditagih - RKH,Kewajiban Stok & Aset Belum Ditagih,2150,2100 - Kewajiban Lancar - RKH,1,Liability,Balance Sheet,Current Liability,IDR,PT. ARJUNA TRI PATRA,0
+2151 - Persediaan Diterima Belum Ditagih - RKH,Persediaan Diterima Belum Ditagih,2151,2150 - Kewajiban Stok & Aset Belum Ditagih - RKH,0,Liability,Balance Sheet,Stock Received But Not Billed,IDR,PT. ARJUNA TRI PATRA,0
+2152 - Aset Tetap Diterima Belum Ditagih - RKH,Aset Tetap Diterima Belum Ditagih,2152,2150 - Kewajiban Stok & Aset Belum Ditagih - RKH,0,Liability,Balance Sheet,Asset Received But Not Billed,IDR,PT. ARJUNA TRI PATRA,0
+2153 - Jasa Diterima Belum Ditagih - RKH,Jasa Diterima Belum Ditagih,2153,2150 - Kewajiban Stok & Aset Belum Ditagih - RKH,0,Liability,Balance Sheet,Service Received But Not Billed,IDR,PT. ARJUNA TRI PATRA,0
+2160 - Hutang Bank Jangka Pendek - RKH,Hutang Bank Jangka Pendek,2160,2100 - Kewajiban Lancar - RKH,0,Liability,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+2170 - Laba Rugi Antar Perusahaan Belum Terealisasi - RKH,Laba Rugi Antar Perusahaan Belum Terealisasi,2170,2100 - Kewajiban Lancar - RKH,0,Liability,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+2180 - Hutang Kepada Pemilik / Pemegang Saham - RKH,Hutang Kepada Pemilik / Pemegang Saham,2180,2100 - Kewajiban Lancar - RKH,0,Liability,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+2200 - Kewajiban Jangka Panjang - RKH,Kewajiban Jangka Panjang,2200,2000 - KEWAJIBAN - RKH,1,Liability,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+2210 - Hutang Bank Jangka Panjang - RKH,Hutang Bank Jangka Panjang,2210,2200 - Kewajiban Jangka Panjang - RKH,0,Liability,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+2220 - Hutang Pemilik / Pihak Berelasi - RKH,Hutang Pemilik / Pihak Berelasi,2220,2200 - Kewajiban Jangka Panjang - RKH,0,Liability,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+3000 - EKUITAS - RKH,EKUITAS,3000,,1,Equity,Balance Sheet,,IDR,PT. ARJUNA TRI PATRA,0
+3100 - Modal Disetor - RKH,Modal Disetor,3100,3000 - EKUITAS - RKH,0,Equity,Balance Sheet,Equity,IDR,PT. ARJUNA TRI PATRA,0
+3200 - Prive / Pengambilan Pemilik - RKH,Prive / Pengambilan Pemilik,3200,3000 - EKUITAS - RKH,0,Equity,Balance Sheet,Equity,IDR,PT. ARJUNA TRI PATRA,0
+3300 - Laba Ditahan - RKH,Laba Ditahan,3300,3000 - EKUITAS - RKH,0,Equity,Balance Sheet,Equity,IDR,PT. ARJUNA TRI PATRA,0
+3400 - Laba (Rugi) Tahun Berjalan - RKH,Laba (Rugi) Tahun Berjalan,3400,3000 - EKUITAS - RKH,0,Equity,Balance Sheet,Equity,IDR,PT. ARJUNA TRI PATRA,0
+3900 - Ekuitas Saldo Pembuka (Opening Balance Equity) - RKH,Ekuitas Saldo Pembuka (Opening Balance Equity),3900,3000 - EKUITAS - RKH,0,Equity,Balance Sheet,Equity,IDR,PT. ARJUNA TRI PATRA,0
+4000 - PENDAPATAN - RKH,PENDAPATAN,4000,,1,Income,Profit and Loss,,IDR,PT. ARJUNA TRI PATRA,0
+4100 - Pendapatan BBM - Objek PPh 22 Final - RKH,Pendapatan BBM - Objek PPh 22 Final,4100,4000 - PENDAPATAN - RKH,1,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+4101 - Penjualan Pertalite - RKH,Penjualan Pertalite,4101,4100 - Pendapatan BBM - Objek PPh 22 Final - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+4102 - Penjualan Pertamax - RKH,Penjualan Pertamax,4102,4100 - Pendapatan BBM - Objek PPh 22 Final - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+4103 - Penjualan Pertamax Turbo - RKH,Penjualan Pertamax Turbo,4103,4100 - Pendapatan BBM - Objek PPh 22 Final - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+4104 - Penjualan Bio Solar / Solar - RKH,Penjualan Bio Solar / Solar,4104,4100 - Pendapatan BBM - Objek PPh 22 Final - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+4105 - Penjualan Dexlite - RKH,Penjualan Dexlite,4105,4100 - Pendapatan BBM - Objek PPh 22 Final - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+4106 - Penjualan Pertamina Dex - RKH,Penjualan Pertamina Dex,4106,4100 - Pendapatan BBM - Objek PPh 22 Final - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+4107 - Penjualan Premium - RKH,Penjualan Premium,4107,4100 - Pendapatan BBM - Objek PPh 22 Final - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+4108 - Penjualan Minyak Tanah / PLK - RKH,Penjualan Minyak Tanah / PLK,4108,4100 - Pendapatan BBM - Objek PPh 22 Final - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+4200 - Pendapatan Non-BBM - Non Final - RKH,Pendapatan Non-BBM - Non Final,4200,4000 - PENDAPATAN - RKH,1,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+4201 - Penjualan Pelumas - RKH,Penjualan Pelumas,4201,4200 - Pendapatan Non-BBM - Non Final - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+4202 - Penjualan LPG / Bright Gas - RKH,Penjualan LPG / Bright Gas,4202,4200 - Pendapatan Non-BBM - Non Final - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+4203 - Penjualan Minimarket & Barang Lain - RKH,Penjualan Minimarket & Barang Lain,4203,4200 - Pendapatan Non-BBM - Non Final - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+4300 - Pendapatan Jasa & Sewa - Non Final - RKH,Pendapatan Jasa & Sewa - Non Final,4300,4000 - PENDAPATAN - RKH,1,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+4301 - Pendapatan Sewa Lahan / Tenant - RKH,Pendapatan Sewa Lahan / Tenant,4301,4300 - Pendapatan Jasa & Sewa - Non Final - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+4302 - Pendapatan Sewa ATM & Fasilitas - RKH,Pendapatan Sewa ATM & Fasilitas,4302,4300 - Pendapatan Jasa & Sewa - Non Final - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+"4303 - Pendapatan Jasa Lain (Nitrogen, Toilet, Cuci) - RKH","Pendapatan Jasa Lain (Nitrogen, Toilet, Cuci)",4303,4300 - Pendapatan Jasa & Sewa - Non Final - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+4400 - Potongan & Penyesuaian Penjualan - RKH,Potongan & Penyesuaian Penjualan,4400,4000 - PENDAPATAN - RKH,1,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+4401 - Diskon Penjualan / Konsumen - RKH,Diskon Penjualan / Konsumen,4401,4400 - Potongan & Penyesuaian Penjualan - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+4402 - Penyesuaian Penjualan - RKH,Penyesuaian Penjualan,4402,4400 - Potongan & Penyesuaian Penjualan - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+5000 - HARGA POKOK PENJUALAN - RKH,HARGA POKOK PENJUALAN,5000,,1,Expense,Profit and Loss,,IDR,PT. ARJUNA TRI PATRA,0
+5100 - HPP BBM - RKH,HPP BBM,5100,5000 - HARGA POKOK PENJUALAN - RKH,1,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. ARJUNA TRI PATRA,0
+5101 - HPP Pertalite - RKH,HPP Pertalite,5101,5100 - HPP BBM - RKH,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. ARJUNA TRI PATRA,0
+5102 - HPP Pertamax - RKH,HPP Pertamax,5102,5100 - HPP BBM - RKH,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. ARJUNA TRI PATRA,0
+5103 - HPP Pertamax Turbo - RKH,HPP Pertamax Turbo,5103,5100 - HPP BBM - RKH,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. ARJUNA TRI PATRA,0
+5104 - HPP Bio Solar / Solar - RKH,HPP Bio Solar / Solar,5104,5100 - HPP BBM - RKH,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. ARJUNA TRI PATRA,0
+5105 - HPP Dexlite - RKH,HPP Dexlite,5105,5100 - HPP BBM - RKH,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. ARJUNA TRI PATRA,0
+5106 - HPP Pertamina Dex - RKH,HPP Pertamina Dex,5106,5100 - HPP BBM - RKH,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. ARJUNA TRI PATRA,0
+5107 - HPP Premium - RKH,HPP Premium,5107,5100 - HPP BBM - RKH,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. ARJUNA TRI PATRA,0
+5108 - HPP Minyak Tanah / PLK - RKH,HPP Minyak Tanah / PLK,5108,5100 - HPP BBM - RKH,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. ARJUNA TRI PATRA,0
+5200 - HPP Non-BBM - RKH,HPP Non-BBM,5200,5000 - HARGA POKOK PENJUALAN - RKH,1,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. ARJUNA TRI PATRA,0
+5201 - HPP Pelumas - RKH,HPP Pelumas,5201,5200 - HPP Non-BBM - RKH,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. ARJUNA TRI PATRA,0
+5202 - HPP LPG / Bright Gas - RKH,HPP LPG / Bright Gas,5202,5200 - HPP Non-BBM - RKH,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. ARJUNA TRI PATRA,0
+5203 - HPP Minimarket & Barang Lain - RKH,HPP Minimarket & Barang Lain,5203,5200 - HPP Non-BBM - RKH,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. ARJUNA TRI PATRA,0
+5300 - Susut & Selisih Persediaan - RKH,Susut & Selisih Persediaan,5300,5000 - HARGA POKOK PENJUALAN - RKH,1,Expense,Profit and Loss,Stock Adjustment,IDR,PT. ARJUNA TRI PATRA,0
+5301 - Susut Pengiriman BBM (DO vs Flowmeter) - RKH,Susut Pengiriman BBM (DO vs Flowmeter),5301,5300 - Susut & Selisih Persediaan - RKH,0,Expense,Profit and Loss,Stock Adjustment,IDR,PT. ARJUNA TRI PATRA,0
+5302 - Susut Penguapan & Operasional Tangki - RKH,Susut Penguapan & Operasional Tangki,5302,5300 - Susut & Selisih Persediaan - RKH,0,Expense,Profit and Loss,Stock Adjustment,IDR,PT. ARJUNA TRI PATRA,0
+5303 - Selisih Tera & Kalibrasi Dispenser - RKH,Selisih Tera & Kalibrasi Dispenser,5303,5300 - Susut & Selisih Persediaan - RKH,0,Expense,Profit and Loss,Stock Adjustment,IDR,PT. ARJUNA TRI PATRA,0
+5304 - Selisih Stok Opname Non-BBM - RKH,Selisih Stok Opname Non-BBM,5304,5300 - Susut & Selisih Persediaan - RKH,0,Expense,Profit and Loss,Stock Adjustment,IDR,PT. ARJUNA TRI PATRA,0
+5305 - Penyesuaian Persediaan - Umum - RKH,Penyesuaian Persediaan - Umum,5305,5300 - Susut & Selisih Persediaan - RKH,0,Expense,Profit and Loss,Stock Adjustment,IDR,PT. ARJUNA TRI PATRA,0
+5400 - Beban Termasuk Dalam Penilaian Persediaan - RKH,Beban Termasuk Dalam Penilaian Persediaan,5400,5000 - HARGA POKOK PENJUALAN - RKH,1,Expense,Profit and Loss,,IDR,PT. ARJUNA TRI PATRA,0
+5401 - Beban Angkut & Bongkar Masuk Persediaan - RKH,Beban Angkut & Bongkar Masuk Persediaan,5401,5400 - Beban Termasuk Dalam Penilaian Persediaan - RKH,0,Expense,Profit and Loss,Expenses Included In Valuation,IDR,PT. ARJUNA TRI PATRA,0
+5402 - Beban Termasuk Dalam Penilaian Aset Tetap - RKH,Beban Termasuk Dalam Penilaian Aset Tetap,5402,5400 - Beban Termasuk Dalam Penilaian Persediaan - RKH,0,Expense,Profit and Loss,Expenses Included In Asset Valuation,IDR,PT. ARJUNA TRI PATRA,0
+6000 - BEBAN OPERASIONAL - RKH,BEBAN OPERASIONAL,6000,,1,Expense,Profit and Loss,,IDR,PT. ARJUNA TRI PATRA,0
+6100 - Beban Pegawai - RKH,Beban Pegawai,6100,6000 - BEBAN OPERASIONAL - RKH,1,Expense,Profit and Loss,Indirect Expense,IDR,PT. ARJUNA TRI PATRA,0
+6101 - Gaji & Upah Operator - RKH,Gaji & Upah Operator,6101,6100 - Beban Pegawai - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6102 - Lembur - RKH,Lembur,6102,6100 - Beban Pegawai - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6103 - Tunjangan & Bonus - RKH,Tunjangan & Bonus,6103,6100 - Beban Pegawai - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6104 - BPJS & Jaminan Sosial - RKH,BPJS & Jaminan Sosial,6104,6100 - Beban Pegawai - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6105 - Reward Prestasi Operator - RKH,Reward Prestasi Operator,6105,6100 - Beban Pegawai - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6106 - Seragam & Perlengkapan Kerja - RKH,Seragam & Perlengkapan Kerja,6106,6100 - Beban Pegawai - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6200 - Beban Utilitas & Pemeliharaan - RKH,Beban Utilitas & Pemeliharaan,6200,6000 - BEBAN OPERASIONAL - RKH,1,Expense,Profit and Loss,Indirect Expense,IDR,PT. ARJUNA TRI PATRA,0
+6201 - Listrik (PLN) - RKH,Listrik (PLN),6201,6200 - Beban Utilitas & Pemeliharaan - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6202 - Air (PDAM) & Pajak Air Bawah Tanah - RKH,Air (PDAM) & Pajak Air Bawah Tanah,6202,6200 - Beban Utilitas & Pemeliharaan - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6203 - BBM & Pemeliharaan Genset - RKH,BBM & Pemeliharaan Genset,6203,6200 - Beban Utilitas & Pemeliharaan - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6204 - Pemeliharaan Dispenser & Pompa - RKH,Pemeliharaan Dispenser & Pompa,6204,6200 - Beban Utilitas & Pemeliharaan - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6205 - Pemeliharaan Tangki & Instalasi - RKH,Pemeliharaan Tangki & Instalasi,6205,6200 - Beban Utilitas & Pemeliharaan - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6206 - Pemeliharaan Bangunan & Kanopi - RKH,Pemeliharaan Bangunan & Kanopi,6206,6200 - Beban Utilitas & Pemeliharaan - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6207 - Biaya Tera & Kalibrasi (Metrologi) - RKH,Biaya Tera & Kalibrasi (Metrologi),6207,6200 - Beban Utilitas & Pemeliharaan - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+"6208 - Kebersihan, Keamanan & K3 - RKH","Kebersihan, Keamanan & K3",6208,6200 - Beban Utilitas & Pemeliharaan - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6209 - Pemeliharaan Kendaraan Dinas - RKH,Pemeliharaan Kendaraan Dinas,6209,6200 - Beban Utilitas & Pemeliharaan - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6300 - Beban Kantor & Administrasi - RKH,Beban Kantor & Administrasi,6300,6000 - BEBAN OPERASIONAL - RKH,1,Expense,Profit and Loss,Indirect Expense,IDR,PT. ARJUNA TRI PATRA,0
+6301 - ATK & Fotokopi - RKH,ATK & Fotokopi,6301,6300 - Beban Kantor & Administrasi - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+"6302 - Telepon, Internet & Pulsa - RKH","Telepon, Internet & Pulsa",6302,6300 - Beban Kantor & Administrasi - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6303 - Perjalanan Dinas & Transport - RKH,Perjalanan Dinas & Transport,6303,6300 - Beban Kantor & Administrasi - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6304 - Transport Setoran ke Bank - RKH,Transport Setoran ke Bank,6304,6300 - Beban Kantor & Administrasi - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+"6305 - Iuran, Retribusi & Perizinan Rutin - RKH","Iuran, Retribusi & Perizinan Rutin",6305,6300 - Beban Kantor & Administrasi - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+"6306 - Jasa Profesional (Konsultan, Akuntan, Teknisi) - RKH","Jasa Profesional (Konsultan, Akuntan, Teknisi)",6306,6300 - Beban Kantor & Administrasi - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6307 - Beban Kantor Lainnya - RKH,Beban Kantor Lainnya,6307,6300 - Beban Kantor & Administrasi - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6308 - Beban Langganan Sistem & Hosting - RKH,Beban Langganan Sistem & Hosting,6308,6300 - Beban Kantor & Administrasi - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6400 - Beban Bank & Transaksi Non-Tunai - RKH,Beban Bank & Transaksi Non-Tunai,6400,6000 - BEBAN OPERASIONAL - RKH,1,Expense,Profit and Loss,Indirect Expense,IDR,PT. ARJUNA TRI PATRA,0
+6401 - Biaya Administrasi Bank - RKH,Biaya Administrasi Bank,6401,6400 - Beban Bank & Transaksi Non-Tunai - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6402 - MDR / Fee EDC - RKH,MDR / Fee EDC,6402,6400 - Beban Bank & Transaksi Non-Tunai - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6403 - MDR / Fee QRIS - RKH,MDR / Fee QRIS,6403,6400 - Beban Bank & Transaksi Non-Tunai - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6500 - Beban Penyusutan & Amortisasi - RKH,Beban Penyusutan & Amortisasi,6500,6000 - BEBAN OPERASIONAL - RKH,1,Expense,Profit and Loss,Depreciation,IDR,PT. ARJUNA TRI PATRA,0
+6501 - Penyusutan Bangunan & Kanopi - RKH,Penyusutan Bangunan & Kanopi,6501,6500 - Beban Penyusutan & Amortisasi - RKH,0,Expense,Profit and Loss,Depreciation,IDR,PT. ARJUNA TRI PATRA,0
+6502 - Penyusutan Tangki Pendam & Instalasi - RKH,Penyusutan Tangki Pendam & Instalasi,6502,6500 - Beban Penyusutan & Amortisasi - RKH,0,Expense,Profit and Loss,Depreciation,IDR,PT. ARJUNA TRI PATRA,0
+6503 - Penyusutan Dispenser & Pompa - RKH,Penyusutan Dispenser & Pompa,6503,6500 - Beban Penyusutan & Amortisasi - RKH,0,Expense,Profit and Loss,Depreciation,IDR,PT. ARJUNA TRI PATRA,0
+6504 - Penyusutan Mesin & Genset - RKH,Penyusutan Mesin & Genset,6504,6500 - Beban Penyusutan & Amortisasi - RKH,0,Expense,Profit and Loss,Depreciation,IDR,PT. ARJUNA TRI PATRA,0
+6505 - Penyusutan Kendaraan - RKH,Penyusutan Kendaraan,6505,6500 - Beban Penyusutan & Amortisasi - RKH,0,Expense,Profit and Loss,Depreciation,IDR,PT. ARJUNA TRI PATRA,0
+6506 - Penyusutan Inventaris Kantor & Peralatan - RKH,Penyusutan Inventaris Kantor & Peralatan,6506,6500 - Beban Penyusutan & Amortisasi - RKH,0,Expense,Profit and Loss,Depreciation,IDR,PT. ARJUNA TRI PATRA,0
+6507 - Amortisasi Perijinan SPBU - RKH,Amortisasi Perijinan SPBU,6507,6500 - Beban Penyusutan & Amortisasi - RKH,0,Expense,Profit and Loss,Depreciation,IDR,PT. ARJUNA TRI PATRA,0
+6600 - Beban Operasional Lainnya - RKH,Beban Operasional Lainnya,6600,6000 - BEBAN OPERASIONAL - RKH,1,Expense,Profit and Loss,Indirect Expense,IDR,PT. ARJUNA TRI PATRA,0
+6601 - Selisih Kurang Setor Ditanggung Perusahaan - RKH,Selisih Kurang Setor Ditanggung Perusahaan,6601,6600 - Beban Operasional Lainnya - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6602 - Beban Penghapusan Piutang (Write Off) - RKH,Beban Penghapusan Piutang (Write Off),6602,6600 - Beban Operasional Lainnya - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+6603 - Pembulatan - RKH,Pembulatan,6603,6600 - Beban Operasional Lainnya - RKH,0,Expense,Profit and Loss,Round Off,IDR,PT. ARJUNA TRI PATRA,0
+6604 - Pembulatan Saldo Pembuka - RKH,Pembulatan Saldo Pembuka,6604,6600 - Beban Operasional Lainnya - RKH,0,Expense,Profit and Loss,Round Off for Opening,IDR,PT. ARJUNA TRI PATRA,0
+6605 - Beban Operasional Lain-lain - RKH,Beban Operasional Lain-lain,6605,6600 - Beban Operasional Lainnya - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+7000 - PAJAK FINAL & POS NON-DEDUCTIBLE - RKH,PAJAK FINAL & POS NON-DEDUCTIBLE,7000,,1,Expense,Profit and Loss,,IDR,PT. ARJUNA TRI PATRA,0
+7100 - PPh Pasal 22 Final atas Penebusan BBM - RKH,PPh Pasal 22 Final atas Penebusan BBM,7100,7000 - PAJAK FINAL & POS NON-DEDUCTIBLE - RKH,1,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+7101 - PPh 22 Final - Pertalite - RKH,PPh 22 Final - Pertalite,7101,7100 - PPh Pasal 22 Final atas Penebusan BBM - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+7102 - PPh 22 Final - Pertamax - RKH,PPh 22 Final - Pertamax,7102,7100 - PPh Pasal 22 Final atas Penebusan BBM - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+7103 - PPh 22 Final - Pertamax Turbo - RKH,PPh 22 Final - Pertamax Turbo,7103,7100 - PPh Pasal 22 Final atas Penebusan BBM - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+7104 - PPh 22 Final - Bio Solar / Solar - RKH,PPh 22 Final - Bio Solar / Solar,7104,7100 - PPh Pasal 22 Final atas Penebusan BBM - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+7105 - PPh 22 Final - Dexlite - RKH,PPh 22 Final - Dexlite,7105,7100 - PPh Pasal 22 Final atas Penebusan BBM - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+7106 - PPh 22 Final - Pertamina Dex - RKH,PPh 22 Final - Pertamina Dex,7106,7100 - PPh Pasal 22 Final atas Penebusan BBM - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+7107 - PPh 22 Final - Premium - RKH,PPh 22 Final - Premium,7107,7100 - PPh Pasal 22 Final atas Penebusan BBM - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+7108 - PPh 22 Final - Minyak Tanah / PLK - RKH,PPh 22 Final - Minyak Tanah / PLK,7108,7100 - PPh Pasal 22 Final atas Penebusan BBM - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+7200 - Beban Non-Deductible (Koreksi Fiskal) - RKH,Beban Non-Deductible (Koreksi Fiskal),7200,7000 - PAJAK FINAL & POS NON-DEDUCTIBLE - RKH,1,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+7201 - Sumbangan & Representasi - RKH,Sumbangan & Representasi,7201,7200 - Beban Non-Deductible (Koreksi Fiskal) - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+7202 - Entertainment & Insentif Tanpa Bukti Formal - RKH,Entertainment & Insentif Tanpa Bukti Formal,7202,7200 - Beban Non-Deductible (Koreksi Fiskal) - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+7203 - Sanksi & Denda Pajak - RKH,Sanksi & Denda Pajak,7203,7200 - Beban Non-Deductible (Koreksi Fiskal) - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+7204 - Beban Non-Deductible Lainnya - RKH,Beban Non-Deductible Lainnya,7204,7200 - Beban Non-Deductible (Koreksi Fiskal) - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+7300 - Pajak Final Lainnya - RKH,Pajak Final Lainnya,7300,7000 - PAJAK FINAL & POS NON-DEDUCTIBLE - RKH,1,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+7301 - PPh Final atas Bunga & Jasa Giro Bank - RKH,PPh Final atas Bunga & Jasa Giro Bank,7301,7300 - Pajak Final Lainnya - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+7302 - PPh Final atas Sewa Ditanggung Perusahaan - RKH,PPh Final atas Sewa Ditanggung Perusahaan,7302,7300 - Pajak Final Lainnya - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+8000 - PENDAPATAN LAIN-LAIN - RKH,PENDAPATAN LAIN-LAIN,8000,,1,Income,Profit and Loss,,IDR,PT. ARJUNA TRI PATRA,0
+8100 - Jasa Giro & Bunga Bank - RKH,Jasa Giro & Bunga Bank,8100,8000 - PENDAPATAN LAIN-LAIN - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+8200 - Laba Penjualan / Pelepasan Aset Tetap - RKH,Laba Penjualan / Pelepasan Aset Tetap,8200,8000 - PENDAPATAN LAIN-LAIN - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+8300 - Selisih Lebih Setor Tidak Teridentifikasi - RKH,Selisih Lebih Setor Tidak Teridentifikasi,8300,8000 - PENDAPATAN LAIN-LAIN - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+8400 - Keuntungan Selisih Kurs - RKH,Keuntungan Selisih Kurs,8400,8000 - PENDAPATAN LAIN-LAIN - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+8500 - Keuntungan Selisih Kurs Belum Terealisasi - RKH,Keuntungan Selisih Kurs Belum Terealisasi,8500,8000 - PENDAPATAN LAIN-LAIN - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+8700 - Pendapatan Lain-lain - RKH,Pendapatan Lain-lain,8700,8000 - PENDAPATAN LAIN-LAIN - RKH,0,Income,Profit and Loss,Income Account,IDR,PT. ARJUNA TRI PATRA,0
+9000 - BEBAN LAIN-LAIN - RKH,BEBAN LAIN-LAIN,9000,,1,Expense,Profit and Loss,,IDR,PT. ARJUNA TRI PATRA,0
+9100 - Beban Bunga Pinjaman Bank - RKH,Beban Bunga Pinjaman Bank,9100,9000 - BEBAN LAIN-LAIN - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+9200 - Rugi Penjualan / Pelepasan Aset Tetap - RKH,Rugi Penjualan / Pelepasan Aset Tetap,9200,9000 - BEBAN LAIN-LAIN - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+9300 - Kerugian Selisih Kurs - RKH,Kerugian Selisih Kurs,9300,9000 - BEBAN LAIN-LAIN - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0
+9400 - Beban Lain-lain - RKH,Beban Lain-lain,9400,9000 - BEBAN LAIN-LAIN - RKH,0,Expense,Profit and Loss,Expense Account,IDR,PT. ARJUNA TRI PATRA,0

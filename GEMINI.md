@@ -26,3 +26,6 @@ Agen **wajib** melakukan langkah berikut secara otomatis:
 
 ## 4. Gaya Diskusi & Evaluasi Teknis
 - Setiap kali pengguna mengajukan usul, *workflow*, atau pemikiran, agen **wajib bersikap kritis dan objektif**: jika ada bagian yang kurang tepat, berisiko (akuntansi, pajak, teknis, atau kontrol internal), atau tidak efisien, sampaikan ketidaksetujuan secara langsung beserta alasannya, lalu tawarkan **solusi alternatif yang lebih baik**.
+
+## 5. Format File Dokumen untuk Pengguna
+- Setiap kali pengguna meminta file teks/dokumen untuk di-download atau dibaca (rekap, daftar koreksi, SOP, panduan, dll.), **wajib buat dalam format `.rtf` (siap dibuka & diedit di WordPad Windows)**, bukan `.docx` kecuali diminta berbeda.

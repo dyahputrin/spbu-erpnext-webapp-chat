@@ -1,0 +1,223 @@
+name,account_name,account_number,parent_account,is_group,root_type,report_type,account_type,account_currency,company,disabled
+1000 - ASET - MLG,ASET,1000,,1,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1100 - Aset Lancar - MLG,Aset Lancar,1100,1000 - ASET - MLG,1,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1110 - Kas - MLG,Kas,1110,1100 - Aset Lancar - MLG,1,Asset,Balance Sheet,Cash,IDR,PT. DUA PUTRI AIRLANGGA,0
+1111 - Brankas (Kas Besar) - MLG,Brankas (Kas Besar),1111,1110 - Kas - MLG,0,Asset,Balance Sheet,Cash,IDR,PT. DUA PUTRI AIRLANGGA,0
+1112 - Kas Kecil (Petty Cash) - MLG,Kas Kecil (Petty Cash),1112,1110 - Kas - MLG,0,Asset,Balance Sheet,Cash,IDR,PT. DUA PUTRI AIRLANGGA,0
+1113 - Kas Shift - Transit Setoran Operator - MLG,Kas Shift - Transit Setoran Operator,1113,1110 - Kas - MLG,0,Asset,Balance Sheet,Cash,IDR,PT. DUA PUTRI AIRLANGGA,0
+1114 - Kas Non-BBM (Oli & LPG) - MLG,Kas Non-BBM (Oli & LPG),1114,1110 - Kas - MLG,0,Asset,Balance Sheet,Cash,IDR,PT. DUA PUTRI AIRLANGGA,0
+1115 - Kas Gaji - MLG,Kas Gaji,1115,1110 - Kas - MLG,0,Asset,Balance Sheet,Cash,IDR,PT. DUA PUTRI AIRLANGGA,0
+1120 - Bank - MLG,Bank,1120,1100 - Aset Lancar - MLG,1,Asset,Balance Sheet,Bank,IDR,PT. DUA PUTRI AIRLANGGA,0
+1121 - Bank Operasional 1 - MLG,Bank Operasional 1,1121,1120 - Bank - MLG,0,Asset,Balance Sheet,Bank,IDR,PT. DUA PUTRI AIRLANGGA,0
+1122 - Bank Operasional 2 - MLG,Bank Operasional 2,1122,1120 - Bank - MLG,0,Asset,Balance Sheet,Bank,IDR,PT. DUA PUTRI AIRLANGGA,0
+1123 - Bank Penebusan DO Pertamina - MLG,Bank Penebusan DO Pertamina,1123,1120 - Bank - MLG,0,Asset,Balance Sheet,Bank,IDR,PT. DUA PUTRI AIRLANGGA,0
+1124 - Bank Penerimaan EDC / QRIS - MLG,Bank Penerimaan EDC / QRIS,1124,1120 - Bank - MLG,0,Asset,Balance Sheet,Bank,IDR,PT. DUA PUTRI AIRLANGGA,0
+11201 - Bank BNI 1380 (Operasional & DO) - MLG,Bank BNI 1380 (Operasional & DO),11201,1120 - Bank - MLG,0,Asset,Balance Sheet,Bank,IDR,PT. DUA PUTRI AIRLANGGA,0
+"11202 - Bank Mandiri 9232 (EDC, QRIS, MyPertamina) - MLG","Bank Mandiri 9232 (EDC, QRIS, MyPertamina)",11202,1120 - Bank - MLG,0,Asset,Balance Sheet,Bank,IDR,PT. DUA PUTRI AIRLANGGA,0
+"11203 - Bank BNI 0408 (EDC, QRIS) - MLG","Bank BNI 0408 (EDC, QRIS)",11203,1120 - Bank - MLG,0,Asset,Balance Sheet,Bank,IDR,PT. DUA PUTRI AIRLANGGA,0
+1130 - Piutang - MLG,Piutang,1130,1100 - Aset Lancar - MLG,1,Asset,Balance Sheet,Receivable,IDR,PT. DUA PUTRI AIRLANGGA,0
+1131 - Piutang Usaha - MLG,Piutang Usaha,1131,1130 - Piutang - MLG,0,Asset,Balance Sheet,Receivable,IDR,PT. DUA PUTRI AIRLANGGA,0
+1132 - Piutang EDC - Belum Settlement - MLG,Piutang EDC - Belum Settlement,1132,1130 - Piutang - MLG,0,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1133 - Piutang QRIS - Belum Settlement - MLG,Piutang QRIS - Belum Settlement,1133,1130 - Piutang - MLG,0,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1134 - Piutang Karyawan / Kasbon - MLG,Piutang Karyawan / Kasbon,1134,1130 - Piutang - MLG,0,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1135 - Piutang Selisih Kurang Setor Shift - MLG,Piutang Selisih Kurang Setor Shift,1135,1130 - Piutang - MLG,0,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1136 - Piutang EDC MyPertamina - Belum Settlement - MLG,Piutang EDC MyPertamina - Belum Settlement,1136,1130 - Piutang - MLG,0,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1137 - Piutang EDC Mandiri - Belum Settlement - MLG,Piutang EDC Mandiri - Belum Settlement,1137,1130 - Piutang - MLG,0,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1138 - Piutang EDC BRI - Belum Settlement - MLG,Piutang EDC BRI - Belum Settlement,1138,1130 - Piutang - MLG,0,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1139 - Piutang EDC BNI - Belum Settlement - MLG,Piutang EDC BNI - Belum Settlement,1139,1130 - Piutang - MLG,0,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1140 - Uang Muka & Deposit - MLG,Uang Muka & Deposit,1140,1100 - Aset Lancar - MLG,1,Asset,Balance Sheet,Current Asset,IDR,PT. DUA PUTRI AIRLANGGA,0
+1141 - Uang Muka DO Pertamina (Deposit Tebus) - MLG,Uang Muka DO Pertamina (Deposit Tebus),1141,1140 - Uang Muka & Deposit - MLG,0,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1142 - Uang Muka Pembelian Non-BBM - MLG,Uang Muka Pembelian Non-BBM,1142,1140 - Uang Muka & Deposit - MLG,0,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1143 - Uang Muka Biaya & Sewa Dibayar Dimuka - MLG,Uang Muka Biaya & Sewa Dibayar Dimuka,1143,1140 - Uang Muka & Deposit - MLG,0,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1144 - Uang Muka Dibayar ke Supplier - MLG,Uang Muka Dibayar ke Supplier,1144,1140 - Uang Muka & Deposit - MLG,0,Asset,Balance Sheet,Payable,IDR,PT. DUA PUTRI AIRLANGGA,0
+1150 - Persediaan - MLG,Persediaan,1150,1100 - Aset Lancar - MLG,1,Asset,Balance Sheet,Stock,IDR,PT. DUA PUTRI AIRLANGGA,0
+1151 - Persediaan BBM - MLG,Persediaan BBM,1151,1150 - Persediaan - MLG,0,Asset,Balance Sheet,Stock,IDR,PT. DUA PUTRI AIRLANGGA,0
+"1152 - Persediaan Non-BBM (Pelumas, LPG, Mitan) - MLG","Persediaan Non-BBM (Pelumas, LPG, Mitan)",1152,1150 - Persediaan - MLG,0,Asset,Balance Sheet,Stock,IDR,PT. DUA PUTRI AIRLANGGA,0
+1153 - Persediaan BBM Dalam Perjalanan - MLG,Persediaan BBM Dalam Perjalanan,1153,1150 - Persediaan - MLG,0,Asset,Balance Sheet,Stock,IDR,PT. DUA PUTRI AIRLANGGA,0
+1160 - Pajak Dibayar Dimuka - MLG,Pajak Dibayar Dimuka,1160,1100 - Aset Lancar - MLG,1,Asset,Balance Sheet,Current Asset,IDR,PT. DUA PUTRI AIRLANGGA,0
+1161 - PPN Masukan - MLG,PPN Masukan,1161,1160 - Pajak Dibayar Dimuka - MLG,0,Asset,Balance Sheet,Tax,IDR,PT. DUA PUTRI AIRLANGGA,0
+1162 - PPh Pasal 23 Dipotong Pihak Lain - MLG,PPh Pasal 23 Dipotong Pihak Lain,1162,1160 - Pajak Dibayar Dimuka - MLG,0,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1163 - PPh Pasal 25 Dibayar Dimuka - MLG,PPh Pasal 25 Dibayar Dimuka,1163,1160 - Pajak Dibayar Dimuka - MLG,0,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1200 - Aset Tetap - MLG,Aset Tetap,1200,1000 - ASET - MLG,1,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1210 - Tanah - MLG,Tanah,1210,1200 - Aset Tetap - MLG,0,Asset,Balance Sheet,Fixed Asset,IDR,PT. DUA PUTRI AIRLANGGA,0
+1220 - Bangunan & Kanopi - MLG,Bangunan & Kanopi,1220,1200 - Aset Tetap - MLG,1,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1221 - Harga Perolehan Bangunan & Kanopi - MLG,Harga Perolehan Bangunan & Kanopi,1221,1220 - Bangunan & Kanopi - MLG,0,Asset,Balance Sheet,Fixed Asset,IDR,PT. DUA PUTRI AIRLANGGA,0
+1222 - Akumulasi Penyusutan Bangunan & Kanopi - MLG,Akumulasi Penyusutan Bangunan & Kanopi,1222,1220 - Bangunan & Kanopi - MLG,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,PT. DUA PUTRI AIRLANGGA,0
+1230 - Tangki Pendam & Instalasi Pipa - MLG,Tangki Pendam & Instalasi Pipa,1230,1200 - Aset Tetap - MLG,1,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1231 - Harga Perolehan Tangki Pendam & Instalasi - MLG,Harga Perolehan Tangki Pendam & Instalasi,1231,1230 - Tangki Pendam & Instalasi Pipa - MLG,0,Asset,Balance Sheet,Fixed Asset,IDR,PT. DUA PUTRI AIRLANGGA,0
+1232 - Akumulasi Penyusutan Tangki Pendam & Instalasi - MLG,Akumulasi Penyusutan Tangki Pendam & Instalasi,1232,1230 - Tangki Pendam & Instalasi Pipa - MLG,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,PT. DUA PUTRI AIRLANGGA,0
+1240 - Dispenser & Pompa - MLG,Dispenser & Pompa,1240,1200 - Aset Tetap - MLG,1,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1241 - Harga Perolehan Dispenser & Pompa - MLG,Harga Perolehan Dispenser & Pompa,1241,1240 - Dispenser & Pompa - MLG,0,Asset,Balance Sheet,Fixed Asset,IDR,PT. DUA PUTRI AIRLANGGA,0
+1242 - Akumulasi Penyusutan Dispenser & Pompa - MLG,Akumulasi Penyusutan Dispenser & Pompa,1242,1240 - Dispenser & Pompa - MLG,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,PT. DUA PUTRI AIRLANGGA,0
+1250 - Mesin & Genset - MLG,Mesin & Genset,1250,1200 - Aset Tetap - MLG,1,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1251 - Harga Perolehan Mesin & Genset - MLG,Harga Perolehan Mesin & Genset,1251,1250 - Mesin & Genset - MLG,0,Asset,Balance Sheet,Fixed Asset,IDR,PT. DUA PUTRI AIRLANGGA,0
+1252 - Akumulasi Penyusutan Mesin & Genset - MLG,Akumulasi Penyusutan Mesin & Genset,1252,1250 - Mesin & Genset - MLG,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,PT. DUA PUTRI AIRLANGGA,0
+1260 - Kendaraan - MLG,Kendaraan,1260,1200 - Aset Tetap - MLG,1,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1261 - Harga Perolehan Kendaraan - MLG,Harga Perolehan Kendaraan,1261,1260 - Kendaraan - MLG,0,Asset,Balance Sheet,Fixed Asset,IDR,PT. DUA PUTRI AIRLANGGA,0
+1262 - Akumulasi Penyusutan Kendaraan - MLG,Akumulasi Penyusutan Kendaraan,1262,1260 - Kendaraan - MLG,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,PT. DUA PUTRI AIRLANGGA,0
+1270 - Inventaris Kantor & Peralatan - MLG,Inventaris Kantor & Peralatan,1270,1200 - Aset Tetap - MLG,1,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1271 - Harga Perolehan Inventaris Kantor & Peralatan - MLG,Harga Perolehan Inventaris Kantor & Peralatan,1271,1270 - Inventaris Kantor & Peralatan - MLG,0,Asset,Balance Sheet,Fixed Asset,IDR,PT. DUA PUTRI AIRLANGGA,0
+1272 - Akumulasi Penyusutan Inventaris Kantor & Peralatan - MLG,Akumulasi Penyusutan Inventaris Kantor & Peralatan,1272,1270 - Inventaris Kantor & Peralatan - MLG,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,PT. DUA PUTRI AIRLANGGA,0
+1280 - Aset Dalam Penyelesaian - MLG,Aset Dalam Penyelesaian,1280,1200 - Aset Tetap - MLG,0,Asset,Balance Sheet,Capital Work in Progress,IDR,PT. DUA PUTRI AIRLANGGA,0
+1300 - Aset Tak Berwujud - MLG,Aset Tak Berwujud,1300,1000 - ASET - MLG,1,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1310 - Perijinan SPBU & Hak Usaha - MLG,Perijinan SPBU & Hak Usaha,1310,1300 - Aset Tak Berwujud - MLG,1,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1311 - Harga Perolehan Perijinan SPBU - MLG,Harga Perolehan Perijinan SPBU,1311,1310 - Perijinan SPBU & Hak Usaha - MLG,0,Asset,Balance Sheet,Fixed Asset,IDR,PT. DUA PUTRI AIRLANGGA,0
+1312 - Akumulasi Amortisasi Perijinan SPBU - MLG,Akumulasi Amortisasi Perijinan SPBU,1312,1310 - Perijinan SPBU & Hak Usaha - MLG,0,Asset,Balance Sheet,Accumulated Depreciation,IDR,PT. DUA PUTRI AIRLANGGA,0
+1900 - Akun Sementara - Aset - MLG,Akun Sementara - Aset,1900,1000 - ASET - MLG,1,Asset,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+1910 - Saldo Pembuka Sementara (Temporary Opening) - MLG,Saldo Pembuka Sementara (Temporary Opening),1910,1900 - Akun Sementara - Aset - MLG,0,Asset,Balance Sheet,Temporary,IDR,PT. DUA PUTRI AIRLANGGA,0
+2000 - KEWAJIBAN - MLG,KEWAJIBAN,2000,,1,Liability,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+2100 - Kewajiban Lancar - MLG,Kewajiban Lancar,2100,2000 - KEWAJIBAN - MLG,1,Liability,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+2110 - Hutang Usaha - MLG,Hutang Usaha,2110,2100 - Kewajiban Lancar - MLG,1,Liability,Balance Sheet,Payable,IDR,PT. DUA PUTRI AIRLANGGA,0
+2111 - Hutang Usaha - Pertamina - MLG,Hutang Usaha - Pertamina,2111,2110 - Hutang Usaha - MLG,0,Liability,Balance Sheet,Payable,IDR,PT. DUA PUTRI AIRLANGGA,0
+2112 - Hutang Usaha - Supplier Non-BBM - MLG,Hutang Usaha - Supplier Non-BBM,2112,2110 - Hutang Usaha - MLG,0,Liability,Balance Sheet,Payable,IDR,PT. DUA PUTRI AIRLANGGA,0
+2113 - Hutang Usaha - Umum - MLG,Hutang Usaha - Umum,2113,2110 - Hutang Usaha - MLG,0,Liability,Balance Sheet,Payable,IDR,PT. DUA PUTRI AIRLANGGA,0
+2120 - Hutang Biaya & Akrual - MLG,Hutang Biaya & Akrual,2120,2100 - Kewajiban Lancar - MLG,1,Liability,Balance Sheet,Current Liability,IDR,PT. DUA PUTRI AIRLANGGA,0
+2121 - Biaya Yang Masih Harus Dibayar - MLG,Biaya Yang Masih Harus Dibayar,2121,2120 - Hutang Biaya & Akrual - MLG,0,Liability,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+2122 - Hutang Gaji & Tunjangan - MLG,Hutang Gaji & Tunjangan,2122,2120 - Hutang Biaya & Akrual - MLG,0,Liability,Balance Sheet,Payable,IDR,PT. DUA PUTRI AIRLANGGA,0
+2123 - Hutang BPJS & Jaminan Sosial - MLG,Hutang BPJS & Jaminan Sosial,2123,2120 - Hutang Biaya & Akrual - MLG,0,Liability,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+2130 - Hutang Pajak - MLG,Hutang Pajak,2130,2100 - Kewajiban Lancar - MLG,1,Liability,Balance Sheet,Current Liability,IDR,PT. DUA PUTRI AIRLANGGA,0
+2131 - PPN Keluaran - MLG,PPN Keluaran,2131,2130 - Hutang Pajak - MLG,0,Liability,Balance Sheet,Tax,IDR,PT. DUA PUTRI AIRLANGGA,0
+2132 - Hutang PPh Pasal 21 - MLG,Hutang PPh Pasal 21,2132,2130 - Hutang Pajak - MLG,0,Liability,Balance Sheet,Tax,IDR,PT. DUA PUTRI AIRLANGGA,0
+2133 - Hutang PPh Pasal 23 - MLG,Hutang PPh Pasal 23,2133,2130 - Hutang Pajak - MLG,0,Liability,Balance Sheet,Tax,IDR,PT. DUA PUTRI AIRLANGGA,0
+2134 - Hutang PPh Pasal 4 Ayat 2 - MLG,Hutang PPh Pasal 4 Ayat 2,2134,2130 - Hutang Pajak - MLG,0,Liability,Balance Sheet,Tax,IDR,PT. DUA PUTRI AIRLANGGA,0
+2135 - Hutang PPh Badan (Pasal 29) - MLG,Hutang PPh Badan (Pasal 29),2135,2130 - Hutang Pajak - MLG,0,Liability,Balance Sheet,Tax,IDR,PT. DUA PUTRI AIRLANGGA,0
+2136 - Hutang Pajak Daerah & Retribusi - MLG,Hutang Pajak Daerah & Retribusi,2136,2130 - Hutang Pajak - MLG,0,Liability,Balance Sheet,Tax,IDR,PT. DUA PUTRI AIRLANGGA,0
+2140 - Titipan & Selisih - MLG,Titipan & Selisih,2140,2100 - Kewajiban Lancar - MLG,1,Liability,Balance Sheet,Current Liability,IDR,PT. DUA PUTRI AIRLANGGA,0
+2141 - Titipan Selisih Lebih Setor Shift - MLG,Titipan Selisih Lebih Setor Shift,2141,2140 - Titipan & Selisih - MLG,0,Liability,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+2142 - Pendapatan Sewa Diterima Dimuka - MLG,Pendapatan Sewa Diterima Dimuka,2142,2140 - Titipan & Selisih - MLG,0,Liability,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+2143 - Uang Muka Diterima dari Pelanggan - MLG,Uang Muka Diterima dari Pelanggan,2143,2140 - Titipan & Selisih - MLG,0,Liability,Balance Sheet,Receivable,IDR,PT. DUA PUTRI AIRLANGGA,0
+2150 - Kewajiban Stok & Aset Belum Ditagih - MLG,Kewajiban Stok & Aset Belum Ditagih,2150,2100 - Kewajiban Lancar - MLG,1,Liability,Balance Sheet,Current Liability,IDR,PT. DUA PUTRI AIRLANGGA,0
+2151 - Persediaan Diterima Belum Ditagih - MLG,Persediaan Diterima Belum Ditagih,2151,2150 - Kewajiban Stok & Aset Belum Ditagih - MLG,0,Liability,Balance Sheet,Stock Received But Not Billed,IDR,PT. DUA PUTRI AIRLANGGA,0
+2152 - Aset Tetap Diterima Belum Ditagih - MLG,Aset Tetap Diterima Belum Ditagih,2152,2150 - Kewajiban Stok & Aset Belum Ditagih - MLG,0,Liability,Balance Sheet,Asset Received But Not Billed,IDR,PT. DUA PUTRI AIRLANGGA,0
+2153 - Jasa Diterima Belum Ditagih - MLG,Jasa Diterima Belum Ditagih,2153,2150 - Kewajiban Stok & Aset Belum Ditagih - MLG,0,Liability,Balance Sheet,Service Received But Not Billed,IDR,PT. DUA PUTRI AIRLANGGA,0
+2160 - Hutang Bank Jangka Pendek - MLG,Hutang Bank Jangka Pendek,2160,2100 - Kewajiban Lancar - MLG,0,Liability,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+2170 - Laba Rugi Antar Perusahaan Belum Terealisasi - MLG,Laba Rugi Antar Perusahaan Belum Terealisasi,2170,2100 - Kewajiban Lancar - MLG,0,Liability,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+2180 - Hutang Kepada Pemilik / Pemegang Saham - MLG,Hutang Kepada Pemilik / Pemegang Saham,2180,2100 - Kewajiban Lancar - MLG,0,Liability,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+2200 - Kewajiban Jangka Panjang - MLG,Kewajiban Jangka Panjang,2200,2000 - KEWAJIBAN - MLG,1,Liability,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+2210 - Hutang Bank Jangka Panjang - MLG,Hutang Bank Jangka Panjang,2210,2200 - Kewajiban Jangka Panjang - MLG,0,Liability,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+2220 - Hutang Pemilik / Pihak Berelasi - MLG,Hutang Pemilik / Pihak Berelasi,2220,2200 - Kewajiban Jangka Panjang - MLG,0,Liability,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+3000 - EKUITAS - MLG,EKUITAS,3000,,1,Equity,Balance Sheet,,IDR,PT. DUA PUTRI AIRLANGGA,0
+3100 - Modal Disetor - MLG,Modal Disetor,3100,3000 - EKUITAS - MLG,0,Equity,Balance Sheet,Equity,IDR,PT. DUA PUTRI AIRLANGGA,0
+3200 - Prive / Pengambilan Pemilik - MLG,Prive / Pengambilan Pemilik,3200,3000 - EKUITAS - MLG,0,Equity,Balance Sheet,Equity,IDR,PT. DUA PUTRI AIRLANGGA,0
+3300 - Laba Ditahan - MLG,Laba Ditahan,3300,3000 - EKUITAS - MLG,0,Equity,Balance Sheet,Equity,IDR,PT. DUA PUTRI AIRLANGGA,0
+3400 - Laba (Rugi) Tahun Berjalan - MLG,Laba (Rugi) Tahun Berjalan,3400,3000 - EKUITAS - MLG,0,Equity,Balance Sheet,Equity,IDR,PT. DUA PUTRI AIRLANGGA,0
+3900 - Ekuitas Saldo Pembuka (Opening Balance Equity) - MLG,Ekuitas Saldo Pembuka (Opening Balance Equity),3900,3000 - EKUITAS - MLG,0,Equity,Balance Sheet,Equity,IDR,PT. DUA PUTRI AIRLANGGA,0
+4000 - PENDAPATAN - MLG,PENDAPATAN,4000,,1,Income,Profit and Loss,,IDR,PT. DUA PUTRI AIRLANGGA,0
+4100 - Pendapatan BBM - Objek PPh 22 Final - MLG,Pendapatan BBM - Objek PPh 22 Final,4100,4000 - PENDAPATAN - MLG,1,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+4101 - Penjualan Pertalite - MLG,Penjualan Pertalite,4101,4100 - Pendapatan BBM - Objek PPh 22 Final - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+4102 - Penjualan Pertamax - MLG,Penjualan Pertamax,4102,4100 - Pendapatan BBM - Objek PPh 22 Final - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+4103 - Penjualan Pertamax Turbo - MLG,Penjualan Pertamax Turbo,4103,4100 - Pendapatan BBM - Objek PPh 22 Final - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+4104 - Penjualan Bio Solar / Solar - MLG,Penjualan Bio Solar / Solar,4104,4100 - Pendapatan BBM - Objek PPh 22 Final - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+4105 - Penjualan Dexlite - MLG,Penjualan Dexlite,4105,4100 - Pendapatan BBM - Objek PPh 22 Final - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+4106 - Penjualan Pertamina Dex - MLG,Penjualan Pertamina Dex,4106,4100 - Pendapatan BBM - Objek PPh 22 Final - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+4107 - Penjualan Premium - MLG,Penjualan Premium,4107,4100 - Pendapatan BBM - Objek PPh 22 Final - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+4108 - Penjualan Minyak Tanah / PLK - MLG,Penjualan Minyak Tanah / PLK,4108,4100 - Pendapatan BBM - Objek PPh 22 Final - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+4200 - Pendapatan Non-BBM - Non Final - MLG,Pendapatan Non-BBM - Non Final,4200,4000 - PENDAPATAN - MLG,1,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+4201 - Penjualan Pelumas - MLG,Penjualan Pelumas,4201,4200 - Pendapatan Non-BBM - Non Final - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+4202 - Penjualan LPG / Bright Gas - MLG,Penjualan LPG / Bright Gas,4202,4200 - Pendapatan Non-BBM - Non Final - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+4203 - Penjualan Minimarket & Barang Lain - MLG,Penjualan Minimarket & Barang Lain,4203,4200 - Pendapatan Non-BBM - Non Final - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+4300 - Pendapatan Jasa & Sewa - Non Final - MLG,Pendapatan Jasa & Sewa - Non Final,4300,4000 - PENDAPATAN - MLG,1,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+4301 - Pendapatan Sewa Lahan / Tenant - MLG,Pendapatan Sewa Lahan / Tenant,4301,4300 - Pendapatan Jasa & Sewa - Non Final - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+4302 - Pendapatan Sewa ATM & Fasilitas - MLG,Pendapatan Sewa ATM & Fasilitas,4302,4300 - Pendapatan Jasa & Sewa - Non Final - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+"4303 - Pendapatan Jasa Lain (Nitrogen, Toilet, Cuci) - MLG","Pendapatan Jasa Lain (Nitrogen, Toilet, Cuci)",4303,4300 - Pendapatan Jasa & Sewa - Non Final - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+4400 - Potongan & Penyesuaian Penjualan - MLG,Potongan & Penyesuaian Penjualan,4400,4000 - PENDAPATAN - MLG,1,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+4401 - Diskon Penjualan / Konsumen - MLG,Diskon Penjualan / Konsumen,4401,4400 - Potongan & Penyesuaian Penjualan - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+4402 - Penyesuaian Penjualan - MLG,Penyesuaian Penjualan,4402,4400 - Potongan & Penyesuaian Penjualan - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+5000 - HARGA POKOK PENJUALAN - MLG,HARGA POKOK PENJUALAN,5000,,1,Expense,Profit and Loss,,IDR,PT. DUA PUTRI AIRLANGGA,0
+5100 - HPP BBM - MLG,HPP BBM,5100,5000 - HARGA POKOK PENJUALAN - MLG,1,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. DUA PUTRI AIRLANGGA,0
+5101 - HPP Pertalite - MLG,HPP Pertalite,5101,5100 - HPP BBM - MLG,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. DUA PUTRI AIRLANGGA,0
+5102 - HPP Pertamax - MLG,HPP Pertamax,5102,5100 - HPP BBM - MLG,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. DUA PUTRI AIRLANGGA,0
+5103 - HPP Pertamax Turbo - MLG,HPP Pertamax Turbo,5103,5100 - HPP BBM - MLG,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. DUA PUTRI AIRLANGGA,0
+5104 - HPP Bio Solar / Solar - MLG,HPP Bio Solar / Solar,5104,5100 - HPP BBM - MLG,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. DUA PUTRI AIRLANGGA,0
+5105 - HPP Dexlite - MLG,HPP Dexlite,5105,5100 - HPP BBM - MLG,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. DUA PUTRI AIRLANGGA,0
+5106 - HPP Pertamina Dex - MLG,HPP Pertamina Dex,5106,5100 - HPP BBM - MLG,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. DUA PUTRI AIRLANGGA,0
+5107 - HPP Premium - MLG,HPP Premium,5107,5100 - HPP BBM - MLG,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. DUA PUTRI AIRLANGGA,0
+5108 - HPP Minyak Tanah / PLK - MLG,HPP Minyak Tanah / PLK,5108,5100 - HPP BBM - MLG,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. DUA PUTRI AIRLANGGA,0
+5200 - HPP Non-BBM - MLG,HPP Non-BBM,5200,5000 - HARGA POKOK PENJUALAN - MLG,1,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. DUA PUTRI AIRLANGGA,0
+5201 - HPP Pelumas - MLG,HPP Pelumas,5201,5200 - HPP Non-BBM - MLG,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. DUA PUTRI AIRLANGGA,0
+5202 - HPP LPG / Bright Gas - MLG,HPP LPG / Bright Gas,5202,5200 - HPP Non-BBM - MLG,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. DUA PUTRI AIRLANGGA,0
+5203 - HPP Minimarket & Barang Lain - MLG,HPP Minimarket & Barang Lain,5203,5200 - HPP Non-BBM - MLG,0,Expense,Profit and Loss,Cost of Goods Sold,IDR,PT. DUA PUTRI AIRLANGGA,0
+5300 - Susut & Selisih Persediaan - MLG,Susut & Selisih Persediaan,5300,5000 - HARGA POKOK PENJUALAN - MLG,1,Expense,Profit and Loss,Stock Adjustment,IDR,PT. DUA PUTRI AIRLANGGA,0
+5301 - Susut Pengiriman BBM (DO vs Flowmeter) - MLG,Susut Pengiriman BBM (DO vs Flowmeter),5301,5300 - Susut & Selisih Persediaan - MLG,0,Expense,Profit and Loss,Stock Adjustment,IDR,PT. DUA PUTRI AIRLANGGA,0
+5302 - Susut Penguapan & Operasional Tangki - MLG,Susut Penguapan & Operasional Tangki,5302,5300 - Susut & Selisih Persediaan - MLG,0,Expense,Profit and Loss,Stock Adjustment,IDR,PT. DUA PUTRI AIRLANGGA,0
+5303 - Selisih Tera & Kalibrasi Dispenser - MLG,Selisih Tera & Kalibrasi Dispenser,5303,5300 - Susut & Selisih Persediaan - MLG,0,Expense,Profit and Loss,Stock Adjustment,IDR,PT. DUA PUTRI AIRLANGGA,0
+5304 - Selisih Stok Opname Non-BBM - MLG,Selisih Stok Opname Non-BBM,5304,5300 - Susut & Selisih Persediaan - MLG,0,Expense,Profit and Loss,Stock Adjustment,IDR,PT. DUA PUTRI AIRLANGGA,0
+5305 - Penyesuaian Persediaan - Umum - MLG,Penyesuaian Persediaan - Umum,5305,5300 - Susut & Selisih Persediaan - MLG,0,Expense,Profit and Loss,Stock Adjustment,IDR,PT. DUA PUTRI AIRLANGGA,0
+5400 - Beban Termasuk Dalam Penilaian Persediaan - MLG,Beban Termasuk Dalam Penilaian Persediaan,5400,5000 - HARGA POKOK PENJUALAN - MLG,1,Expense,Profit and Loss,,IDR,PT. DUA PUTRI AIRLANGGA,0
+5401 - Beban Angkut & Bongkar Masuk Persediaan - MLG,Beban Angkut & Bongkar Masuk Persediaan,5401,5400 - Beban Termasuk Dalam Penilaian Persediaan - MLG,0,Expense,Profit and Loss,Expenses Included In Valuation,IDR,PT. DUA PUTRI AIRLANGGA,0
+5402 - Beban Termasuk Dalam Penilaian Aset Tetap - MLG,Beban Termasuk Dalam Penilaian Aset Tetap,5402,5400 - Beban Termasuk Dalam Penilaian Persediaan - MLG,0,Expense,Profit and Loss,Expenses Included In Asset Valuation,IDR,PT. DUA PUTRI AIRLANGGA,0
+6000 - BEBAN OPERASIONAL - MLG,BEBAN OPERASIONAL,6000,,1,Expense,Profit and Loss,,IDR,PT. DUA PUTRI AIRLANGGA,0
+6100 - Beban Pegawai - MLG,Beban Pegawai,6100,6000 - BEBAN OPERASIONAL - MLG,1,Expense,Profit and Loss,Indirect Expense,IDR,PT. DUA PUTRI AIRLANGGA,0
+6101 - Gaji & Upah Operator - MLG,Gaji & Upah Operator,6101,6100 - Beban Pegawai - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6102 - Lembur - MLG,Lembur,6102,6100 - Beban Pegawai - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6103 - Tunjangan & Bonus - MLG,Tunjangan & Bonus,6103,6100 - Beban Pegawai - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6104 - BPJS & Jaminan Sosial - MLG,BPJS & Jaminan Sosial,6104,6100 - Beban Pegawai - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6105 - Reward Prestasi Operator - MLG,Reward Prestasi Operator,6105,6100 - Beban Pegawai - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6106 - Seragam & Perlengkapan Kerja - MLG,Seragam & Perlengkapan Kerja,6106,6100 - Beban Pegawai - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6200 - Beban Utilitas & Pemeliharaan - MLG,Beban Utilitas & Pemeliharaan,6200,6000 - BEBAN OPERASIONAL - MLG,1,Expense,Profit and Loss,Indirect Expense,IDR,PT. DUA PUTRI AIRLANGGA,0
+6201 - Listrik (PLN) - MLG,Listrik (PLN),6201,6200 - Beban Utilitas & Pemeliharaan - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6202 - Air (PDAM) & Pajak Air Bawah Tanah - MLG,Air (PDAM) & Pajak Air Bawah Tanah,6202,6200 - Beban Utilitas & Pemeliharaan - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6203 - BBM & Pemeliharaan Genset - MLG,BBM & Pemeliharaan Genset,6203,6200 - Beban Utilitas & Pemeliharaan - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6204 - Pemeliharaan Dispenser & Pompa - MLG,Pemeliharaan Dispenser & Pompa,6204,6200 - Beban Utilitas & Pemeliharaan - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6205 - Pemeliharaan Tangki & Instalasi - MLG,Pemeliharaan Tangki & Instalasi,6205,6200 - Beban Utilitas & Pemeliharaan - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6206 - Pemeliharaan Bangunan & Kanopi - MLG,Pemeliharaan Bangunan & Kanopi,6206,6200 - Beban Utilitas & Pemeliharaan - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6207 - Biaya Tera & Kalibrasi (Metrologi) - MLG,Biaya Tera & Kalibrasi (Metrologi),6207,6200 - Beban Utilitas & Pemeliharaan - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+"6208 - Kebersihan, Keamanan & K3 - MLG","Kebersihan, Keamanan & K3",6208,6200 - Beban Utilitas & Pemeliharaan - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6209 - Pemeliharaan Kendaraan Dinas - MLG,Pemeliharaan Kendaraan Dinas,6209,6200 - Beban Utilitas & Pemeliharaan - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6300 - Beban Kantor & Administrasi - MLG,Beban Kantor & Administrasi,6300,6000 - BEBAN OPERASIONAL - MLG,1,Expense,Profit and Loss,Indirect Expense,IDR,PT. DUA PUTRI AIRLANGGA,0
+6301 - ATK & Fotokopi - MLG,ATK & Fotokopi,6301,6300 - Beban Kantor & Administrasi - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+"6302 - Telepon, Internet & Pulsa - MLG","Telepon, Internet & Pulsa",6302,6300 - Beban Kantor & Administrasi - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6303 - Perjalanan Dinas & Transport - MLG,Perjalanan Dinas & Transport,6303,6300 - Beban Kantor & Administrasi - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6304 - Transport Setoran ke Bank - MLG,Transport Setoran ke Bank,6304,6300 - Beban Kantor & Administrasi - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+"6305 - Iuran, Retribusi & Perizinan Rutin - MLG","Iuran, Retribusi & Perizinan Rutin",6305,6300 - Beban Kantor & Administrasi - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+"6306 - Jasa Profesional (Konsultan, Akuntan, Teknisi) - MLG","Jasa Profesional (Konsultan, Akuntan, Teknisi)",6306,6300 - Beban Kantor & Administrasi - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6307 - Beban Kantor Lainnya - MLG,Beban Kantor Lainnya,6307,6300 - Beban Kantor & Administrasi - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6308 - Beban Langganan Sistem & Hosting - MLG,Beban Langganan Sistem & Hosting,6308,6300 - Beban Kantor & Administrasi - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6400 - Beban Bank & Transaksi Non-Tunai - MLG,Beban Bank & Transaksi Non-Tunai,6400,6000 - BEBAN OPERASIONAL - MLG,1,Expense,Profit and Loss,Indirect Expense,IDR,PT. DUA PUTRI AIRLANGGA,0
+6401 - Biaya Administrasi Bank - MLG,Biaya Administrasi Bank,6401,6400 - Beban Bank & Transaksi Non-Tunai - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6402 - MDR / Fee EDC - MLG,MDR / Fee EDC,6402,6400 - Beban Bank & Transaksi Non-Tunai - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6403 - MDR / Fee QRIS - MLG,MDR / Fee QRIS,6403,6400 - Beban Bank & Transaksi Non-Tunai - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6500 - Beban Penyusutan & Amortisasi - MLG,Beban Penyusutan & Amortisasi,6500,6000 - BEBAN OPERASIONAL - MLG,1,Expense,Profit and Loss,Depreciation,IDR,PT. DUA PUTRI AIRLANGGA,0
+6501 - Penyusutan Bangunan & Kanopi - MLG,Penyusutan Bangunan & Kanopi,6501,6500 - Beban Penyusutan & Amortisasi - MLG,0,Expense,Profit and Loss,Depreciation,IDR,PT. DUA PUTRI AIRLANGGA,0
+6502 - Penyusutan Tangki Pendam & Instalasi - MLG,Penyusutan Tangki Pendam & Instalasi,6502,6500 - Beban Penyusutan & Amortisasi - MLG,0,Expense,Profit and Loss,Depreciation,IDR,PT. DUA PUTRI AIRLANGGA,0
+6503 - Penyusutan Dispenser & Pompa - MLG,Penyusutan Dispenser & Pompa,6503,6500 - Beban Penyusutan & Amortisasi - MLG,0,Expense,Profit and Loss,Depreciation,IDR,PT. DUA PUTRI AIRLANGGA,0
+6504 - Penyusutan Mesin & Genset - MLG,Penyusutan Mesin & Genset,6504,6500 - Beban Penyusutan & Amortisasi - MLG,0,Expense,Profit and Loss,Depreciation,IDR,PT. DUA PUTRI AIRLANGGA,0
+6505 - Penyusutan Kendaraan - MLG,Penyusutan Kendaraan,6505,6500 - Beban Penyusutan & Amortisasi - MLG,0,Expense,Profit and Loss,Depreciation,IDR,PT. DUA PUTRI AIRLANGGA,0
+6506 - Penyusutan Inventaris Kantor & Peralatan - MLG,Penyusutan Inventaris Kantor & Peralatan,6506,6500 - Beban Penyusutan & Amortisasi - MLG,0,Expense,Profit and Loss,Depreciation,IDR,PT. DUA PUTRI AIRLANGGA,0
+6507 - Amortisasi Perijinan SPBU - MLG,Amortisasi Perijinan SPBU,6507,6500 - Beban Penyusutan & Amortisasi - MLG,0,Expense,Profit and Loss,Depreciation,IDR,PT. DUA PUTRI AIRLANGGA,0
+6600 - Beban Operasional Lainnya - MLG,Beban Operasional Lainnya,6600,6000 - BEBAN OPERASIONAL - MLG,1,Expense,Profit and Loss,Indirect Expense,IDR,PT. DUA PUTRI AIRLANGGA,0
+6601 - Selisih Kurang Setor Ditanggung Perusahaan - MLG,Selisih Kurang Setor Ditanggung Perusahaan,6601,6600 - Beban Operasional Lainnya - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6602 - Beban Penghapusan Piutang (Write Off) - MLG,Beban Penghapusan Piutang (Write Off),6602,6600 - Beban Operasional Lainnya - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+6603 - Pembulatan - MLG,Pembulatan,6603,6600 - Beban Operasional Lainnya - MLG,0,Expense,Profit and Loss,Round Off,IDR,PT. DUA PUTRI AIRLANGGA,0
+6604 - Pembulatan Saldo Pembuka - MLG,Pembulatan Saldo Pembuka,6604,6600 - Beban Operasional Lainnya - MLG,0,Expense,Profit and Loss,Round Off for Opening,IDR,PT. DUA PUTRI AIRLANGGA,0
+6605 - Beban Operasional Lain-lain - MLG,Beban Operasional Lain-lain,6605,6600 - Beban Operasional Lainnya - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+7000 - PAJAK FINAL & POS NON-DEDUCTIBLE - MLG,PAJAK FINAL & POS NON-DEDUCTIBLE,7000,,1,Expense,Profit and Loss,,IDR,PT. DUA PUTRI AIRLANGGA,0
+7100 - PPh Pasal 22 Final atas Penebusan BBM - MLG,PPh Pasal 22 Final atas Penebusan BBM,7100,7000 - PAJAK FINAL & POS NON-DEDUCTIBLE - MLG,1,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+7101 - PPh 22 Final - Pertalite - MLG,PPh 22 Final - Pertalite,7101,7100 - PPh Pasal 22 Final atas Penebusan BBM - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+7102 - PPh 22 Final - Pertamax - MLG,PPh 22 Final - Pertamax,7102,7100 - PPh Pasal 22 Final atas Penebusan BBM - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+7103 - PPh 22 Final - Pertamax Turbo - MLG,PPh 22 Final - Pertamax Turbo,7103,7100 - PPh Pasal 22 Final atas Penebusan BBM - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+7104 - PPh 22 Final - Bio Solar / Solar - MLG,PPh 22 Final - Bio Solar / Solar,7104,7100 - PPh Pasal 22 Final atas Penebusan BBM - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+7105 - PPh 22 Final - Dexlite - MLG,PPh 22 Final - Dexlite,7105,7100 - PPh Pasal 22 Final atas Penebusan BBM - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+7106 - PPh 22 Final - Pertamina Dex - MLG,PPh 22 Final - Pertamina Dex,7106,7100 - PPh Pasal 22 Final atas Penebusan BBM - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+7107 - PPh 22 Final - Premium - MLG,PPh 22 Final - Premium,7107,7100 - PPh Pasal 22 Final atas Penebusan BBM - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+7108 - PPh 22 Final - Minyak Tanah / PLK - MLG,PPh 22 Final - Minyak Tanah / PLK,7108,7100 - PPh Pasal 22 Final atas Penebusan BBM - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+7200 - Beban Non-Deductible (Koreksi Fiskal) - MLG,Beban Non-Deductible (Koreksi Fiskal),7200,7000 - PAJAK FINAL & POS NON-DEDUCTIBLE - MLG,1,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+7201 - Sumbangan & Representasi - MLG,Sumbangan & Representasi,7201,7200 - Beban Non-Deductible (Koreksi Fiskal) - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+7202 - Entertainment & Insentif Tanpa Bukti Formal - MLG,Entertainment & Insentif Tanpa Bukti Formal,7202,7200 - Beban Non-Deductible (Koreksi Fiskal) - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+7203 - Sanksi & Denda Pajak - MLG,Sanksi & Denda Pajak,7203,7200 - Beban Non-Deductible (Koreksi Fiskal) - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+7204 - Beban Non-Deductible Lainnya - MLG,Beban Non-Deductible Lainnya,7204,7200 - Beban Non-Deductible (Koreksi Fiskal) - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+7300 - Pajak Final Lainnya - MLG,Pajak Final Lainnya,7300,7000 - PAJAK FINAL & POS NON-DEDUCTIBLE - MLG,1,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+7301 - PPh Final atas Bunga & Jasa Giro Bank - MLG,PPh Final atas Bunga & Jasa Giro Bank,7301,7300 - Pajak Final Lainnya - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+7302 - PPh Final atas Sewa Ditanggung Perusahaan - MLG,PPh Final atas Sewa Ditanggung Perusahaan,7302,7300 - Pajak Final Lainnya - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+8000 - PENDAPATAN LAIN-LAIN - MLG,PENDAPATAN LAIN-LAIN,8000,,1,Income,Profit and Loss,,IDR,PT. DUA PUTRI AIRLANGGA,0
+8100 - Jasa Giro & Bunga Bank - MLG,Jasa Giro & Bunga Bank,8100,8000 - PENDAPATAN LAIN-LAIN - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+8200 - Laba Penjualan / Pelepasan Aset Tetap - MLG,Laba Penjualan / Pelepasan Aset Tetap,8200,8000 - PENDAPATAN LAIN-LAIN - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+8300 - Selisih Lebih Setor Tidak Teridentifikasi - MLG,Selisih Lebih Setor Tidak Teridentifikasi,8300,8000 - PENDAPATAN LAIN-LAIN - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+8400 - Keuntungan Selisih Kurs - MLG,Keuntungan Selisih Kurs,8400,8000 - PENDAPATAN LAIN-LAIN - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+8500 - Keuntungan Selisih Kurs Belum Terealisasi - MLG,Keuntungan Selisih Kurs Belum Terealisasi,8500,8000 - PENDAPATAN LAIN-LAIN - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+8700 - Pendapatan Lain-lain - MLG,Pendapatan Lain-lain,8700,8000 - PENDAPATAN LAIN-LAIN - MLG,0,Income,Profit and Loss,Income Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+9000 - BEBAN LAIN-LAIN - MLG,BEBAN LAIN-LAIN,9000,,1,Expense,Profit and Loss,,IDR,PT. DUA PUTRI AIRLANGGA,0
+9100 - Beban Bunga Pinjaman Bank - MLG,Beban Bunga Pinjaman Bank,9100,9000 - BEBAN LAIN-LAIN - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+9200 - Rugi Penjualan / Pelepasan Aset Tetap - MLG,Rugi Penjualan / Pelepasan Aset Tetap,9200,9000 - BEBAN LAIN-LAIN - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+9300 - Kerugian Selisih Kurs - MLG,Kerugian Selisih Kurs,9300,9000 - BEBAN LAIN-LAIN - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0
+9400 - Beban Lain-lain - MLG,Beban Lain-lain,9400,9000 - BEBAN LAIN-LAIN - MLG,0,Expense,Profit and Loss,Expense Account,IDR,PT. DUA PUTRI AIRLANGGA,0

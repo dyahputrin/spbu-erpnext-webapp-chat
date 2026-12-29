@@ -1,0 +1,75 @@
+{\rtf1\ansi\ansicpg1252\deff0\nouicompat
+{\fonttbl{\f0\fswiss\fcharset0 Calibri;}{\f1\fmodern\fcharset0 Consolas;}}
+{\colortbl ;\red27\green54\blue93;\red146\green64\blue14;\red71\green85\blue105;\red185\green28\blue28;\red22\green101\blue52;}
+\paperw11906\paperh16838\margl1080\margr1080\margt1080\margb1080
+\viewkind4\uc1
+
+\pard\sa80\sl276\slmult1\cf1\b\f0\fs30 DAFTAR KOREKSI & KONFIRMASI DATA PT ASLI (KJR, RKH, MLG)\par
+\pard\sa140\sl250\slmult1\cf3\b0\fs19 Hasil Audit File REKAP_SPBU  |  Tanggal: 29 Desember 2026  |  Status: BELUM ada perubahan di ERPNext maupun kode aplikasi\par
+\pard\sa140\sl240\slmult1\cf2\i\fs18 Petunjuk: Silakan isi langsung pada bagian "[ Jawaban: ... ]" lalu simpan atau kirim kembali agar setup PT Asli menuju Go-Live 1 Jan 2027 bisa segera dijalankan.\i0\par
+
+\pard\sb120\sa80\cf1\b\fs22 1. REKENING BANK & KANAL EDC / QRIS / MYPERTAMINA\par
+\pard\sa60\cf0\b0\fs19\bullet  \b RKH No. 3 terindikasi salah nama bank:\b0  Tertulis "3. BANK BRI (My PERTAMINA) - No. Rek: 1400017927089" (13 digit, awalan 14000). Format 14000... adalah \b Bank Mandiri\b0  (sama seperti RKH no. 1 & 2), sedangkan BRI 15 digit (awalan 115601...).\par
+\pard\li360\sa100\cf4\b\fs18 [ Jawaban: Mandiri / BRI ? ... ]\b0\cf0\par
+
+\pard\sa60\fs19\bullet  \b Penambahan kanal EDC BNI untuk MLG:\b0  MLG memiliki "BANK BNI (EDC, QRIS)". Di Web Form Demo baru ada EDC Mandiri (1137) dan EDC BRI (1138). Perlu ditambah akun \b 1139 - Piutang EDC BNI - Belum Settlement\b0 .\par
+\pard\li360\sa100\cf3\fs18 [ Jawaban: Setuju ditambah? (Ya / Catatan lain): ... ]\par
+
+\pard\sa60\fs19\bullet  \b Pembagian kanal Non-Tunai di Web Form:\b0  Setuju Tab 1 & Settlement dipisah menjadi: \b QRIS, EDC Mandiri, EDC BRI, EDC BNI\b0  (muncul sesuai bank tiap SPBU), dan \b MyPertamina\b0 ?\par
+\pard\li360\sa100\cf3\fs18 [ Jawaban: Ya / Revisi: ... ]\par
+
+\pard\sb120\sa80\cf1\b\fs22 2. KONFIGURASI TANGKI PENDAM (BERBEDA DARI DEMO)\par
+\pard\sa40\cf0\b0\fs19 Ringkasan dari file REKAP_SPBU (total masing-masing 114 KL):\par
+\pard\li360\sa30\f1\fs17 KJR (5 tangki): T1 Pertamax Turbo (24 KL), T2 Pertalite (30 KL), T3 Dexlite (30 KL), T4 BioSolar (15 KL), T5 Pertamax (15 KL)\par
+\pard\li360\sa30\f1\fs17 RKH (4 tangki): T1 Pertamax (24 KL), T2 Pertalite (30 KL), T3 Pertamax (15 KL), T4 Dexlite (45 KL)  --> 2 TANGKI PERTAMAX, TANPA BioSolar/Turbo/Dex!\par
+\pard\li360\sa60\f1\fs17 MLG (5 tangki): T1 Pertamax (24 KL), T2 BioSolar (30 KL), T3 Pertalite (30 KL), T4 Pertamax (15 KL), T5 Pertamina Dex (15 KL)  --> 2 TANGKI PERTAMAX, sudah Pertamina Dex\par
+\pard\sa60\f0\fs19\bullet  Mohon pastikan daftar tangki, nomor tangki, jenis BBM, dan kapasitas di atas sudah \b 100% sesuai kondisi fisik\b0  (karena RKH tidak ada BioSolar/Turbo/Dex dan memiliki 2 tangki Pertamax).\par
+\pard\li360\sa100\cf3\fs18 [ Jawaban: Sudah benar / Koreksi: ... ]\par
+
+\pard\sb120\sa80\cf1\b\fs22 3. NAMA RESMI BADAN USAHA & BENTURAN SINGKATAN "MLG"\par
+\pard\li360\sa30\cf0\b0\fs19 KJR = CV. EKA PATRA  (masih CV; kelak jika jadi PT dibuat Company baru)\par
+\pard\li360\sa30\fs19 RKH = PT. ARJUNA TRI PATRA\par
+\pard\li360\sa60\fs19 MLG = PT. DUA PUTRI AIRLANGGA\par
+\pard\sa60\fs19\bullet  Saat ini di ERPNext Demo, "SPBU Malang (DEMO)" masih memakai singkatan \b MLG\b0 . Setuju kita ubah singkatan company Demo tersebut menjadi \b DMLG\b0  agar \b MLG\b0  murni dipakai PT Asli?\par
+\pard\li360\sa100\cf3\fs18 [ Jawaban: Ya / Usul lain: ... ]\par
+
+\pard\sb120\sa80\cf1\b\fs22 4. PELANGGAN KONTRAK (PIUTANG USAHA - 1131)\par
+\pard\sa60\cf0\b0\fs19\bullet  KJR tertulis \b BUS SUROBOYO\b0  (di Demo sebelumnya tertulis "Bus Surabaya"). Akan diseragamkan menjadi \b BUS SUROBOYO\b0 .\par
+\pard\sa60\fs19\bullet  RKH & MLG tertulis kosong. Betul tidak ada pelanggan kontrak / piutang?\par
+\pard\li360\sa100\cf3\fs18 [ Jawaban: Betul kosong / Tambahan: ... ]\par
+
+\pard\sb120\sa80\cf1\b\fs22 5. INKONSISTENSI SKU PELUMAS & LPG\par
+\pard\sa60\cf0\b0\fs19\bullet  \b Ukuran LPG berbeda dari Demo:\b0  Di file asli tertulis \b 2-93 LPG 5,5 Kg\b0  (bukan 5 Kg) dan \b 2-94 LPG 12 Kg\b0 . Tidak ada LPG 3 Kg, dan di \b RKH\b0  tidak tercantum LPG. Betul demikian?\par
+\pard\li360\sa80\cf3\fs18 [ Jawaban: Betul / Koreksi: ... ]\par
+
+\pard\sa60\cf0\fs19\bullet  \b Isi per DOS belum lengkap di RKH:\b0\par
+\pard\li360\sa30\fs19 - RKH 2-83 Fastron Techno 1 L (di KJR = 6/dos)  --> Samakan 1 dos = 6?\par
+\pard\li360\sa60\fs19 - RKH 2-84 Enduro 1 L  --> Berapa isi per DOS?\par
+\pard\li360\sa80\cf3\fs18 [ Jawaban: ... ]\par
+
+\pard\sa60\cf0\fs19\bullet  \b Cek potensi produk duplikat / beda varian:\b0\par
+\pard\li360\sa30\fs19 - 2-83 Fastron Techno 1 L (KJR/RKH) vs 2-91 Fastron Techno 10/40 1 L (MLG) --> Sama atau beda produk?\par
+\pard\li360\sa30\fs19 - 2-84 Enduro 1 L (RKH) vs 2-81 Enduro 4T 1 L (MLG) vs 2-82 Enduro 4T Racing 1 L (KJR) --> Sama atau beda produk?\par
+\pard\li360\sa60\fs19 - MLG 2-80 Enduro Matic 0,8 L tertulis \b 1 dos = 6\b0  (biasanya kemasan 0,8 L Pertamina 12 atau 24/dos) --> Mohon cek fisik dus.\par
+\pard\li360\sa80\cf3\fs18 [ Jawaban: ... ]\par
+
+\pard\sa60\cf0\fs19\bullet  \b Catatan:\b0  Teks lama di baris 91-108 Excel ("Surabaya, 10 Juli 2008 - RETNO") saya abaikan sebagai sisa template.\par
+
+\pard\sb120\sa80\cf1\b\fs22 6. DATA YANG BELUM ADA DI FILE (WAJIB DILENGKAPI)\par
+\pard\sa60\cf0\b0\fs19\b A. Fungsi Rekening No. 1 di Tiap SPBU:\b0  Apakah KJR Mandiri 6478, RKH Mandiri 5758, dan MLG BNI 1380 dipakai untuk Operasional + Tebus DO Pertamina? Ada rekening lain (Kas Kecil/Pelumas/Gaji)?\par
+\pard\li360\sa80\cf3\fs18 [ Jawaban: ... ]\par
+
+\pard\sa60\cf0\fs19\b B. Status PKP:\b0  Apakah ketiganya (CV. EKA PATRA, PT. ARJUNA TRI PATRA, PT. DUA PUTRI AIRLANGGA) berstatus \b Non-PKP\b0 ?\par
+\pard\li360\sa80\cf3\fs18 [ Jawaban: ... ]\par
+
+\pard\sa60\cf0\fs19\b C. Daftar User & Peran\b0  (Nama Bendahara per SPBU, Supervisor, Admin) untuk aktivasi PIN acak 6 digit + DEVICE_TOKEN:\par
+\pard\li360\sa80\cf3\fs18 [ Jawaban: ... ]\par
+
+\pard\sa60\cf0\fs19\b D. URL Web Form Produksi:\b0  Setuju dibuatkan \b deployment URL baru\b0  khusus PT Asli (terpisah dari Web Form Demo)?\par
+\pard\li360\sa80\cf3\fs18 [ Jawaban: Ya / Usul lain: ... ]\par
+
+\pard\sa60\cf0\fs19\b E. Harga Jual Awal (per 1 Jan 2027):\b0  Apakah daftar harga BBM & SKU Pelumas/LPG ingin diisi sekarang atau disusulkan saat input hari pertama?\par
+\pard\li360\sa100\cf3\fs18 [ Jawaban: ... ]\par
+
+\pard\sb160\sa0\cf5\b\fs17 --- Selesai. Belum ada perubahan pada ERPNext maupun Web Form Demo sampai jawaban di atas diterima & disetujui. ---\par
+}

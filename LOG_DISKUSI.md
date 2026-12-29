@@ -4,6 +4,43 @@
 
 ---
 
+## 2026-12-29 10:08 WIB — Finalisasi Audit Data & Pembuatan Paket Master Data PT Asli (`KJR`, `RKH`, `MLG`) + Config Web Form Produksi
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Keputusan yang Dikunci:**
+  1. **Badan Usaha & Tangki:** `KJR` = `CV. EKA PATRA` (5 tangki = **105 KL**), `RKH` = `PT. ARJUNA TRI PATRA` (4 tangki = **105 KL**), `MLG` = `PT. DUA PUTRI AIRLANGGA` (5 tangki = **114 KL**). Ketiganya **Non-PKP**.
+  2. **Bank & Kanal Non-Tunai:** `RKH` No. 3 (`1400017927089`) terkoreksi ke **Bank Mandiri (MyPertamina)**. Ditambahkan **`1139 - Piutang EDC BNI - Belum Settlement`**. Kanal Tab 1 & Settlement dipisah: `QRIS`, `EDC Mandiri`, `EDC BRI`, `EDC BNI`, `MyPertamina`, dengan mapping ketat ke rekening penampung masing-masing.
+  3. **Pelanggan Kontrak (`1131`):** `BUS SUROBOYO` di **`KJR` & `RKH`** (`MLG` kosong).
+  4. **SKU Seragam & Mapping MYOB:** COA cukup per kategori (`4201/5201/1152` Pelumas, `4202/5202/1152` LPG); pembeda varian memakai **`Item Code` terpusat** (**25 SKU:** 6 BBM + 17 Pelumas + 2 LPG `5,5 Kg` & `12 Kg`). `2-83`/`2-91` digabung (`OLI-FASTRON-TECHNO-1L`), `2-84`/`2-81` digabung (`OLI-ENDURO-4T-1L`), `2-82` dipisah (`OLI-ENDURO-4T-RACING-1L`). Kode MYOB lama disimpan di catatan referensi.
+  5. **User & Workflow Harga:** 5 slot login (`Bendahara KJR`, `Bendahara RKH`, `Bendahara MLG`, `Supervisor`, `Admin`) dengan **PIN acak 6 digit + `DEVICE_TOKEN`**. Harga awal diinput **Admin** setelah PT Asli aktif; perubahan harga lanjutan diajukan **Bendahara** (tanggal efektif, status `PENDING`) → diverifikasi **Supervisor**.
+- **File yang Dibuat (Web Form Demo v11 & ERPNext Demo tidak diubah):**
+  - `master_data/pt_asli/`: `Companies_PT_Asli.csv`, `Bank_Accounts_PT_Asli.csv`, `COA_PT_Asli_KJR.csv`, `COA_PT_Asli_RKH.csv`, `COA_PT_Asli_MLG.csv`, `Warehouses_PT_Asli.csv`, `Items_PT_Asli.csv`, `Customers_PT_Asli.csv`, `MAPPING_MYOB_Ke_ERPNext_PT_Asli.rtf`, `import_pt_asli_to_erpnext.py` *(lolos `--dry-run`)*.
+  - `webapp_gas_prod/PT_Asli_Config.gs` *(terpisah dari Demo, `ENABLE_MYOB_REKAP = true`, `SYNTAX_OK`)*.
+- **Langkah Selanjutnya:**
+  - Eksekusi `import_pt_asli_to_erpnext.py --apply` menggunakan env var `ERPNEXT_URL`, `ERPNEXT_API_KEY`, `ERPNEXT_API_SECRET` (termasuk pengecekan aman singkatan Demo `MLG` → `DMLG` sebelum Company `PT. DUA PUTRI AIRLANGGA` dibuat).
+  - Deploy Google Sheet & Apps Script Web Form Produksi baru menggunakan `webapp_gas_prod/PT_Asli_Config.gs`.
+  - Admin menginput harga jual awal BBM, Pelumas, dan LPG per 1 Jan 2027.
+
+---
+
+## 2026-12-29 07:06 WIB — Keputusan Arsitektur Jangka Panjang (Portal Pemilik MYOB, Konversi Dexlite→Pertamina Dex, & Transisi CV→PT)
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity *(mode diskusi — belum mengubah kode aplikasi/ERPNext)*
+- **Keputusan Desain yang Dikunci (Dibangun *Future-Proof* dari Awal):**
+  1. **Web Portal Pemeriksa / Pemilik (Terpisah, *Read-Only*, Nuansa MYOB):**
+     - Pemilik/pemeriksa akuntansi tidak perlu membuka ERPNext langsung. Akan dibuatkan deployment terpisah (*read-only*, PIN + kontrol akses) yang menarik angka jadi langsung dari *report engine*/`GL Entry` ERPNext (tidak hitung ulang manual).
+     - Dibangun paralel mulai awal Januari 2027 setelah contoh tampilan & laporan MYOB dikirim (tidak menahan Go-Live 1 Jan).
+  2. **Antisipasi Konversi Tangki (`Dexlite` → `Pertamina Dex`):**
+     - Dilarang *rename* item/warehouse lama. Konversi memakai: *stop* jual & *dipping* akhir → penyesuaian *dead stock* (Berita Acara + foto) → *disable* warehouse lama saat stok `0 L` → buat warehouse baru (`Tangki 5 Pertamina Dex - <ABBR>`) → `Purchase Receipt` perdana ke akun `4106/5106/7106`.
+     - Konfigurasi tangki & produk Web Form PT Asli dirancang mendukung flag **`aktif` + tanggal efektif** sejak awal.
+  3. **Antisipasi Perubahan Badan Usaha (`CV` → `PT`):**
+     - Dilarang *rename* Company `CV` menjadi `PT` (NPWP & subjek pajak berbeda menurut SAK/UU KUP/Coretax).
+     - Alur resmi Multi-Company: buat Company `PT` baru (`abbr` baru) → *copy* master data bersih → tutup buku & *stock opname* `CV` per tanggal *cut-off* (+ akta pengalihan & konsultasi pajak) → input saldo awal `PT` → *freeze* & arsipkan `CV` (*read-only* 10 tahun) → alihkan target `COMPANY_CATALOG` Web Form ke `PT` baru.
+- **File yang Diubah:**
+  - `LOG_DISKUSI.md` *(kode aplikasi & ERPNext belum diubah)*
+- **Langkah Selanjutnya:**
+  - Menunggu data master **PT Asli** (`KJR`, `RKH`, `MLG`) + contoh tampilan/laporan MYOB untuk Portal Pemilik.
+
+---
+
 ## 2026-12-26 22:36 WIB — Keputusan Rekap Harian Siap Entry MYOB (Opsi A: Layar + Cetak PDF/CSV)
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Diskusi & Keputusan:**
