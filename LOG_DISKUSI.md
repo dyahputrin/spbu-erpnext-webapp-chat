@@ -26,7 +26,9 @@
   - `webapp_gas_prod/Code.gs`, `webapp_gas_prod/Index.html`
   - `LOG_DISKUSI.md`
 - **Langkah Selanjutnya:**
-  - **Deploy ulang (`clasp push` + deploy)** `webapp_gas/` (Demo) & `webapp_gas_prod/` (Produksi) ke Apps Script live agar perbaikan Pertamina Dex, Tebus SO/PPh 22, & Rekap langsung aktif.
+  - *(Update 08:15 WIB)* **Kedua Web Form Live SELESAI DI-REDEPLOY via `clasp` (URL tetap sama):**
+    - **Produksi `@5`:** `AKfycbzrJaQuQlhaUtM6yYKIebXlNwWp7fPvuz-h_ZIDJ9zi5YHCdn_4UGEa0wzPM2U43pAz`
+    - **Demo `@14`:** `AKfycbzrsz30yAZvy8s1r5LNVTaKX2YZcAW_i1C8efJbcCy0k7BwpjSRsRgYkb5-CPkO2yVC`
   - Perbarui `ERPNEXT_API_KEY` & `ERPNEXT_API_SECRET` di *Script Properties* Apps Script Demo (agar tidak `HTTP 401`).
   - Lengkapi `Template_Harga_Awal_2027.csv` (harga terpisah `KJR`, `RKH`, `MLG`) → jalankan `import_item_prices_2027.py --apply`.
   - Aktifkan Google Drive Auto-Backup di Frappe Cloud (31 Des 2026), lakukan cut-off foto ATG + totalisator 1 Jan 2027 08:00 WIB & opname/roll-back Non-BBM/Kas 2 Jan 2027.
