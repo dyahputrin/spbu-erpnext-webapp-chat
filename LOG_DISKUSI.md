@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-30 08:24 WIB — Standarisasi Permanen Pola 3 Shift (Shift 3 22:00–08:00 H+1) di SOP PDF & Formulir Cut-Off RTF
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan:** Ditetapkan permanen di `SOP_Gabungan_Bendahara_dan_Supervisor_SPBU.pdf` & `Formulir_CutOff_Fisik_31_Des_2026.rtf`: Shift 1 (`08:00–14:00`), Shift 2 (`14:00–22:00`), dan Shift 3 (`22:00 T – 08:00 T+1`) seluruhnya masuk Tanggal Hari Buku `T`. Malam Tahun Baru (`01 Jan 00:00–08:00`) tetap masuk `31/12/2026` (MYOB); Go-Live ERPNext dimulai dari Shift 1 `01 Jan 2027 08:00 WIB`. Tidak ada perubahan struktur ERPNext yang diperlukan.
+- **File yang Diubah:** `SOP_Gabungan_Bendahara_dan_Supervisor_SPBU.pdf`, `Formulir_CutOff_Fisik_31_Des_2026.rtf`, `LOG_DISKUSI.md`.
+- **Langkah Selanjutnya:** Perbarui API Key/Secret Demo (bila masih `HTTP 401`), isi `Template_Harga_Awal_2027.csv`, aktifkan Google Drive Auto-Backup di Frappe Cloud (31 Des 2026), lalu cut-off ATG 1 Jan 2027 08:00 WIB & opname/roll-back 2 Jan 2027.
+
+---
+
 ## 2026-12-30 08:20 WIB — Penetapan Aturan Baku Hari Buku SPBU (08:00 → 08:00), Update SOP PDF, & Redeploy Produksi `@6` / Demo `@15`
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Perubahan:**
