@@ -4,6 +4,23 @@
 
 ---
 
+## 2026-12-30 12:20 WIB — Setup Penuh `SPBU Malang (DEMO)` (`DMLG`): 225 Akun COA + 6 Warehouse Selesai 100%
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Keputusan & Hasil:**
+  1. Atas keputusan User, **`SPBU Malang (DEMO)` (`DMLG`)** tetap dilengkapi COA & tangki latihan karena Web Form Demo masih akan dipakai berlatih beberapa hari ke depan setelah Go-Live.
+  2. Dibuat script idempoten `master_data/setup_dmlg_demo.py` (basis `COA_PT_Asli_MLG.csv` dengan nama bank `11201`/`11202`/`11203` versi DEMO tanpa nomor rekening asli PT, plus 6 Warehouse sesuai `webapp_gas/Demo_Config.gs`).
+  3. Dieksekusi langsung melalui **Data Import bawaan ERPNext** di browser (dengan kolom `ID` untuk struktur pohon Tree DocType, tanpa membaca/menyimpan API Key/Secret):
+     - **Account (`Account Import on 2026-12-30 12:15:44.224888`):** **225/225 berhasil (`Keberhasilan`, 0 gagal, 0 dilewati)**.
+     - **Warehouse (`Warehouse Import on 2026-12-30 12:18:31.827715`):** **6/6 berhasil (`Keberhasilan`, 0 gagal, 0 dilewati)** — `Gudang Non-BBM - DMLG`, `Tangki 1 Pertamax 2 - DMLG`, `Tangki 2 Bio Solar - DMLG`, `Tangki 3 Pertalite - DMLG`, `Tangki 4 Pertamax - DMLG`, `Tangki 5 Pertamina Dex - DMLG`.
+  4. Company lain (`KJR`, `RKH`, `MLG`, `DEMO`, `RNG`) tidak disentuh sama sekali.
+- **File yang Dibuat/Diubah:** `master_data/setup_dmlg_demo.py`, `LOG_DISKUSI.md`.
+- **Langkah Selanjutnya:**
+  1. Tes ulang **Tebus SO** & **Penjualan BBM** di **Web Form Demo `@18`** (termasuk `SPBU Malang (DEMO)` / `DMLG` yang kini sudah lengkap).
+  2. Isi `master_data/pt_asli/Template_Harga_Awal_2027.csv` → jalankan `import_item_prices_2027.py --apply`.
+  3. Backup Frappe Cloud (31 Des 2026) → foto ATG & totalisator 1 Jan 2027 08:00 WIB → opname/roll-back Non-BBM & Kas 2 Jan 2027.
+
+---
+
 ## 2026-12-30 11:55 WIB — Fix Bug Tebus SO (`tebus_do`/`tebus_so`), Notifikasi Penjualan BBM, Redeploy Demo `@18` & Produksi `@8`, & SOP Lengkap Bergambar PDF v3.2
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Perbaikan:**
