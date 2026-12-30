@@ -4,6 +4,35 @@
 
 ---
 
+## 2026-12-30 08:12 WIB — Persiapan Cut-Off 31 Des 2026, Perbaikan Bug Web Form Demo & Produksi (Pertamina Dex, Tebus SO/PPh 22, Rekap), & SOP Gabungan PDF
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Keputusan & Perubahan:**
+  1. **Pemisahan Harga Awal per PT (`KJR`, `RKH`, `MLG`):** Harga beli/jual Malang (`MLG`) biasanya berbeda dari `KJR`/`RKH`. `master_data/pt_asli/Template_Harga_Awal_2027.csv` di-upgrade ke 6 kolom harga per PT dan dibuat script idempoten `master_data/pt_asli/import_item_prices_2027.py` (membuat 6 Price List terpisah: `Buying/Selling - KJR/RKH/MLG`; lolos `py_compile` & `--dry-run`).
+  2. **Paket Cut-Off Fisik 31 Des 2026 (Termasuk Skenario Libur 1 Jan → Hitung 2 Jan):**
+     - `Formulir_CutOff_Fisik_31_Des_2026.rtf` (A4 WordPad, 4 halaman) memuat kolom **Tanggal/Jam Cut-Off (`01/01/2027 08:00 WIB`)**, **Tanggal/Jam Hitung Fisik Aktual (bila hari libur → `2 Jan`)**, serta tabel **Roll-Back Oli/LPG** (`Fisik 2 Jan + Keluar - Masuk = Posisi 1 Jan`).
+     - `master_data/pt_asli/Template_Cutoff_Fisik_31_Des_2026.csv` siap isi untuk import saldo/stok awal ERPNext.
+     - Rekomendasi backup: **aktifkan Google Drive Auto-Backup ERPNext di Frappe Cloud pada 31 Des 2026** (sebelum transaksi 1 Jan 2027 masuk).
+  3. **Perbaikan Bug Web Form Demo (`webapp_gas/`) & Produksi (`webapp_gas_prod/`)** *(lolos `node --check`: `DEMO_CHECK=0`, `PROD_CHECK=0`; belum di-redeploy ke Apps Script live)*:
+     - **Tangki 5 Pertamina Dex (`MLG`/`DMLG` 15 KL):** Dihapus filter *hardcode* `f.code !== 'BBM-PERTAMINA-DEX'` di `Index.html` (Demo & Produksi).
+     - **Tebus SO Multi-Item & PPh 22 Final (`7101–7106`):** `submitFuelReceipt()` di `Code.gs` (Demo & Produksi) diperbaiki agar memproses `receiptType = 'tebus_so'`, array `data.items`, pembagian proporsional `pph22Total` (JE Dr `1141` + Dr `7101..7106` Cr Bank), serta tag `[SPBU: ...] [TEBUS_SO] [OP: ...] [PPH22: ...]`.
+     - **Rekap Laporan (`getEntryReport()`):** Ditambahkan perhitungan `summary.pphRp`, kolom `operator` (`Petugas`), dan field `role`.
+     - **Diagnosis `HTTP 401 AuthenticationError` (Demo):** API Key/Secret ERPNext di *Script Properties* Apps Script Demo perlu diperbarui dengan kredensial valid.
+  4. **Manual SOP Gabungan Bendahara & Supervisor (Format PDF):** Dibuat `SOP_Gabungan_Bendahara_dan_Supervisor_SPBU.pdf` (A4, 296 KB via Edge headless) mencakup Tab 1–8, **Prosedur Stock Opname / Cut-Off Tanggal 1 (skenario hari libur ATG + totalisator 08:00 WIB & Roll-Back tanggal 2)**, **Prosedur Kesalahan Posting & Mekanisme Jurnal Balik Supervisor (`Draft` vs `Cancel & Amend` vs `Journal Entry` koreksi)**, serta Troubleshooting.
+- **File yang Dibuat/Diubah:**
+  - `master_data/pt_asli/Template_Harga_Awal_2027.csv`, `import_item_prices_2027.py`, `Template_Cutoff_Fisik_31_Des_2026.csv`
+  - `Formulir_CutOff_Fisik_31_Des_2026.rtf`
+  - `SOP_Gabungan_Bendahara_dan_Supervisor_SPBU.pdf`
+  - `webapp_gas/Code.gs`, `webapp_gas/Index.html`
+  - `webapp_gas_prod/Code.gs`, `webapp_gas_prod/Index.html`
+  - `LOG_DISKUSI.md`
+- **Langkah Selanjutnya:**
+  - **Deploy ulang (`clasp push` + deploy)** `webapp_gas/` (Demo) & `webapp_gas_prod/` (Produksi) ke Apps Script live agar perbaikan Pertamina Dex, Tebus SO/PPh 22, & Rekap langsung aktif.
+  - Perbarui `ERPNEXT_API_KEY` & `ERPNEXT_API_SECRET` di *Script Properties* Apps Script Demo (agar tidak `HTTP 401`).
+  - Lengkapi `Template_Harga_Awal_2027.csv` (harga terpisah `KJR`, `RKH`, `MLG`) → jalankan `import_item_prices_2027.py --apply`.
+  - Aktifkan Google Drive Auto-Backup di Frappe Cloud (31 Des 2026), lakukan cut-off foto ATG + totalisator 1 Jan 2027 08:00 WIB & opname/roll-back Non-BBM/Kas 2 Jan 2027.
+
+---
+
 ## 2026-12-29 23:05 WIB — Koreksi Ulang Tangki 1 `MLG` & `RKH`: Dikembalikan ke `Pertamax 2` (Tanpa Pertamax Turbo) + Redeploy Produksi `@4` & Demo `@13`
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Keputusan & Perubahan:**

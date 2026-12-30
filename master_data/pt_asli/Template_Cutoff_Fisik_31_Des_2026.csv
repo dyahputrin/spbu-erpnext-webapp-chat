@@ -1,0 +1,84 @@
+spbu,kategori,kode_atau_akun,nama_objek,satuan,tanggal_cutoff,nilai_fisik_atau_saldo,catatan
+KJR,TANGKI_BBM,BBM-PERTAMAX-TURBO,Tangki 1 Pertamax Turbo - KJR (15 KL),Litre,2026-12-31,,Hasil ukur stik / ATG + jam ukur
+KJR,TANGKI_BBM,BBM-PERTALITE,Tangki 2 Pertalite - KJR (30 KL),Litre,2026-12-31,,Hasil ukur stik / ATG + jam ukur
+KJR,TANGKI_BBM,BBM-DEXLITE,Tangki 3 Dexlite - KJR (30 KL),Litre,2026-12-31,,Hasil ukur stik / ATG + jam ukur
+KJR,TANGKI_BBM,BBM-BIOSOLAR,Tangki 4 Bio Solar - KJR (15 KL),Litre,2026-12-31,,Hasil ukur stik / ATG + jam ukur
+KJR,TANGKI_BBM,BBM-PERTAMAX,Tangki 5 Pertamax - KJR (15 KL),Litre,2026-12-31,,Hasil ukur stik / ATG + jam ukur
+KJR,BBM_TRANSIT,1153,BBM Dalam Perjalanan - KJR,Litre,2026-12-31,,"Isi 0 jika tidak ada DO tertahan di jalan"
+KJR,NON_BBM,OLI-MESRAN-PRIMA-XP-1L,Mesran Prima XP 1 L (2-41),Botol,2026-12-31,,
+KJR,NON_BBM,OLI-MESRAN-SUPER-1L,Mesran Super 1 L (2-51),Botol,2026-12-31,,
+KJR,NON_BBM,OLI-MESRAN-SUPER-MTR-08L,"Mesran Super Motor 0,8 L (2-51A)",Botol,2026-12-31,,
+KJR,NON_BBM,OLI-MESRAN-SUPER-4L,Mesran Super 4 L (2-53),Galon,2026-12-31,,
+KJR,NON_BBM,OLI-MESRAN-B40-1L,Mesran B40 1 L (2-61),Botol,2026-12-31,,
+KJR,NON_BBM,OLI-MESRAN-B40-4L,Mesran B40 4 L (2-63),Galon,2026-12-31,,
+KJR,NON_BBM,OLI-ENDURO-4T-RACING-1L,Enduro 4T Racing 1 L (2-82),Botol,2026-12-31,,
+KJR,NON_BBM,OLI-FASTRON-TECHNO-1L,Fastron Techno 10W-40 1 L (2-83),Botol,2026-12-31,,
+KJR,NON_BBM,LPG-5.5KG,"LPG / Bright Gas 5,5 Kg (2-93)",Botol,2026-12-31,,Tabung isi
+KJR,NON_BBM,LPG-12KG,LPG / Bright Gas 12 Kg (2-94),Botol,2026-12-31,,Tabung isi
+KJR,KAS_BANK,1111,Kas Tunai / Brankas - KJR,IDR,2026-12-31,,Hitung fisik uang tunai akhir 31 Des
+KJR,KAS_BANK,11201,Bank Mandiri 6478 (Ops & DO) - KJR,IDR,2026-12-31,,Sesuai rekening koran 31 Des
+KJR,KAS_BANK,11202,Bank Mandiri 0286 (EDC/QRIS/MyP) - KJR,IDR,2026-12-31,,Sesuai rekening koran 31 Des
+KJR,KAS_BANK,11203,Bank BRI 5500 (EDC/QRIS) - KJR,IDR,2026-12-31,,Sesuai rekening koran 31 Des
+KJR,PIUTANG,1137,Piutang EDC Mandiri - Belum Settlement - KJR,IDR,2026-12-31,,Batch belum cair ke rekening
+KJR,PIUTANG,11331,Piutang QRIS Mandiri - Belum Settlement - KJR,IDR,2026-12-31,,Belum cair ke rekening
+KJR,PIUTANG,1138,Piutang EDC BRI - Belum Settlement - KJR,IDR,2026-12-31,,Batch belum cair ke rekening
+KJR,PIUTANG,11332,Piutang QRIS BRI - Belum Settlement - KJR,IDR,2026-12-31,,Belum cair ke rekening
+KJR,PIUTANG,1136,Piutang EDC MyPertamina - Belum Settlement - KJR,IDR,2026-12-31,,Belum cair ke rekening
+KJR,PIUTANG,1131,Piutang Usaha (BUS SUROBOYO) - KJR,IDR,2026-12-31,,Sisa tagihan belum dibayar
+RKH,TANGKI_BBM,BBM-PERTAMAX,Tangki 1 Pertamax 2 - RKH (15 KL),Litre,2026-12-31,,Hasil ukur stik / ATG + jam ukur
+RKH,TANGKI_BBM,BBM-PERTALITE,Tangki 2 Pertalite - RKH (30 KL),Litre,2026-12-31,,Hasil ukur stik / ATG + jam ukur
+RKH,TANGKI_BBM,BBM-PERTAMAX,Tangki 3 Pertamax - RKH (15 KL),Litre,2026-12-31,,Hasil ukur stik / ATG + jam ukur
+RKH,TANGKI_BBM,BBM-DEXLITE,Tangki 4 Dexlite - RKH (45 KL),Litre,2026-12-31,,Hasil ukur stik / ATG + jam ukur
+RKH,BBM_TRANSIT,1153,BBM Dalam Perjalanan - RKH,Litre,2026-12-31,,"Isi 0 jika tidak ada DO tertahan di jalan"
+RKH,NON_BBM,OLI-MESRANIA-2T-1L,Mesrania 2T Super 1 L (2-101),Botol,2026-12-31,,
+RKH,NON_BBM,OLI-MESRAN-PRIMA-XP-1L,Mesran Prima XP 1 L (2-41),Botol,2026-12-31,,
+RKH,NON_BBM,OLI-MESRAN-PRIMA-XP-4L,Mesran Prima XP 4 L (2-43),Galon,2026-12-31,,
+RKH,NON_BBM,OLI-MESRAN-SUPER-1L,Mesran Super 1 L (2-51),Botol,2026-12-31,,
+RKH,NON_BBM,OLI-MESRAN-SUPER-4L,Mesran Super 4 L (2-53),Galon,2026-12-31,,
+RKH,NON_BBM,OLI-MESRAN-B40-1L,Mesran B40 1 L (2-61),Botol,2026-12-31,,
+RKH,NON_BBM,OLI-MESRAN-B40-4L,Mesran B40 4 L (2-63),Galon,2026-12-31,,
+RKH,NON_BBM,OLI-ENDURO-4T-1L,Enduro 4T 1 L (2-84),Botol,2026-12-31,,
+RKH,NON_BBM,OLI-FASTRON-TECHNO-1L,Fastron Techno 10W-40 1 L (2-83),Botol,2026-12-31,,
+RKH,NON_BBM,LPG-5.5KG,"LPG / Bright Gas 5,5 Kg (2-93)",Botol,2026-12-31,,Tabung isi
+RKH,NON_BBM,LPG-12KG,LPG / Bright Gas 12 Kg (2-94),Botol,2026-12-31,,Tabung isi
+RKH,KAS_BANK,1111,Kas Tunai / Brankas - RKH,IDR,2026-12-31,,Hitung fisik uang tunai akhir 31 Des
+RKH,KAS_BANK,11201,Bank Mandiri 5758 (Ops & DO) - RKH,IDR,2026-12-31,,Sesuai rekening koran 31 Des
+RKH,KAS_BANK,11202,Bank Mandiri 2333 (EDC/QRIS) - RKH,IDR,2026-12-31,,Sesuai rekening koran 31 Des
+RKH,KAS_BANK,11203,Bank Mandiri 7089 (MyPertamina) - RKH,IDR,2026-12-31,,Sesuai rekening koran 31 Des
+RKH,KAS_BANK,11204,Bank BRI 7505 (EDC/QRIS) - RKH,IDR,2026-12-31,,Sesuai rekening koran 31 Des
+RKH,PIUTANG,1137,Piutang EDC Mandiri - Belum Settlement - RKH,IDR,2026-12-31,,Batch belum cair ke rekening
+RKH,PIUTANG,11331,Piutang QRIS Mandiri - Belum Settlement - RKH,IDR,2026-12-31,,Belum cair ke rekening
+RKH,PIUTANG,1138,Piutang EDC BRI - Belum Settlement - RKH,IDR,2026-12-31,,Batch belum cair ke rekening
+RKH,PIUTANG,11332,Piutang QRIS BRI - Belum Settlement - RKH,IDR,2026-12-31,,Belum cair ke rekening
+RKH,PIUTANG,1136,Piutang EDC MyPertamina - Belum Settlement - RKH,IDR,2026-12-31,,Belum cair ke rekening
+RKH,PIUTANG,1131,Piutang Usaha (BUS SUROBOYO) - RKH,IDR,2026-12-31,,Sisa tagihan belum dibayar
+MLG,TANGKI_BBM,BBM-PERTAMAX,Tangki 1 Pertamax 2 - MLG (24 KL),Litre,2026-12-31,,Hasil ukur stik / ATG + jam ukur
+MLG,TANGKI_BBM,BBM-BIOSOLAR,Tangki 2 Bio Solar - MLG (30 KL),Litre,2026-12-31,,Hasil ukur stik / ATG + jam ukur
+MLG,TANGKI_BBM,BBM-PERTALITE,Tangki 3 Pertalite - MLG (30 KL),Litre,2026-12-31,,Hasil ukur stik / ATG + jam ukur
+MLG,TANGKI_BBM,BBM-PERTAMAX,Tangki 4 Pertamax - MLG (15 KL),Litre,2026-12-31,,Hasil ukur stik / ATG + jam ukur
+MLG,TANGKI_BBM,BBM-PERTAMINA-DEX,Tangki 5 Pertamina Dex - MLG (15 KL),Litre,2026-12-31,,Hasil ukur stik / ATG + jam ukur
+MLG,BBM_TRANSIT,1153,BBM Dalam Perjalanan - MLG,Litre,2026-12-31,,"Isi 0 jika tidak ada DO tertahan di jalan"
+MLG,NON_BBM,OLI-MEDITRAN-SC-1L,Meditran SC 1 L (2-191),Botol,2026-12-31,,
+MLG,NON_BBM,OLI-MEDITRAN-SC-5L,Meditran SC 5 L (2-195),Galon,2026-12-31,,
+MLG,NON_BBM,OLI-MESRAN-PRIMA-XP-1L,Mesran Prima XP 1 L (2-41),Botol,2026-12-31,,
+MLG,NON_BBM,OLI-MESRAN-PRIMA-XP-4L,Mesran Prima XP 4 L (2-43),Galon,2026-12-31,,
+MLG,NON_BBM,OLI-MESRAN-SUPER-1L,Mesran Super 1 L (2-51),Botol,2026-12-31,,
+MLG,NON_BBM,OLI-MESRAN-SUPER-4L,Mesran Super 4 L (2-53),Galon,2026-12-31,,
+MLG,NON_BBM,OLI-MESRAN-B40-1L,Mesran B40 1 L (2-61),Botol,2026-12-31,,
+MLG,NON_BBM,OLI-MESRAN-B40-5L,Mesran B40 5 L (2-65),Galon,2026-12-31,,
+MLG,NON_BBM,OLI-MESRAN-40-1L,Mesran 40 1 L (2-71),Botol,2026-12-31,,
+MLG,NON_BBM,OLI-MESRAN-40-4L,Mesran 40 4 L (2-73),Galon,2026-12-31,,
+MLG,NON_BBM,OLI-ENDURO-MATIC-08L,"Enduro Matic 0,8 L (2-80)",Botol,2026-12-31,,
+MLG,NON_BBM,OLI-ENDURO-4T-1L,Enduro 4T 1 L (2-81),Botol,2026-12-31,,
+MLG,NON_BBM,OLI-FASTRON-TECHNO-1L,Fastron Techno 10W-40 1 L (2-91),Botol,2026-12-31,,
+MLG,NON_BBM,LPG-5.5KG,"LPG / Bright Gas 5,5 Kg (2-93)",Botol,2026-12-31,,Tabung isi
+MLG,NON_BBM,LPG-12KG,LPG / Bright Gas 12 Kg (2-94),Botol,2026-12-31,,Tabung isi
+MLG,KAS_BANK,1111,Kas Tunai / Brankas - MLG,IDR,2026-12-31,,Hitung fisik uang tunai akhir 31 Des
+MLG,KAS_BANK,11201,Bank BNI 1380 (Ops & DO) - MLG,IDR,2026-12-31,,Sesuai rekening koran 31 Des
+MLG,KAS_BANK,11202,Bank Mandiri 9232 (EDC/QRIS/MyP) - MLG,IDR,2026-12-31,,Sesuai rekening koran 31 Des
+MLG,KAS_BANK,11203,Bank BNI 0408 (EDC/QRIS) - MLG,IDR,2026-12-31,,Sesuai rekening koran 31 Des
+MLG,PIUTANG,1139,Piutang EDC BNI - Belum Settlement - MLG,IDR,2026-12-31,,Batch belum cair ke rekening
+MLG,PIUTANG,11333,Piutang QRIS BNI - Belum Settlement - MLG,IDR,2026-12-31,,Belum cair ke rekening
+MLG,PIUTANG,1137,Piutang EDC Mandiri - Belum Settlement - MLG,IDR,2026-12-31,,Batch belum cair ke rekening
+MLG,PIUTANG,11331,Piutang QRIS Mandiri - Belum Settlement - MLG,IDR,2026-12-31,,Belum cair ke rekening
+MLG,PIUTANG,1136,Piutang EDC MyPertamina - Belum Settlement - MLG,IDR,2026-12-31,,Belum cair ke rekening

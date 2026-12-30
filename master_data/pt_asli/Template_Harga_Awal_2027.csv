@@ -1,26 +1,26 @@
-item_code,item_name,item_group,stock_uom,spbu_aktif,tanggal_efektif,harga_beli_awal,harga_jual_awal,catatan
-BBM-PERTALITE,Pertalite,BBM,Litre,"KJR,RKH,MLG",2027-01-01,,,
-BBM-PERTAMAX,Pertamax,BBM,Litre,"KJR,RKH,MLG",2027-01-01,,,RKH & MLG punya 2 tangki Pertamax
-BBM-PERTAMAX-TURBO,Pertamax Turbo,BBM,Litre,KJR,2027-01-01,,,Hanya KJR (Tangki 1 - 15 KL)
-BBM-BIOSOLAR,Bio Solar / Solar,BBM,Litre,"KJR,MLG",2027-01-01,,,
-BBM-DEXLITE,Dexlite,BBM,Litre,"KJR,RKH",2027-01-01,,,
-BBM-PERTAMINA-DEX,Pertamina Dex,BBM,Litre,MLG,2027-01-01,,,
-OLI-MESRANIA-2T-1L,Mesrania 2T Super 1 L,Pelumas,Botol,RKH,2027-01-01,,,RKH: 2-101
-OLI-MEDITRAN-SC-1L,Meditran SC 1 L,Pelumas,Botol,MLG,2027-01-01,,,MLG: 2-191
-OLI-MEDITRAN-SC-5L,Meditran SC 5 L,Pelumas,Galon,MLG,2027-01-01,,,MLG: 2-195
-OLI-MESRAN-PRIMA-XP-1L,Mesran Prima XP 1 L,Pelumas,Botol,"KJR,RKH,MLG",2027-01-01,,,2-41
-OLI-MESRAN-PRIMA-XP-4L,Mesran Prima XP 4 L,Pelumas,Galon,"RKH,MLG",2027-01-01,,,2-43
-OLI-MESRAN-SUPER-1L,Mesran Super 1 L,Pelumas,Botol,"KJR,RKH,MLG",2027-01-01,,,2-51
-OLI-MESRAN-SUPER-MTR-08L,"Mesran Super Motor 0,8 L",Pelumas,Botol,KJR,2027-01-01,,,KJR: 2-51A
-OLI-MESRAN-SUPER-4L,Mesran Super 4 L,Pelumas,Galon,"KJR,RKH,MLG",2027-01-01,,,2-53
-OLI-MESRAN-B40-1L,Mesran B40 1 L,Pelumas,Botol,"KJR,RKH,MLG",2027-01-01,,,2-61
-OLI-MESRAN-B40-4L,Mesran B40 4 L,Pelumas,Galon,"KJR,RKH",2027-01-01,,,2-63
-OLI-MESRAN-B40-5L,Mesran B40 5 L,Pelumas,Galon,MLG,2027-01-01,,,MLG: 2-65
-OLI-MESRAN-40-1L,Mesran 40 1 L,Pelumas,Botol,MLG,2027-01-01,,,MLG: 2-71
-OLI-MESRAN-40-4L,Mesran 40 4 L,Pelumas,Galon,MLG,2027-01-01,,,MLG: 2-73
-OLI-ENDURO-MATIC-08L,"Enduro Matic 0,8 L",Pelumas,Botol,MLG,2027-01-01,,,MLG: 2-80 (1 dos = 6)
-OLI-ENDURO-4T-1L,Enduro 4T 1 L,Pelumas,Botol,"RKH,MLG",2027-01-01,,,RKH: 2-84 | MLG: 2-81
-OLI-ENDURO-4T-RACING-1L,Enduro 4T Racing 1 L,Pelumas,Botol,KJR,2027-01-01,,,KJR: 2-82
-OLI-FASTRON-TECHNO-1L,Fastron Techno 10W-40 1 L,Pelumas,Botol,"KJR,RKH,MLG",2027-01-01,,,KJR/RKH: 2-83 | MLG: 2-91
-LPG-5.5KG,"LPG / Bright Gas 5,5 Kg",LPG,Botol,"KJR,RKH,MLG",2027-01-01,,,2-93
-LPG-12KG,LPG / Bright Gas 12 Kg,LPG,Botol,"KJR,RKH,MLG",2027-01-01,,,2-94
+item_code,item_name,item_group,stock_uom,spbu_aktif,tanggal_efektif,harga_beli_kjr,harga_jual_kjr,harga_beli_rkh,harga_jual_rkh,harga_beli_mlg,harga_jual_mlg,catatan
+BBM-PERTALITE,Pertalite,BBM,Litre,"KJR,RKH,MLG",2027-01-01,,,,,,,Harga MLG bisa berbeda dari KJR/RKH
+BBM-PERTAMAX,Pertamax,BBM,Litre,"KJR,RKH,MLG",2027-01-01,,,,,,,"RKH & MLG punya 2 tangki Pertamax; harga MLG bisa berbeda"
+BBM-PERTAMAX-TURBO,Pertamax Turbo,BBM,Litre,KJR,2027-01-01,,,,,,,Hanya KJR (Tangki 1 - 15 KL)
+BBM-BIOSOLAR,Bio Solar / Solar,BBM,Litre,"KJR,MLG",2027-01-01,,,,,,,Harga MLG bisa berbeda dari KJR
+BBM-DEXLITE,Dexlite,BBM,Litre,"KJR,RKH",2027-01-01,,,,,,,Hanya KJR & RKH
+BBM-PERTAMINA-DEX,Pertamina Dex,BBM,Litre,MLG,2027-01-01,,,,,,,Hanya MLG (Tangki 5 - 15 KL)
+OLI-MESRANIA-2T-1L,Mesrania 2T Super 1 L,Pelumas,Botol,RKH,2027-01-01,,,,,,,RKH: 2-101
+OLI-MEDITRAN-SC-1L,Meditran SC 1 L,Pelumas,Botol,MLG,2027-01-01,,,,,,,MLG: 2-191
+OLI-MEDITRAN-SC-5L,Meditran SC 5 L,Pelumas,Galon,MLG,2027-01-01,,,,,,,MLG: 2-195
+OLI-MESRAN-PRIMA-XP-1L,Mesran Prima XP 1 L,Pelumas,Botol,"KJR,RKH,MLG",2027-01-01,,,,,,,2-41
+OLI-MESRAN-PRIMA-XP-4L,Mesran Prima XP 4 L,Pelumas,Galon,"RKH,MLG",2027-01-01,,,,,,,2-43
+OLI-MESRAN-SUPER-1L,Mesran Super 1 L,Pelumas,Botol,"KJR,RKH,MLG",2027-01-01,,,,,,,2-51
+OLI-MESRAN-SUPER-MTR-08L,"Mesran Super Motor 0,8 L",Pelumas,Botol,KJR,2027-01-01,,,,,,,KJR: 2-51A
+OLI-MESRAN-SUPER-4L,Mesran Super 4 L,Pelumas,Galon,"KJR,RKH,MLG",2027-01-01,,,,,,,2-53
+OLI-MESRAN-B40-1L,Mesran B40 1 L,Pelumas,Botol,"KJR,RKH,MLG",2027-01-01,,,,,,,2-61
+OLI-MESRAN-B40-4L,Mesran B40 4 L,Pelumas,Galon,"KJR,RKH",2027-01-01,,,,,,,2-63
+OLI-MESRAN-B40-5L,Mesran B40 5 L,Pelumas,Galon,MLG,2027-01-01,,,,,,,MLG: 2-65
+OLI-MESRAN-40-1L,Mesran 40 1 L,Pelumas,Botol,MLG,2027-01-01,,,,,,,MLG: 2-71
+OLI-MESRAN-40-4L,Mesran 40 4 L,Pelumas,Galon,MLG,2027-01-01,,,,,,,MLG: 2-73
+OLI-ENDURO-MATIC-08L,"Enduro Matic 0,8 L",Pelumas,Botol,MLG,2027-01-01,,,,,,,"MLG: 2-80 (1 dos = 6)"
+OLI-ENDURO-4T-1L,Enduro 4T 1 L,Pelumas,Botol,"RKH,MLG",2027-01-01,,,,,,,"RKH: 2-84 | MLG: 2-81"
+OLI-ENDURO-4T-RACING-1L,Enduro 4T Racing 1 L,Pelumas,Botol,KJR,2027-01-01,,,,,,,KJR: 2-82
+OLI-FASTRON-TECHNO-1L,Fastron Techno 10W-40 1 L,Pelumas,Botol,"KJR,RKH,MLG",2027-01-01,,,,,,,"KJR/RKH: 2-83 | MLG: 2-91"
+LPG-5.5KG,"LPG / Bright Gas 5,5 Kg",LPG,Botol,"KJR,RKH,MLG",2027-01-01,,,,,,,2-93
+LPG-12KG,LPG / Bright Gas 12 Kg,LPG,Botol,"KJR,RKH,MLG",2027-01-01,,,,,,,2-94

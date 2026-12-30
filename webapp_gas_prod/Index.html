@@ -925,7 +925,7 @@
       document.getElementById('companyLabel').textContent =
         c.company + ' (' + c.abbr + ') — ' + (APP_CFG.erpConfigured ? 'Terhubung ke ERPNext' : 'Mode Log Sheets (API belum diisi)');
 
-      const shiftFuels = APP_CFG.fuelItems.filter((f) => f.code !== 'BBM-PERTAMINA-DEX');
+      const shiftFuels = APP_CFG.fuelItems;
       fillSelect('rItem', c.fuelItems.filter((f) => !f.tebusHidden).map((f) => ({ value: f.code, text: f.label.replace(' (Tangki 1)', '') })));
       fillSelect('rTangki', c.tanks.map((t) => ({ value: t, text: t })));
 
@@ -981,11 +981,11 @@
     }
 
     function getShiftFuels() {
-      return (APP_CFG && APP_CFG.fuelItems ? APP_CFG.fuelItems : []).filter((f) => f.code !== 'BBM-PERTAMINA-DEX');
+      return (APP_CFG && APP_CFG.fuelItems ? APP_CFG.fuelItems : []);
     }
 
     function getTebusFuels() {
-      return (APP_CFG && APP_CFG.fuelItems ? APP_CFG.fuelItems : []).filter((f) => f.code !== 'BBM-PERTAMINA-DEX' && !f.tebusHidden);
+      return (APP_CFG && APP_CFG.fuelItems ? APP_CFG.fuelItems : []).filter((f) => !f.tebusHidden);
     }
 
     function buildShiftTable() {
