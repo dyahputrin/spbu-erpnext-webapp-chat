@@ -1415,7 +1415,7 @@
           .withSuccessHandler((res) => {
             btn.disabled = false;
             doneModal();
-            showOk('Penjualan tersimpan (' + res.itemCount + ' item, ' + res.liter + ' L, Rp ' + fmtRp(res.totalRp) + '). Status ERPNext: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
+            showOk('Penjualan tersimpan (' + (res.itemCount !== undefined ? res.itemCount : items.length) + ' item, ' + Number(res.totalLiter !== undefined ? res.totalLiter : (res.liter || 0)).toFixed(2) + ' L, Rp ' + fmtRp(res.totalRp) + '). Status ERP: ' + res.erpStatus + (res.erpDoc ? ' [' + res.erpDoc + ']' : ''));
             for (let i = 0; i < count; i++) { document.getElementById('sQty_' + i).value = ''; }
             ['sEdcMandiri', 'sQrisMandiri', 'sEdcBri', 'sQrisBri', 'sEdcBni', 'sQrisBni', 'sMyPertamina', 'sLanggananRp', 'sCatatan', 'sFoto'].forEach((id) => {
               const el = document.getElementById(id); if (el) el.value = '';

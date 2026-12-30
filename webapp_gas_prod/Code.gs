@@ -487,7 +487,7 @@ function submitShiftSale(data) {
     ]);
   });
 
-  return { ok: true, totalLiter: totalLiter, totalRp: totalRp, tunaiRp: tunaiRp, nonCashTotal: nonCashTotal, erpStatus: erpStatus, erpDoc: erpDoc };
+  return { ok: true, itemCount: validItems.length, totalLiter: totalLiter, totalRp: totalRp, tunaiRp: tunaiRp, nonCashTotal: nonCashTotal, erpStatus: erpStatus, erpDoc: erpDoc };
 }
 
 function submitCashTransfer(data) {
@@ -691,7 +691,7 @@ function submitFuelReceipt(data) {
   const hasApi = Boolean(props.getProperty('ERPNEXT_API_KEY') && props.getProperty('ERPNEXT_API_SECRET'));
 
   // Mode 1: Tebus SO (Bayar Bank, Belum Bongkar, Multi-Item + PPh 22 Final)
-  if (data.receiptType === 'tebus_so' && Array.isArray(data.items) && data.items.length > 0) {
+  if ((data.receiptType === 'tebus_so' || data.receiptType === 'tebus_do') && Array.isArray(data.items) && data.items.length > 0) {
     const pphAccMap = {
       'BBM-PERTALITE': '7101 - PPh 22 Final - Pertalite - ' + abbr,
       'BBM-PERTAMAX': '7102 - PPh 22 Final - Pertamax - ' + abbr,

@@ -4,6 +4,27 @@
 
 ---
 
+## 2026-12-30 11:55 WIB — Fix Bug Tebus SO (`tebus_do`/`tebus_so`), Notifikasi Penjualan BBM, Redeploy Demo `@18` & Produksi `@8`, & SOP Lengkap Bergambar PDF v3.2
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Perbaikan:**
+  1. **Fix Bug Kritis Tebus SO (Demo & Produksi):** Di `Index.html`, dropdown Tab 1 mengirim `receiptType: 'tebus_do'`, sedangkan `submitFuelReceipt()` di `Code.gs` hanya memeriksa `'tebus_so'` sehingga semua transaksi Tebus SO gagal jatuh ke validasi *Bongkar ke Tangki*. Diperbaiki di `webapp_gas/Code.gs` & `webapp_gas_prod/Code.gs` agar menerima **`tebus_so` maupun `tebus_do`**.
+  2. **Fix Teks Notifikasi Penjualan BBM (`undefined item, undefined L`):** `submitShiftSale()` kini mengembalikan `itemCount: validItems.length`, dan `Index.html` (Demo & Produksi) membaca `res.totalLiter` dengan fallback aman + mengganti label notifikasi menjadi `Status ERP:`.
+  3. **Kedua Web Form Live Di-redeploy via `clasp.cmd` (URL tetap sama):**
+     - **Demo `@18`:** `AKfycbzrsz30yAZvy8s1r5LNVTaKX2YZcAW_i1C8efJbcCy0k7BwpjSRsRgYkb5-CPkO2yVC`
+     - **Produksi `@8`:** `AKfycbzrJaQuQlhaUtM6yYKIebXlNwWp7fPvuz-h_ZIDJ9zi5YHCdn_4UGEa0wzPM2U43pAz`
+  4. **Diagnosis `SPBU Malang (DEMO)` (`DMLG`):** Gagal `HTTP 417 LinkValidationError` (`5104`, `1111`, `Tangki 2 Bio Solar - DMLG`) karena company `DMLG` yang dibuat ulang pada `29/12` masih kosong (belum memiliki COA & gudang tangki SPBU). *(Perlu keputusan User apakah `DMLG` masih perlu diisi COA & tangki untuk latihan atau cukup fokus ke Produksi `MLG`.)*
+  5. **SOP Lengkap Bergambar PDF v3.2 (897 KB, 1 Tab = 1 Halaman A4):**
+     - `SOP_Gabungan_Bendahara_dan_Supervisor_SPBU.pdf` diperbarui dengan **8 tangkapan layar asli** Web Form (`Tab 1A Tebus SO`, `Tab 1B Bongkar DO`, `Tab 2`, `Tab 3`, `Tab 4`, `Tab 5`, `Tab 6`, `Tab 8`) dan **tabel fungsi serta cara pengisian setiap kolom lengkap** (**Tab 7 Ubah PIN sengaja tidak dibahas**).
+     - Seluruh penulisan prose/heading diubah menjadi **`ERP`** (hanya kode status sistem literal `DRAFT_ERPNEXT` yang dipertahankan) dan **0 nama PT**.
+- **File yang Diubah:** `webapp_gas/Code.gs`, `webapp_gas/Index.html`, `webapp_gas_prod/Code.gs`, `webapp_gas_prod/Index.html`, `SOP_Gabungan_Bendahara_dan_Supervisor_SPBU.pdf`, `LOG_DISKUSI.md`.
+- **Langkah Selanjutnya:**
+  1. Muat ulang (`Ctrl+F5`) **Web Form Demo `@18`** → tes 1× **Tebus SO** di **Kenjeran (`DEMO`)** (seharusnya langsung `DRAFT_ERPNEXT`) & cek pesan notifikasi **Penjualan BBM**.
+  2. Tentukan apakah company Demo **`DMLG`** masih perlu diisi COA + tangki latihan (atau langsung fokus ke **Produksi `KJR`, `RKH`, `MLG`**).
+  3. Isi `master_data/pt_asli/Template_Harga_Awal_2027.csv` → jalankan `import_item_prices_2027.py --apply`.
+  4. Backup Frappe Cloud (31 Des 2026) → foto ATG & totalisator 1 Jan 2027 08:00 WIB → opname/roll-back Non-BBM & Kas 2 Jan 2027.
+
+---
+
 ## 2026-12-30 11:13 WIB — Sinkronisasi Nama Warehouse Demo (`DEMO`/`RNG`) & Alias `DMLG`/`MLG` di Rekap Demo (`@17`)
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Temuan & Perbaikan:**
