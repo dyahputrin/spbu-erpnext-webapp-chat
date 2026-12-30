@@ -4,6 +4,19 @@
 
 ---
 
+## 2026-12-30 08:20 WIB — Penetapan Aturan Baku Hari Buku SPBU (08:00 → 08:00), Update SOP PDF, & Redeploy Produksi `@6` / Demo `@15`
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Perubahan:**
+  1. Ditambahkan banner pengingat **Aturan Hari Buku SPBU (`08:00 → 08:00`)** pada `webapp_gas/Index.html` dan `webapp_gas_prod/Index.html` (penjualan shift/ATG/totalisator pakai Tanggal Hari Buku `T`; Tebus DO & Mutasi Bank pakai tanggal kalender bukti bank/DO).
+  2. Diperbarui `SOP_Gabungan_Bendahara_dan_Supervisor_SPBU.pdf` (312 KB) dengan sub-bab **0. Aturan Baku Hari Buku SPBU (`08:00 → 08:00`)** & tabel pemetaan 30 Des, 31 Des, Foto ATG 1 Jan 08:00 (`2026-12-31`), dan 1 Jan 2027.
+  3. **Kedua Web Form Live di-redeploy via `clasp` (URL tetap sama):**
+     - **Produksi `@6`:** `AKfycbzrJaQuQlhaUtM6yYKIebXlNwWp7fPvuz-h_ZIDJ9zi5YHCdn_4UGEa0wzPM2U43pAz`
+     - **Demo `@15`:** `AKfycbzrsz30yAZvy8s1r5LNVTaKX2YZcAW_i1C8efJbcCy0k7BwpjSRsRgYkb5-CPkO2yVC`
+- **File yang Diubah:** `webapp_gas/Index.html`, `webapp_gas_prod/Index.html`, `SOP_Gabungan_Bendahara_dan_Supervisor_SPBU.pdf`, `LOG_DISKUSI.md`.
+- **Langkah Selanjutnya:** Perbarui API Key/Secret ERPNext di *Script Properties* Demo (bila masih `HTTP 401`), isi `Template_Harga_Awal_2027.csv` → `import_item_prices_2027.py --apply`, aktifkan Google Drive Auto-Backup di Frappe Cloud (31 Des 2026), lalu cut-off ATG 1 Jan 2027 08:00 WIB & opname/roll-back 2 Jan 2027.
+
+---
+
 ## 2026-12-30 08:12 WIB — Persiapan Cut-Off 31 Des 2026, Perbaikan Bug Web Form Demo & Produksi (Pertamina Dex, Tebus SO/PPh 22, Rekap), & SOP Gabungan PDF
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Keputusan & Perubahan:**
