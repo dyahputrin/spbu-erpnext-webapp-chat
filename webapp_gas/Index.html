@@ -773,9 +773,10 @@
         <div class="summary-box">
           Menu khusus <strong>Supervisor / Admin</strong> untuk memeriksa dokumen <code>Draft</code> di ERPNext dan mem-posting secara masal (1-Klik).
         </div>
-        <div class="no-print" style="display:flex;gap:8px;margin-bottom:12px;">
-          <button type="button" class="btn-submit" id="btnLoadDrafts" onclick="loadDraftDocs()" style="flex:1;">Muat Dokumen Draft ERPNext</button>
-          <button type="button" class="btn-confirm" id="btnPostSelected" onclick="submitPostSelected()" style="flex:1;display:none;">Posting Terpilih (1-Klik)</button>
+        <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <button type="button" class="btn-submit" id="btnLoadDrafts" onclick="loadDraftDocs()" style="flex:1;min-width:190px;">Muat Dokumen Draft ERPNext</button>
+          <button type="button" class="btn-confirm" id="btnPostSelected" onclick="submitPostSelected()" style="flex:1;min-width:170px;display:none;">Posting Terpilih (1-Klik)</button>
+          <button type="button" class="btn-cancel" id="btnDeleteSelected" onclick="submitDeleteSelected()" style="flex:1;min-width:170px;display:none;background:#dc2626;color:#fff;border-color:#b91c1c;">Hapus Draft Terpilih</button>
         </div>
         <div id="postingOutput"></div>
       </div>
@@ -1981,7 +1982,9 @@
           btn.textContent = 'Muat Dokumen Draft ERPNext';
           DRAFT_DOCS_LIST = (res && res.docs) ? res.docs : [];
           const btnPost = document.getElementById('btnPostSelected');
+          const btnDel = document.getElementById('btnDeleteSelected');
           btnPost.style.display = DRAFT_DOCS_LIST.length ? 'block' : 'none';
+          if (btnDel) btnDel.style.display = DRAFT_DOCS_LIST.length ? 'block' : 'none';
           if (!DRAFT_DOCS_LIST.length) {
             document.getElementById('postingOutput').innerHTML = '<div class="summary-box">Tidak ada dokumen Draft pada <strong>' + escapeHtml(res.company) + '</strong>.</div>';
             return;
@@ -2052,6 +2055,54 @@
           })
           .withFailureHandler((err) => { btnPost.disabled = false; doneModal(); showErr(err); })
           .postDraftDocuments({ operator, pin, docs: selected });
+      });
+    }
+
+    function submitDeleteSelected() {
+      const operator = document.getElementById('globalOperator').value;
+      const pin = document.getElementById('globalPin').value.trim();
+      const selected = [];
+      document.querySelectorAll('.draft-chk:checked').forEach((chk) => {
+        const d = DRAFT_DOCS_LIST[Number(chk.getAttribute('data-idx'))];
+        if (d) selected.push({ doctype: d.doctype, name: d.name });
+      });
+      if (!selected.length) { showErr('Pilih minimal 1 dokumen Draft untuk dihapus.'); return; }
+
+      const htmlBody = `
+        <div class="confirm-kv">
+          <div class="k">Supervisor/Admin</div><div class="v">${escapeHtml(operator)}</div>
+          <div class="k">Company</div><div class="v">${escapeHtml(ACTIVE_ABBR)}</div>
+          <div class="k">Jumlah Dokumen</div><div class="v" style="color:#b91c1c;font-weight:700;">${selected.length} dokumen Draft akan dihapus permanen dari ERPNext</div>
+        </div>
+        <div style="margin-top:10px;">
+          <label for="deleteDraftReason" style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">Alasan Penghapusan (wajib, tercatat di Log_Hapus_Draft):</label>
+          <input type="text" id="deleteDraftReason" placeholder="Contoh: Salah input nominal oleh Bendahara" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
+        </div>
+      `;
+      openConfirmModal('Konfirmasi Hapus Dokumen Draft', htmlBody, (doneModal) => {
+        const reasonEl = document.getElementById('deleteDraftReason');
+        const reason = reasonEl ? reasonEl.value.trim() : '';
+        if (reason.length < 3) {
+          showErr('Alasan penghapusan wajib diisi (minimal 3 karakter).');
+          if (reasonEl) reasonEl.focus();
+          return;
+        }
+        const btnDel = document.getElementById('btnDeleteSelected');
+        if (btnDel) btnDel.disabled = true;
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (btnDel) btnDel.disabled = false;
+            doneModal();
+            const failed = (res.results || []).filter((r) => !r.ok).map((r) => r.name + ': ' + r.error);
+            if (failed.length) {
+              showErr('Terhapus ' + res.successCount + '/' + res.totalCount + '. Gagal: ' + failed.join('; '));
+            } else {
+              showOk('Hapus Draft selesai: ' + res.successCount + ' dari ' + res.totalCount + ' dokumen dihapus (tercatat di Log_Hapus_Draft).');
+            }
+            loadDraftDocs();
+          })
+          .withFailureHandler((err) => { if (btnDel) btnDel.disabled = false; doneModal(); showErr(err); })
+          .deleteDraftDocuments({ operator, pin, companyAbbr: ACTIVE_ABBR, docs: selected, reason: reason });
       });
     }
 

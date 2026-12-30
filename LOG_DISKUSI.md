@@ -4,6 +4,30 @@
 
 ---
 
+## 2026-12-30 13:03 WIB — Web Form v1.2.4: Fitur `Hapus Draft` Tab 8 (Supervisor/Admin) + Fix `getDraftDocuments` + Backlog Revisi SOP
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Perubahan:**
+  1. **Konfirmasi Tes Demo `@18`:** User telah menguji ulang **Tebus SO** & **Penjualan BBM** di Web Form Demo `@18` — **lancar tanpa masalah**.
+  2. **Fitur `Hapus Draft` (Opsi 3 — Khusus Supervisor & Admin di Tab 8):**
+     - Ditambahkan fungsi `deleteDraftDocuments()` di `webapp_gas/Code.gs` & `webapp_gas_prod/Code.gs`: wajib role Supervisor/Admin, wajib alasan penghapusan (`>= 3` karakter), memverifikasi `docstatus === 0` (hanya Draft) sebelum `DELETE` ke ERPNext, dan mencatat jejak audit otomatis ke sheet **`Log_Hapus_Draft`**.
+     - Ditambahkan tombol merah **`Hapus Draft Terpilih`** + modal input alasan wajib di **Tab 8** pada `webapp_gas/Index.html` & `webapp_gas_prod/Index.html`.
+     - **Fix bug penyerta di `getDraftDocuments()`:** diselaraskan format output (`docs` + `postingDate`/`party`/`remark`/`amount`) dengan yang dibaca `Index.html` Tab 8 (sebelumnya mengembalikan `drafts` saja sehingga tabel Tab 8 selalu kosong), dan `erpRequest()` diperbarui agar menerima respons `DELETE` HTTP 2xx ERPNext.
+  3. **Kedua Web Form Live Di-redeploy via `clasp.cmd` (URL tetap sama):**
+     - **Demo `@19`:** `AKfycbzrsz30yAZvy8s1r5LNVTaKX2YZcAW_i1C8efJbcCy0k7BwpjSRsRgYkb5-CPkO2yVC`
+     - **Produksi `@9`:** `AKfycbzrJaQuQlhaUtM6yYKIebXlNwWp7fPvuz-h_ZIDJ9zi5YHCdn_4UGEa0wzPM2U43pAz`
+  4. **Draf Perubahan SOP *(Disimpan untuk Batch Revisi Berikutnya — PDF v3.2 BELUM Diubah)*:**
+     - **Aturan Umum:** Bendahara **tidak memiliki akses hapus draft**; jika salah input pada transaksi berstatus `Draft` (`docstatus = 0`), Bendahara wajib melapor ke Supervisor/Admin (sebut SPBU, tanggal, jenis transaksi, nomor/nominal, dan alasan salah).
+     - **Prosedur Tab 8 — `Hapus Draft Terpilih` (Supervisor/Admin):** (1) Muat Dokumen Draft → (2) Centang **hanya** dokumen Draft yang salah → (3) Klik **`Hapus Draft Terpilih`** → (4) Isi **Alasan Penghapusan** (wajib, tercatat otomatis di tab `Log_Hapus_Draft`) → (5) Konfirmasi; setelah terhapus, Bendahara input ulang data yang benar.
+     - **Catatan:** Dokumen yang **sudah di-Posting** (`docstatus = 1`) **tidak bisa dihapus** lewat Tab 8 — wajib pakai prosedur *Cancel & Amend* atau *Journal Entry* balik di ERP.
+     - **Tangkapan Layar SOP Berikutnya:** Perlu perbarui gambar **Tab 8** (kini memiliki 3 tombol: `Muat Dokumen Draft`, `Posting Terpilih`, dan `Hapus Draft Terpilih`).
+- **File yang Diubah:** `webapp_gas/Code.gs`, `webapp_gas/Index.html`, `webapp_gas_prod/Code.gs`, `webapp_gas_prod/Index.html`, `LOG_DISKUSI.md`.
+- **Langkah Selanjutnya:**
+  1. Uji coba `Muat Dokumen Draft` & `Hapus Draft Terpilih` di **Tab 8 Demo `@19`** (login Supervisor/Admin).
+  2. Isi `master_data/pt_asli/Template_Harga_Awal_2027.csv` → jalankan `import_item_prices_2027.py --apply`.
+  3. Backup Frappe Cloud (31 Des 2026) → foto ATG & totalisator 1 Jan 2027 08:00 WIB → opname/roll-back Non-BBM & Kas 2 Jan 2027.
+
+---
+
 ## 2026-12-30 12:20 WIB — Setup Penuh `SPBU Malang (DEMO)` (`DMLG`): 225 Akun COA + 6 Warehouse Selesai 100%
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Keputusan & Hasil:**

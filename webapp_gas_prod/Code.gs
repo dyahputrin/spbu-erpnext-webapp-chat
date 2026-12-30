@@ -1154,17 +1154,32 @@ function getDraftDocuments(data) {
   const targetAbbr = data.companyAbbr || 'KJR';
   const entry = PROD_COMPANY_CATALOG[targetAbbr];
   if (!entry) throw new Error('SPBU tidak valid.');
-  const doctypes = ['Sales Invoice', 'Purchase Receipt', 'Payment Entry', 'Journal Entry'];
-  const drafts = [];
-  doctypes.forEach(function (dt) {
+  const specs = [
+    { dt: 'Sales Invoice', fields: ['name', 'posting_date', 'customer', 'remarks', 'grand_total'], party: 'customer', remark: 'remarks', amount: 'grand_total' },
+    { dt: 'Purchase Receipt', fields: ['name', 'posting_date', 'supplier', 'remarks', 'grand_total'], party: 'supplier', remark: 'remarks', amount: 'grand_total' },
+    { dt: 'Payment Entry', fields: ['name', 'posting_date', 'party', 'remarks', 'paid_amount'], party: 'party', remark: 'remarks', amount: 'paid_amount' },
+    { dt: 'Journal Entry', fields: ['name', 'posting_date', 'user_remark', 'total_debit'], party: '', remark: 'user_remark', amount: 'total_debit' }
+  ];
+  const docs = [];
+  specs.forEach(function (sp) {
     const q = '?filters=' + encodeURIComponent(JSON.stringify([['company', '=', entry.company], ['docstatus', '=', 0]])) +
-      '&fields=' + encodeURIComponent(JSON.stringify(['name', 'posting_date', 'modified'])) + '&limit_page_length=100';
-    const res = erpRequest('get', '/api/resource/' + encodeURIComponent(dt) + q);
+      '&fields=' + encodeURIComponent(JSON.stringify(sp.fields)) + '&limit_page_length=100';
+    const res = erpRequest('get', '/api/resource/' + encodeURIComponent(sp.dt) + q);
     if (res.ok && Array.isArray(res.data)) {
-      res.data.forEach(function (d) { drafts.push({ doctype: dt, name: d.name, posting_date: d.posting_date }); });
+      res.data.forEach(function (d) {
+        docs.push({
+          doctype: sp.dt,
+          name: d.name,
+          postingDate: d.posting_date || '',
+          posting_date: d.posting_date || '',
+          party: sp.party ? (d[sp.party] || '') : '',
+          remark: d[sp.remark] || '',
+          amount: Number(d[sp.amount] || 0)
+        });
+      });
     }
   });
-  return { ok: true, company: entry.company, drafts: drafts };
+  return { ok: true, company: entry.company, docs: docs, drafts: docs };
 }
 
 function postDraftDocuments(data) {
@@ -1180,6 +1195,52 @@ function postDraftDocuments(data) {
     return { doctype: item.doctype, name: item.name, ok: res.ok, error: res.ok ? '' : res.error };
   });
   return { ok: true, successCount: okCount, totalCount: sorted.length, results: results };
+}
+
+function deleteDraftDocuments(data) {
+  const auth = requirePrivilegedAuth(data);
+  const docs = Array.isArray(data.docs) ? data.docs : [];
+  const reason = String(data.reason || '').trim();
+  const targetAbbr = data.companyAbbr || '';
+  if (docs.length === 0) throw new Error('Pilih minimal 1 dokumen Draft untuk dihapus.');
+  if (reason.length < 3) throw new Error('Alasan penghapusan wajib diisi (minimal 3 karakter).');
+
+  const allowed = { 'Sales Invoice': true, 'Purchase Receipt': true, 'Payment Entry': true, 'Journal Entry': true };
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const auditSheet = ensureSheet(ss, 'Log_Hapus_Draft', [
+    'Waktu', 'Petugas', 'Role', 'SPBU', 'DocType', 'No_Dokumen', 'Alasan', 'Status', 'Keterangan'
+  ]);
+  const nowStr = Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyy-MM-dd HH:mm:ss');
+  let okCount = 0;
+
+  const results = docs.map(function (item) {
+    const dt = String(item.doctype || '');
+    const nm = String(item.name || '');
+    if (!allowed[dt] || !nm) {
+      auditSheet.appendRow([nowStr, auth.name || data.operator, auth.role, targetAbbr, dt, nm, reason, 'DITOLAK', 'DocType atau nomor dokumen tidak valid']);
+      return { doctype: dt, name: nm, ok: false, error: 'DocType atau nomor dokumen tidak valid.' };
+    }
+    const chk = erpRequest('get', '/api/resource/' + encodeURIComponent(dt) + '/' + encodeURIComponent(nm));
+    if (!chk.ok || !chk.data) {
+      auditSheet.appendRow([nowStr, auth.name || data.operator, auth.role, targetAbbr, dt, nm, reason, 'GAGAL', chk.error || 'Dokumen tidak ditemukan']);
+      return { doctype: dt, name: nm, ok: false, error: chk.error || 'Dokumen tidak ditemukan.' };
+    }
+    if (Number(chk.data.docstatus) !== 0) {
+      const msg = 'Hanya dokumen Draft (docstatus=0) yang boleh dihapus.';
+      auditSheet.appendRow([nowStr, auth.name || data.operator, auth.role, targetAbbr, dt, nm, reason, 'DITOLAK', msg]);
+      return { doctype: dt, name: nm, ok: false, error: msg };
+    }
+    const del = erpRequest('delete', '/api/resource/' + encodeURIComponent(dt) + '/' + encodeURIComponent(nm));
+    if (del.ok) {
+      okCount++;
+      auditSheet.appendRow([nowStr, auth.name || data.operator, auth.role, targetAbbr, dt, nm, reason, 'TERHAPUS', 'Draft berhasil dihapus dari ERPNext']);
+      return { doctype: dt, name: nm, ok: true, error: '' };
+    }
+    auditSheet.appendRow([nowStr, auth.name || data.operator, auth.role, targetAbbr, dt, nm, reason, 'GAGAL', del.error || 'Gagal menghapus']);
+    return { doctype: dt, name: nm, ok: false, error: del.error || 'Gagal menghapus.' };
+  });
+
+  return { ok: true, successCount: okCount, totalCount: docs.length, results: results };
 }
 
 function erpRequest(method, endpoint, payload) {
@@ -1199,7 +1260,7 @@ function erpRequest(method, endpoint, payload) {
     const resp = UrlFetchApp.fetch(baseUrl + endpoint, opts);
     const code = resp.getResponseCode();
     const json = JSON.parse(resp.getContentText() || '{}');
-    if (code >= 200 && code < 300 && json.data !== undefined) {
+    if (code >= 200 && code < 300 && (json.data !== undefined || String(method).toLowerCase() === 'delete' || json.message === 'ok')) {
       return { ok: true, name: json.data && json.data.name ? json.data.name : '', data: json.data };
     }
     return { ok: false, error: 'HTTP ' + code + ' ' + (json.exception || json._server_messages || resp.getContentText()) };
