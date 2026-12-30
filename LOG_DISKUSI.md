@@ -4,6 +4,22 @@
 
 ---
 
+## 2026-12-30 11:13 WIB — Sinkronisasi Nama Warehouse Demo (`DEMO`/`RNG`) & Alias `DMLG`/`MLG` di Rekap Demo (`@17`)
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Temuan & Perbaikan:**
+  1. **Verifikasi Sukses Sebelumnya:** Di Web Form Demo `@16`, seluruh 6 kartu Rekap **Kenjeran (`DEMO`)** kini tampil lengkap (`Total Baris: 272`, `PPh 22: Rp 8.639.660`, `Mutasi: Rp 4.406.475.808`, `Biaya: Rp 22.990.408`) dan error `HTTP 401` pada submit baru `30/12/2026` sudah teratasi.
+  2. **Fix `HTTP 417 LinkValidationError` (`Tangki 1 Pertamax Turbo - DEMO`):** Audit *read-only* di ERPNext menunjukkan company Demo `DEMO` & `RNG` masih memakai nama tangki lama (`Tangki 1..6`, bukan urutan PT Asli) dan `Goods In Transit - DEMO/RNG` (belum ada `BBM Dalam Perjalanan`). `webapp_gas/Demo_Config.gs` disinkronkan persis ke nama Warehouse yang ada di ERPNext (`Tangki 6 Pertamax Turbo - DEMO`, `Tangki 2 Pertalite - DEMO`, `Tangki 5 Dexlite - DEMO`, `Tangki 4 Bio Solar - DEMO`, `Tangki 3 Pertamax - DEMO`; serta `RNG` ke `Tangki 1/2/3/5` & `Goods In Transit - RNG`).
+  3. **Alias Rekap `DMLG`/`MLG` (Khusus Demo):** `matchesCompanyAbbr()` di `webapp_gas/Code.gs` diperbarui agar `DMLG` juga membaca baris log Demo lama bertag `[SPBU: MLG]` / ` - MLG` (Web Form Produksi `webapp_gas_prod/` tidak diubah).
+  4. **Temuan `DMLG` di ERPNext:** Company `SPBU Malang (DEMO)` (`DMLG`) saat ini baru memiliki 5 gudang default (`All Warehouses`, `Finished Goods`, `Goods In Transit`, `Stores`, `Work In Progress`) — belum memiliki `Tangki ... - DMLG` maupun `Gudang Non-BBM - DMLG`.
+  5. **Catatan Preferensi SOP:** Untuk revisi SOP berikutnya (tidak dikerjakan sekarang), tulisan `ERPNext` diganti cukup menjadi **`ERP`**.
+- **File yang Diubah:** `webapp_gas/Demo_Config.gs`, `webapp_gas/Code.gs`, `LOG_DISKUSI.md`.
+- **Langkah Selanjutnya:**
+  - Muat ulang Web Form Demo (`Ctrl+F5`, `@17`), lakukan 1× uji submit baru di Kenjeran (`DEMO`) untuk memastikan status **`DRAFT_ERPNEXT`**, serta cek ulang Tab 6 Malang (`DMLG`).
+  - *(Opsional)* Buat 5 tangki + `Gudang Non-BBM - DMLG` di ERPNext jika masih ingin simulasi submit penuh di `DMLG`.
+  - Isi `Template_Harga_Awal_2027.csv` → `import_item_prices_2027.py --apply`.
+
+---
+
 ## 2026-12-30 10:40 WIB — Update Script Properties Demo (User Dyah Putri Nariswari)
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan:** API Key & Secret baru di-generate khusus pada user ERPNext **Dyah Putri Nariswari** (`putri.nariswari@gmail.com`) tanpa menyentuh/regenerate `Sistem SPBUArjuna` maupun `Administrator`, lalu disimpan ke *Script Properties* Google Apps Script Demo (`ERPNEXT_URL`, `ERPNEXT_API_KEY`, `ERPNEXT_API_SECRET`) dan diverifikasi tetap tersimpan setelah reload *(nilai kredensial tidak dicatat di repo)*.

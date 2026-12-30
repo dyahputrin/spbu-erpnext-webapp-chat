@@ -1021,10 +1021,13 @@ function parseRupiahNumber(raw) {
 function matchesCompanyAbbr(text, targetAbbr) {
   if (!targetAbbr || targetAbbr === 'ALL') return true;
   const s = String(text || '');
-  if (s.indexOf('[SPBU: ' + targetAbbr + ']') >= 0) return true;
-  const escaped = targetAbbr.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const re = new RegExp(' - ' + escaped + '(?:\\b|\\s|$|\\)|\\]|,)');
-  return re.test(s);
+  const abbrs = targetAbbr === 'DMLG' ? ['DMLG', 'MLG'] : [targetAbbr];
+  return abbrs.some(function (ab) {
+    if (s.indexOf('[SPBU: ' + ab + ']') >= 0) return true;
+    const escaped = ab.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(' - ' + escaped + '(?:\\b|\\s|$|\\)|\\]|,)');
+    return re.test(s);
+  });
 }
 
 function getEntryReport(data) {
