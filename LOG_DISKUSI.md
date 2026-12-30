@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-30 10:40 WIB — Update Script Properties Demo (User Dyah Putri Nariswari)
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan:** API Key & Secret baru di-generate khusus pada user ERPNext **Dyah Putri Nariswari** (`putri.nariswari@gmail.com`) tanpa menyentuh/regenerate `Sistem SPBUArjuna` maupun `Administrator`, lalu disimpan ke *Script Properties* Google Apps Script Demo (`ERPNEXT_URL`, `ERPNEXT_API_KEY`, `ERPNEXT_API_SECRET`) dan diverifikasi tetap tersimpan setelah reload *(nilai kredensial tidak dicatat di repo)*.
+- **Langkah Selanjutnya:** User melakukan 1× uji submit transaksi di Web Form Demo `@16` untuk memastikan status berubah dari `HTTP 401` menjadi `DRAFT_ERPNEXT` & cek ulang Tab 6; lanjut isi `Template_Harga_Awal_2027.csv` → `import_item_prices_2027.py --apply`.
+
+---
+
 ## 2026-12-30 10:34 WIB — Perbaikan Rekap Tab 6 (PPh 22, Filter Jenis, `matchesCompanyAbbr`), Redeploy Demo `@16` & Produksi `@7`, & SOP Lengkap PDF Tanpa Nama PT
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Perubahan:**
