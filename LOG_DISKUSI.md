@@ -4,6 +4,30 @@
 
 ---
 
+## 2026-12-30 10:34 WIB — Perbaikan Rekap Tab 6 (PPh 22, Filter Jenis, `matchesCompanyAbbr`), Redeploy Demo `@16` & Produksi `@7`, & SOP Lengkap PDF Tanpa Nama PT
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Perubahan:**
+  1. **Perbaikan Bug Rekap Laporan Tab 6 (`getEntryReport()` di `webapp_gas/Code.gs` & `webapp_gas_prod/Code.gs`):**
+     - **PPh 22 Penebusan:** ditambah helper `parseRupiahNumber()` dan dukungan parsing untuk **format lama** (`PPh 22: Rp ...`) maupun format baru (`[PPH22: ...]`).
+     - **Filter SPBU (`matchesCompanyAbbr()`):** diperbaiki dari hanya mencocokkan ujung string (`slice(-n)`) menjadi regex batas kata agar baris lama dengan catatan tambahan tidak terbuang; cakupan pengecekan `Mutasi Kas/Bank` dan `Biaya & Kas` diperluas ke kolom `r[4]` (`keAkun`/`sumberDana`).
+     - **Filter Jenis Transaksi (`txType`):** diaktifkan agar dropdown filter (`receipt`/`shift`/`non_bbm`/`transfer`/`expense`) benar-benar memfilter ringkasan & tabel.
+     - **Status `ERROR: HTTP 401 AuthenticationError` (Demo):** berasal dari kredensial API Key/Secret ERPNext di *Script Properties* Apps Script Demo yang masih perlu diperbarui user (**Dyah Putri Nariswari**; jangan regenerate `Sistem SPBUArjuna`).
+     - **Catatan kolom `Petugas: -`:** wajar untuk baris log `Pembelian` lama sebelum `@14` karena belum menyimpan tag `[OP: ...]`.
+  2. **Kedua Web Form Live Di-redeploy via `clasp.cmd` (URL tetap sama):**
+     - **Demo `@16`:** `AKfycbzrsz30yAZvy8s1r5LNVTaKX2YZcAW_i1C8efJbcCy0k7BwpjSRsRgYkb5-CPkO2yVC`
+     - **Produksi `@7`:** `AKfycbzrJaQuQlhaUtM6yYKIebXlNwWp7fPvuz-h_ZIDJ9zi5YHCdn_4UGEa0wzPM2U43pAz`
+  3. **SOP Lengkap Bendahara & Supervisor (PDF v3.1, 6 halaman A4, 316 KB):**
+     - `SOP_Gabungan_Bendahara_dan_Supervisor_SPBU.pdf` dibuat ulang dengan panduan lengkap **pengisian Tab per Tab (Tab 1 s/d Tab 8)** untuk operasional harian, ditambah aturan Hari Buku `08:00–08:00` & pola 3 shift, koreksi `Draft`/`Cancel & Amend`/`Journal Entry` balik, opname hari libur & roll-back, checklist harian, dan troubleshooting.
+  4. **Penghapusan Nama-Nama PT di Semua SOP & Dokumen Terkait:**
+     - Dihapus seluruh pencantuman `CV. EKA PATRA`, `PT. ARJUNA TRI PATRA`, dan `PT. DUA PUTRI AIRLANGGA` dari `SOP_Gabungan_Bendahara_dan_Supervisor_SPBU.pdf`, `SOP_Gabungan_Bendahara_dan_Supervisor_SPBU.rtf`, `SOP_Panduan_Bendahara_SPBU.rtf`, `Formulir_CutOff_Fisik_31_Des_2026.rtf`, dan `Checklist_GoLive_SPBU_1_Jan_2027.rtf` (diganti label lokasi `KJR / SPBU Kenjeran`, `RKH / SPBU Rangkah`, `MLG / SPBU Malang`). Terverifikasi `0` sisa nama PT.
+- **File yang Diubah:** `webapp_gas/Code.gs`, `webapp_gas_prod/Code.gs`, `SOP_Gabungan_Bendahara_dan_Supervisor_SPBU.pdf`, `SOP_Gabungan_Bendahara_dan_Supervisor_SPBU.rtf`, `SOP_Panduan_Bendahara_SPBU.rtf`, `Formulir_CutOff_Fisik_31_Des_2026.rtf`, `Checklist_GoLive_SPBU_1_Jan_2027.rtf`, `LOG_DISKUSI.md`.
+- **Langkah Selanjutnya:**
+  1. Perbarui API Key/Secret ERPNext Demo (user **Dyah Putri Nariswari**) di *Script Properties* Apps Script Demo lalu tes submit hingga `DRAFT_ERPNEXT` & cek ulang Tab 6 (`Ctrl+F5`).
+  2. Isi `master_data/pt_asli/Template_Harga_Awal_2027.csv` → jalankan `import_item_prices_2027.py --apply`.
+  3. Aktifkan auto-backup di dashboard Frappe Cloud + unduh cadangan manual (`/desk/build/backups`) 31 Des 2026 → foto ATG & totalisator 1 Jan 2027 08:00 WIB → opname/roll-back Non-BBM & Kas 2 Jan 2027.
+
+---
+
 ## 2026-12-30 08:24 WIB — Standarisasi Permanen Pola 3 Shift (Shift 3 22:00–08:00 H+1) di SOP PDF & Formulir Cut-Off RTF
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan:** Ditetapkan permanen di `SOP_Gabungan_Bendahara_dan_Supervisor_SPBU.pdf` & `Formulir_CutOff_Fisik_31_Des_2026.rtf`: Shift 1 (`08:00–14:00`), Shift 2 (`14:00–22:00`), dan Shift 3 (`22:00 T – 08:00 T+1`) seluruhnya masuk Tanggal Hari Buku `T`. Malam Tahun Baru (`01 Jan 00:00–08:00`) tetap masuk `31/12/2026` (MYOB); Go-Live ERPNext dimulai dari Shift 1 `01 Jan 2027 08:00 WIB`. Tidak ada perubahan struktur ERPNext yang diperlukan.

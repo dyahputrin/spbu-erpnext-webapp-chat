@@ -1003,12 +1003,28 @@ function normReportDate(val) {
   return s;
 }
 
+function parseRupiahNumber(raw) {
+  const s = String(raw || '').replace(/[^\d.,]/g, '').trim();
+  if (!s) return 0;
+  if (s.indexOf('.') >= 0 && s.indexOf(',') >= 0) {
+    return Number(s.replace(/\./g, '').replace(',', '.')) || 0;
+  }
+  if (/^\d{1,3}(\.\d{3})+$/.test(s)) {
+    return Number(s.replace(/\./g, '')) || 0;
+  }
+  if (/^\d{1,3}(,\d{3})+$/.test(s)) {
+    return Number(s.replace(/,/g, '')) || 0;
+  }
+  return Number(s.replace(',', '.')) || 0;
+}
+
 function matchesCompanyAbbr(text, targetAbbr) {
   if (!targetAbbr || targetAbbr === 'ALL') return true;
   const s = String(text || '');
   if (s.indexOf('[SPBU: ' + targetAbbr + ']') >= 0) return true;
-  if (s.slice(-(' - ' + targetAbbr).length) === (' - ' + targetAbbr)) return true;
-  return false;
+  const escaped = targetAbbr.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(' - ' + escaped + '(?:\\b|\\s|$|\\)|\\]|,)');
+  return re.test(s);
 }
 
 function getEntryReport(data) {
@@ -1019,20 +1035,22 @@ function getEntryReport(data) {
   const targetAbbr = lockedAbbr || (data.companyAbbr || 'ALL');
   const startDate = normReportDate(data.startDate || '2000-01-01');
   const endDate = normReportDate(data.endDate || '2099-12-31');
+  const txType = String(data.txType || 'all').toLowerCase();
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const rowsOut = [];
   const summary = { shiftRp: 0, shiftLiter: 0, nonBbmRp: 0, receiptRp: 0, pphRp: 0, transferRp: 0, expenseRp: 0 };
 
   function inRange(d) { return d && d >= startDate && d <= endDate; }
+  function wantType(t) { return !txType || txType === 'all' || txType === t; }
 
   const shRec = ss.getSheetByName(SHEET_NAMES.RECEIPT);
-  if (shRec && shRec.getLastRow() > 1) {
+  if (wantType('receipt') && shRec && shRec.getLastRow() > 1) {
     shRec.getRange(2, 1, shRec.getLastRow() - 1, 16).getValues().forEach(function (r) {
       const tgl = normReportDate(r[1]);
       const note = String(r[15] || '');
       if (!inRange(tgl) || !matchesCompanyAbbr(r[4] + ' ' + note, targetAbbr)) return;
-      const pphMatch = note.match(/\[PPH22:\s*([0-9.,]+)\]/i);
-      const pphVal = pphMatch ? round2(Number(String(pphMatch[1]).replace(/,/g, '')) || 0) : 0;
+      const pphMatch = note.match(/\[PPH22:\s*([0-9.,]+)\]/i) || note.match(/PPh\s*22\s*:\s*Rp\s*([0-9.,]+)/i);
+      const pphVal = pphMatch ? round2(parseRupiahNumber(pphMatch[1])) : 0;
       const opMatch = note.match(/\[OP:\s*([^\]]+)\]/i);
       const opName = opMatch ? opMatch[1].trim() : '-';
       summary.receiptRp = round2(summary.receiptRp + round2(r[9]));
@@ -1041,7 +1059,7 @@ function getEntryReport(data) {
     });
   }
   const shShift = ss.getSheetByName(SHEET_NAMES.SHIFT);
-  if (shShift && shShift.getLastRow() > 1) {
+  if (wantType('shift') && shShift && shShift.getLastRow() > 1) {
     shShift.getRange(2, 1, shShift.getLastRow() - 1, 19).getValues().forEach(function (r) {
       const tgl = normReportDate(r[1]);
       if (!inRange(tgl) || !matchesCompanyAbbr(r[6] + ' ' + r[18], targetAbbr)) return;
@@ -1052,7 +1070,7 @@ function getEntryReport(data) {
     });
   }
   const shNbbm = ss.getSheetByName(SHEET_NAMES.NON_BBM);
-  if (shNbbm && shNbbm.getLastRow() > 1) {
+  if (wantType('non_bbm') && shNbbm && shNbbm.getLastRow() > 1) {
     shNbbm.getRange(2, 1, shNbbm.getLastRow() - 1, 14).getValues().forEach(function (r) {
       const tgl = normReportDate(r[1]);
       if (!inRange(tgl) || !matchesCompanyAbbr(r[5] + ' ' + r[13], targetAbbr)) return;
@@ -1062,19 +1080,19 @@ function getEntryReport(data) {
     });
   }
   const shTrf = ss.getSheetByName(SHEET_NAMES.TRANSFER);
-  if (shTrf && shTrf.getLastRow() > 1) {
+  if (wantType('transfer') && shTrf && shTrf.getLastRow() > 1) {
     shTrf.getRange(2, 1, shTrf.getLastRow() - 1, 10).getValues().forEach(function (r) {
       const tgl = normReportDate(r[1]);
-      if (!inRange(tgl) || !matchesCompanyAbbr(r[3] + ' ' + r[6], targetAbbr)) return;
+      if (!inRange(tgl) || !matchesCompanyAbbr(r[3] + ' ' + r[4] + ' ' + r[6], targetAbbr)) return;
       summary.transferRp = round2(summary.transferRp + round2(r[5]));
       rowsOut.push({ tanggal: tgl, jenis: 'Mutasi Kas/Bank', operator: String(r[2] || '-'), spbu: targetAbbr, detail: r[3] + ' -> ' + r[4], nominal: round2(r[5]), status: String(r[8] || ''), doc: String(r[9] || ''), catatan: String(r[6] || '') });
     });
   }
   const shExp = ss.getSheetByName(SHEET_NAMES.EXPENSE);
-  if (shExp && shExp.getLastRow() > 1) {
+  if (wantType('expense') && shExp && shExp.getLastRow() > 1) {
     shExp.getRange(2, 1, shExp.getLastRow() - 1, 10).getValues().forEach(function (r) {
       const tgl = normReportDate(r[1]);
-      if (!inRange(tgl) || !matchesCompanyAbbr(r[3] + ' ' + r[6], targetAbbr)) return;
+      if (!inRange(tgl) || !matchesCompanyAbbr(r[3] + ' ' + r[4] + ' ' + r[6], targetAbbr)) return;
       summary.expenseRp = round2(summary.expenseRp + round2(r[5]));
       rowsOut.push({ tanggal: tgl, jenis: 'Biaya & Kas', operator: String(r[2] || '-'), spbu: targetAbbr, detail: r[3] + ' (' + r[4] + ')', nominal: round2(r[5]), status: String(r[8] || ''), doc: String(r[9] || ''), catatan: String(r[6] || '') });
     });
