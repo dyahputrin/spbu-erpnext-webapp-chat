@@ -15,7 +15,8 @@
      - **Urutan input wajib berurutan** saat akses dibuka (`01/01` → posting Supervisor → `02/01` → posting → normal).
      - Pengingat koreksi salah input (lapor Supervisor untuk hapus Draft via Tab 8) & kolom tanda tangan.
   3. **Template Harga Excel Rapi:** Dibuat **`master_data/pt_asli/Template_Harga_Awal_2027.xlsx`** (25 item dikelompokkan BBM / Pelumas / LPG, warna per SPBU `KJR`/`RKH`/`MLG`, format `#,##0`, sel non-aktif abu-abu `-`, siap cetak A4 Landscape). **Koreksi aturan harga:** **BBM SAMA di semua SPBU** (cukup isi 1x di kolom kuning, kolom biru muda `RKH`/`MLG` otomatis ikut via rumus); **hanya Pelumas & LPG** yang harga `MLG` bisa berbeda dari `KJR`/`RKH`. Strategi tanggal 1: isi harga terakhir `31 Des` dulu, revisi hanya item yang berubah pada `1 Jan` sebelum input transaksi pertama dibuka.
-- **File yang Dibuat/Diubah:** `Panduan_Transisi_GoLive_Bendahara_SPBU.pdf`, `master_data/pt_asli/Template_Harga_Awal_2027.xlsx`, `LOG_DISKUSI.md`.
+  4. **Template Cut-Off Excel Multi-Sheet:** Dibuat **`master_data/pt_asli/Template_Cutoff_Fisik_31_Des_2026.xlsx`** (4 tab: `Ringkasan` otomatis, `Kenjeran (KJR)`, `Rangkah (RKH)`, `Malang (MLG)`). Tiap SPBU memuat bagian **A. Tangki BBM & Transit** (`01/01/2027 08:00 WIB`), **B. Non-BBM (rumus Roll-Back otomatis `2 Jan + Keluar - Masuk`)**, **C. Kas & Bank**, dan **D. Piutang** lengkap dengan subtotal & total gabungan.
+- **File yang Dibuat/Diubah:** `Panduan_Transisi_GoLive_Bendahara_SPBU.pdf`, `master_data/pt_asli/Template_Harga_Awal_2027.xlsx`, `master_data/pt_asli/Template_Cutoff_Fisik_31_Des_2026.xlsx`, `LOG_DISKUSI.md`.
 - **Langkah Selanjutnya:**
   1. Isi `master_data/pt_asli/Template_Harga_Awal_2027.csv` → `import_item_prices_2027.py --apply`.
   2. Backup Frappe Cloud + unduh cadangan manual `/desk/build/backups` hari ini (`31 Des 2026`).
