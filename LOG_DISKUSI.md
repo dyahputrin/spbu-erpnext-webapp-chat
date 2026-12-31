@@ -14,7 +14,7 @@
      - Tabel checklist **pemisahan 3 map/folder arsip** (`31-12-2026`, `01-01-2027`, `02-01-2027`).
      - **Urutan input wajib berurutan** saat akses dibuka (`01/01` → posting Supervisor → `02/01` → posting → normal).
      - Pengingat koreksi salah input (lapor Supervisor untuk hapus Draft via Tab 8) & kolom tanda tangan.
-  3. **Template Harga Excel Rapi:** Dibuat **`master_data/pt_asli/Template_Harga_Awal_2027.xlsx`** (25 item dikelompokkan BBM / Pelumas / LPG, kolom warna per SPBU `KJR`/`RKH`/`MLG`, sel aktif kuning muda format `#,##0`, sel non-aktif abu-abu `-`, siap cetak A4 Landscape).
+  3. **Template Harga Excel Rapi:** Dibuat **`master_data/pt_asli/Template_Harga_Awal_2027.xlsx`** (25 item dikelompokkan BBM / Pelumas / LPG, warna per SPBU `KJR`/`RKH`/`MLG`, format `#,##0`, sel non-aktif abu-abu `-`, siap cetak A4 Landscape). **Koreksi aturan harga:** **BBM SAMA di semua SPBU** (cukup isi 1x di kolom kuning, kolom biru muda `RKH`/`MLG` otomatis ikut via rumus); **hanya Pelumas & LPG** yang harga `MLG` bisa berbeda dari `KJR`/`RKH`. Strategi tanggal 1: isi harga terakhir `31 Des` dulu, revisi hanya item yang berubah pada `1 Jan` sebelum input transaksi pertama dibuka.
 - **File yang Dibuat/Diubah:** `Panduan_Transisi_GoLive_Bendahara_SPBU.pdf`, `master_data/pt_asli/Template_Harga_Awal_2027.xlsx`, `LOG_DISKUSI.md`.
 - **Langkah Selanjutnya:**
   1. Isi `master_data/pt_asli/Template_Harga_Awal_2027.csv` → `import_item_prices_2027.py --apply`.
