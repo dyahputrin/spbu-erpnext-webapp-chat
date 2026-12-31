@@ -61,15 +61,15 @@ function getLatestBackupInfo_(cfg) {
   };
 }
 
-function buildDownloadUrl_(baseUrl, dbPath) {
-  if (/^https?:\/\//i.test(dbPath)) return dbPath;
-  // Normalisasi path absolut Frappe (mis. ./site/private/backups/xxx.sql.gz -> /private/backups/xxx.sql.gz)
-  const idx = dbPath.indexOf('/private/backups/');
-  if (idx !== -1) {
-    return baseUrl + dbPath.slice(idx);
-  }
+function buildDownloadUrls_(baseUrl, dbPath) {
+  if (/^https?:\/\//i.test(dbPath)) return [dbPath];
   const fileName = dbPath.split('/').pop();
-  return baseUrl + '/private/backups/' + encodeURIComponent(fileName);
+  const enc = encodeURIComponent(fileName);
+  return [
+    baseUrl + '/backups/' + enc,
+    baseUrl + '/api/method/frappe.desk.page.backups.backups.download_backup?filename=' + enc,
+    baseUrl + '/private/backups/' + enc
+  ];
 }
 
 function getOrCreateFolder_(folderId) {
@@ -105,11 +105,11 @@ function testBackupConnection() {
   const cfg = getConfig_();
   const info = getLatestBackupInfo_(cfg);
   const fileName = info.databasePath.split('/').pop();
-  const downloadUrl = buildDownloadUrl_(cfg.baseUrl, info.databasePath);
+  const urls = buildDownloadUrls_(cfg.baseUrl, info.databasePath);
   Logger.log('OK! Backup database terbaru: ' + fileName);
-  Logger.log('Download URL: ' + downloadUrl);
+  Logger.log('Download URL (utama): ' + urls[0]);
   Logger.log('Raw response: ' + JSON.stringify(info.raw));
-  return { fileName: fileName, downloadUrl: downloadUrl };
+  return { fileName: fileName, downloadUrl: urls[0] };
 }
 
 /**
@@ -132,18 +132,30 @@ function runDailyBackupToDrive() {
       return { status: 'skipped', fileName: fileName, size: f.getSize() };
     }
 
-    // Unduh file .sql.gz dari ERPNext
-    const downloadUrl = buildDownloadUrl_(cfg.baseUrl, info.databasePath);
-    const res = UrlFetchApp.fetch(downloadUrl, {
-      method: 'get',
-      headers: { Authorization: cfg.authHeader },
-      followRedirects: true,
-      muteHttpExceptions: true
-    });
-    const code = res.getResponseCode();
-    if (code !== 200) {
-      throw new Error('Gagal unduh file backup (HTTP ' + code + '): ' + downloadUrl);
+    // Unduh file .sql.gz dari ERPNext (coba /backups/, fallback download_backup & /private/backups/)
+    const candidateUrls = buildDownloadUrls_(cfg.baseUrl, info.databasePath);
+    let res = null;
+    let usedUrl = '';
+    let lastCode = 0;
+    for (let i = 0; i < candidateUrls.length; i++) {
+      usedUrl = candidateUrls[i];
+      const attempt = UrlFetchApp.fetch(usedUrl, {
+        method: 'get',
+        headers: { Authorization: cfg.authHeader },
+        followRedirects: true,
+        muteHttpExceptions: true
+      });
+      lastCode = attempt.getResponseCode();
+      if (lastCode === 200) {
+        res = attempt;
+        break;
+      }
+      Logger.log('SKIP URL (HTTP ' + lastCode + '): ' + usedUrl);
     }
+    if (!res) {
+      throw new Error('Gagal unduh file backup (HTTP ' + lastCode + '): ' + usedUrl);
+    }
+    Logger.log('Unduh berhasil dari: ' + usedUrl);
 
     const blob = res.getBlob().setName(fileName);
     const size = blob.getBytes().length;
