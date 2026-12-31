@@ -98,8 +98,8 @@
 \pard\intbl\ql\sb35\sa35\f0\fs16\cf1 Admin/Keuangan\cell
 \pard\intbl\ql\sb35\sa35\f0\fs16\cf1 [  ]\cell
 \row
-\pard\ql\sb80\sa30\f0\fs17\cf2\b Aturan Baku Hari Buku (08:00 - 08:00) & Pola 3 Shift:\b0\par
-\pard\ql\sb0\sa50\f0\fs16\cf1 Shift 1 (08:00-14:00), Shift 2 (14:00-22:00), dan Shift 3 (22:00 T s/d 08:00 T+1) semuanya masuk Tanggal Hari Buku T. Khusus malam Tahun Baru: omzet 01 Jan 00:00-08:00 (Shift 3 mulai 31 Des 22:00) tetap masuk 31/12/2026 (MYOB). Go-Live ERPNext dimulai dari Shift 1 tanggal 01/01/2027 pukul 08:00 WIB tepat sesudah foto ATG & totalisator 08:00 WIB.\par
+\pard\ql\sb80\sa30\f0\fs17\cf2\b Aturan Baku Hari Buku & Pola Shift per SPBU:\b0\par
+\pard\ql\sb0\sa50\f0\fs16\cf1 - KJR & RKH (2 Shift, 05:00-23:00): Shift 1 (05:00-14:00) & Shift 2 (14:00-23:00). Tidak lintas tengah malam; selesai 31/12/2026 pukul 23:00 WIB (MYOB). Foto ATG/totalisator penutup diambil 31 Des 23:00 WIB atau 01 Jan 05:00 WIB SEBELUM nozzle pertama jalan. Go-Live ERP dimulai Shift 1 tgl 01/01/2027 pukul 05:00 WIB.\line - MLG (3 Shift / 24 Jam, 08:00-08:00): Shift 1 (08:00-14:00), Shift 2 (14:00-22:00), Shift 3 (22:00 T s/d 08:00 T+1) masuk Hari Buku T. Khusus malam Tahun Baru: omzet 01 Jan 00:00-08:00 tetap masuk 31/12/2026 (MYOB). Go-Live ERP dimulai Shift 1 tgl 01/01/2027 pukul 08:00 WIB sesudah foto ATG & totalisator 08:00 WIB.\par
 \pard\ql\sb60\sa30\f0\fs17\cf2\b Catatan Kritis Akuntansi (Perbedaan Harga MLG):\b0\par
 \pard\ql\sb0\sa60\f0\fs16\cf1 Karena harga beli/jual SPBU Malang (MLG) berbeda dari Kenjeran (KJR) dan Rangkah (RKH), ERPNext menggunakan Price List terpisah per PT (Buying/Selling - KJR, RKH, MLG). Jangan menyalin harga KJR/RKH ke MLG tanpa verifikasi.\par
 \pard\ql\sb60\sa30\f0\fs17\cf2\b Catatan BBM Dalam Perjalanan (Akun 1153):\b0\par
@@ -108,8 +108,8 @@
 \pard\ql\sb0\sa60\f0\fs16\cf1 Google Drive Auto-Backup di Frappe Cloud sebaiknya diaktifkan pada 31 Des 2026 (bukan menunggu sesudah Go-Live) agar ada titik pulih bersih sebelum transaksi hari pertama masuk. Dokumen ini sengaja tidak memuat PIN operator, API Key, maupun token produksi.\par
 \page
 \pard\ql\sb60\sa40\brdrb\brdrs\brdrw10\brdrcf2\f0\fs23\cf2\b SPBU KENJERAN (KJR)\b0\par
-\pard\ql\sb0\sa80\f0\fs16\cf6 Total Kapasitas: 105 KL (5 Tangki BBM)  |  Tangki 1 = Pertamax Turbo (hanya ada di KJR)  |  Non-PKP\par
-\pard\ql\sb0\sa20\f0\fs16\cf1\b Tanggal/Jam Cut-Off Posisi: 01 / 01 / 2027 Pukul 08:00 WIB (Penutup 31 Des 2026)\b0\par
+\pard\ql\sb0\sa80\f0\fs16\cf6 Total Kapasitas: 105 KL (5 Tangki BBM)  |  Tangki 1 = Pertamax Turbo (hanya ada di KJR)  |  Non-PKP  |  2 Shift (05:00-23:00)\par
+\pard\ql\sb0\sa20\f0\fs16\cf1\b Tanggal/Jam Cut-Off Posisi: 31 / 12 / 2026 Pukul 23:00 WIB atau 01 / 01 / 2027 Pukul 05:00 WIB (Sebelum Buka)\b0\par
 \pard\ql\sb0\sa60\f0\fs16\cf7\b Tanggal/Jam Hitung Fisik Aktual (jika hari libur -> 2 Jan): ___ / ___ / 2027   Pukul: _____ : _____ WIB\b0\par
 \pard\ql\sb40\sa40\f0\fs17\cf2\b A. Stok Fisik Tangki Pendam BBM (Hasil Stik / ATG) & BBM Dalam Perjalanan\b0\par
 \trowd\trgaph70\trleft0
@@ -211,7 +211,7 @@
 \pard\intbl\ql\sb35\sa35\f0\fs16\cf1 No. DO/LO (isi 0 jika nihil)\cell
 \row
 \pard\ql\sb90\sa40\f0\fs17\cf2\b B. Stok Fisik Non-BBM (Oli & Tabung LPG Isi \u8212? Gudang + Display) & Roll-Back Hari Libur\b0\par
-\pard\ql\sb0\sa35\f0\fs14\cf6 Rumus jika dihitung 2 Jan: Posisi 1 Jan 08:00 = Fisik Aktual 2 Jan + Terjual/Keluar (1 Jan 08:00 - jam hitung 2 Jan) - Masuk/Beli.\par
+\pard\ql\sb0\sa35\f0\fs14\cf6 Rumus jika dihitung 2 Jan: Posisi 31 Des 23:00 / 1 Jan 05:00 = Fisik Aktual 2 Jan + Terjual/Keluar (1 Jan 05:00 - jam hitung 2 Jan) - Masuk/Beli.\par
 \trowd\trgaph70\trleft0
 \clcbpat3\clbrdrt\brdrs\brdrw8\brdrcf5\clbrdrl\brdrs\brdrw8\brdrcf5\clbrdrb\brdrs\brdrw8\brdrcf5\clbrdrr\brdrs\brdrw8\brdrcf5\cellx3166
 \clcbpat3\clbrdrt\brdrs\brdrw8\brdrcf5\clbrdrl\brdrs\brdrw8\brdrcf5\clbrdrb\brdrs\brdrw8\brdrcf5\clbrdrr\brdrs\brdrw8\brdrcf5\cellx4116
@@ -631,8 +631,8 @@
 \row
 \page
 \pard\ql\sb60\sa40\brdrb\brdrs\brdrw10\brdrcf2\f0\fs23\cf2\b SPBU RANGKAH (RKH)\b0\par
-\pard\ql\sb0\sa80\f0\fs16\cf6 Total Kapasitas: 105 KL (4 Tangki BBM)  |  Tangki 1 = Pertamax 2 (tanpa Pertamax Turbo)  |  Non-PKP\par
-\pard\ql\sb0\sa20\f0\fs16\cf1\b Tanggal/Jam Cut-Off Posisi: 01 / 01 / 2027 Pukul 08:00 WIB (Penutup 31 Des 2026)\b0\par
+\pard\ql\sb0\sa80\f0\fs16\cf6 Total Kapasitas: 105 KL (4 Tangki BBM)  |  Tangki 1 = Pertamax 2 (tanpa Pertamax Turbo)  |  Non-PKP  |  2 Shift (05:00-23:00)\par
+\pard\ql\sb0\sa20\f0\fs16\cf1\b Tanggal/Jam Cut-Off Posisi: 31 / 12 / 2026 Pukul 23:00 WIB atau 01 / 01 / 2027 Pukul 05:00 WIB (Sebelum Buka)\b0\par
 \pard\ql\sb0\sa60\f0\fs16\cf7\b Tanggal/Jam Hitung Fisik Aktual (jika hari libur -> 2 Jan): ___ / ___ / 2027   Pukul: _____ : _____ WIB\b0\par
 \pard\ql\sb40\sa40\f0\fs17\cf2\b A. Stok Fisik Tangki Pendam BBM (Hasil Stik / ATG) & BBM Dalam Perjalanan\b0\par
 \trowd\trgaph70\trleft0
@@ -720,7 +720,7 @@
 \pard\intbl\ql\sb35\sa35\f0\fs16\cf1 No. DO/LO (isi 0 jika nihil)\cell
 \row
 \pard\ql\sb90\sa40\f0\fs17\cf2\b B. Stok Fisik Non-BBM (Oli & Tabung LPG Isi \u8212? Gudang + Display) & Roll-Back Hari Libur\b0\par
-\pard\ql\sb0\sa35\f0\fs14\cf6 Rumus jika dihitung 2 Jan: Posisi 1 Jan 08:00 = Fisik Aktual 2 Jan + Terjual/Keluar (1 Jan 08:00 - jam hitung 2 Jan) - Masuk/Beli.\par
+\pard\ql\sb0\sa35\f0\fs14\cf6 Rumus jika dihitung 2 Jan: Posisi 31 Des 23:00 / 1 Jan 05:00 = Fisik Aktual 2 Jan + Terjual/Keluar (1 Jan 05:00 - jam hitung 2 Jan) - Masuk/Beli.\par
 \trowd\trgaph70\trleft0
 \clcbpat3\clbrdrt\brdrs\brdrw8\brdrcf5\clbrdrl\brdrs\brdrw8\brdrcf5\clbrdrb\brdrs\brdrw8\brdrcf5\clbrdrr\brdrs\brdrw8\brdrcf5\cellx3166
 \clcbpat3\clbrdrt\brdrs\brdrw8\brdrcf5\clbrdrl\brdrs\brdrw8\brdrcf5\clbrdrb\brdrs\brdrw8\brdrcf5\clbrdrr\brdrs\brdrw8\brdrcf5\cellx4116
@@ -1166,7 +1166,7 @@
 \row
 \page
 \pard\ql\sb60\sa40\brdrb\brdrs\brdrw10\brdrcf2\f0\fs23\cf2\b SPBU MALANG (MLG)\b0\par
-\pard\ql\sb0\sa80\f0\fs16\cf6 Total Kapasitas: 114 KL (5 Tangki BBM)  |  Tangki 1 = Pertamax 2 (tanpa Pertamax Turbo)  |  Harga terpisah dari KJR/RKH\par
+\pard\ql\sb0\sa80\f0\fs16\cf6 Total Kapasitas: 114 KL (5 Tangki BBM)  |  Tangki 1 = Pertamax 2 (tanpa Pertamax Turbo)  |  Harga terpisah  |  3 Shift / 24 Jam (08:00-08:00)\par
 \pard\ql\sb0\sa20\f0\fs16\cf1\b Tanggal/Jam Cut-Off Posisi: 01 / 01 / 2027 Pukul 08:00 WIB (Penutup 31 Des 2026)\b0\par
 \pard\ql\sb0\sa60\f0\fs16\cf7\b Tanggal/Jam Hitung Fisik Aktual (jika hari libur -> 2 Jan): ___ / ___ / 2027   Pukul: _____ : _____ WIB\b0\par
 \pard\ql\sb40\sa40\f0\fs17\cf2\b A. Stok Fisik Tangki Pendam BBM (Hasil Stik / ATG) & BBM Dalam Perjalanan\b0\par

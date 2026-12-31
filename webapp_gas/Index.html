@@ -301,8 +301,11 @@
           <input type="password" id="globalPin" inputmode="numeric" placeholder="Masukkan PIN" />
         </div>
       </div>
-      <div style="background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:8px;padding:7px 12px;margin:0 0 14px;font-size:0.82rem;line-height:1.35;">
-        <strong>Aturan Hari Buku SPBU (08:00 &rarr; 08:00):</strong> Penjualan shift/ATG/totalisator <code>T 08:00</code> s/d <code>T+1 08:00</code> diinput dengan tanggal <strong>Hari Buku T</strong>. Khusus <strong>Tebus DO &amp; Mutasi Bank</strong> ikuti <strong>tanggal kalender bukti bank/DO</strong>.
+      <div style="background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:8px;padding:7px 12px;margin:0 0 14px;font-size:0.82rem;line-height:1.4;">
+        <strong>Aturan Hari Buku &amp; Shift SPBU:</strong><br/>
+        &bull; <strong>KJR &amp; RKH (2 Shift, 05:00&ndash;23:00):</strong> Shift 1 (<code>05:00&ndash;14:00</code>) &amp; Shift 2 (<code>14:00&ndash;23:00</code>) &rarr; selesai di hari yang sama, masuk <strong>Tanggal T</strong>.<br/>
+        &bull; <strong>MLG (3 Shift / 24 Jam, 08:00&ndash;08:00):</strong> Shift 1 (<code>08:00&ndash;14:00</code>), Shift 2 (<code>14:00&ndash;22:00</code>), Shift 3 (<code>22:00&ndash;08:00 T+1</code>) &rarr; masuk <strong>Hari Buku T</strong>.<br/>
+        Khusus <strong>Tebus DO &amp; Mutasi Bank</strong> ikuti <strong>tanggal kalender bukti bank/DO</strong>.
       </div>
       <form id="formShift" class="panel" onsubmit="handleShiftSubmit(event)">
         <div class="row">

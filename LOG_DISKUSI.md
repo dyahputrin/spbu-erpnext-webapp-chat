@@ -4,6 +4,24 @@
 
 ---
 
+## 2026-12-31 16:12 WIB — Koreksi Jam Kerja & Pola Shift per SPBU (`KJR`/`RKH` 2 Shift `05:00–23:00` vs `MLG` 3 Shift `08:00–08:00`)
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Koreksi Penting:**
+  - **SPBU Kenjeran (`KJR`) & Rangkah (`RKH`) — 2 Shift (tutup `23:00–05:00`):** Shift 1 `05:00–14:00`, Shift 2 `14:00–23:00`. Tidak lintas tengah malam — **cut-off 31 Des 2026** wajib **`31 Des 23:00 WIB`** atau **`01 Jan 05:00 WIB` sebelum buka** (**JANGAN tunggu `08:00 WIB`** agar omzet `05:00–08:00` tidak masuk ke 2026).
+  - **SPBU Malang (`MLG`) — 3 Shift / 24 Jam:** Shift 1 `08:00–14:00`, Shift 2 `14:00–22:00`, Shift 3 `22:00–08:00 T+1`. Cut-off tetap **`01 Jan 2027 08:00 WIB`**.
+- **Perubahan yang Dilakukan:**
+  1. Banner aturan Hari Buku pada `webapp_gas/Index.html` & `webapp_gas_prod/Index.html` diperbarui agar membedakan `KJR`/`RKH` (`2 Shift 05:00–23:00`) vs `MLG` (`3 Shift 08:00–08:00`). *(Struktur ERPNext, COA, Price List, dan `Code.gs` tidak berubah.)*
+  2. `Formulir_CutOff_Fisik_31_Des_2026.rtf` dikoreksi pada aturan umum & jam cut-off/roll-back `KJR` & `RKH` (`MLG` tetap `01 Jan 08:00 WIB`).
+  3. Redeploy kedua Web Form (URL tetap sama) — **Demo `@21`** & **Produksi `@10`**.
+  4. **Catatan backlog revisi PDF:** `Panduan_Transisi_GoLive_Bendahara_SPBU.pdf` & `SOP_Gabungan_Bendahara_dan_Supervisor_SPBU.pdf` akan ikut diperbarui pada batch revisi SOP berikutnya (bersama Hapus Draft Tab 8).
+- **File yang Diubah:** `webapp_gas/Index.html`, `webapp_gas_prod/Index.html`, `Formulir_CutOff_Fisik_31_Des_2026.rtf`, `LOG_DISKUSI.md`.
+- **Langkah Sisa:**
+  1. Uji cepat `Ctrl+F5` tangki **`RNG`** di Web Form Demo.
+  2. **Cut-off fisik:** `KJR` & `RKH` **malam ini `31 Des 23:00 WIB` atau `01 Jan 05:00 WIB` (sebelum buka)**; `MLG` **`01 Jan 08:00 WIB`**. (+ revisi harga jika ada pengumuman resmi 1 Jan).
+  3. `02 Jan 2027`: opname/roll-back Non-BBM & Kas → buka akses Web Form Produksi ke Bendahara **setelah 2 Jan**.
+
+---
+
 ## 2026-12-31 15:52 WIB — Auto-Backup Harian ERPNext → Google Drive Resmi AKTIF (`~08:30 WIB`)
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Hasil:**
