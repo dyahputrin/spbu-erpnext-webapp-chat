@@ -4,6 +4,23 @@
 
 ---
 
+## 2026-12-31 15:52 WIB — Auto-Backup Harian ERPNext → Google Drive Resmi AKTIF (`~08:30 WIB`)
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Hasil:**
+  1. **Perbaikan URL Unduh Backup Frappe Cloud:** Diubah `Backup_ERPNext_to_GDrive.gs` (`a0a1b4d`) dari `/private/backups/` (HTTP 404) ke **`/backups/<filename>`** (dengan fallback `/api/method/frappe.desk.page.backups.backups.download_backup` & `/private/backups/`), dan disederhanakan auto-create folder di Drive pemilik script (`sistemspbuarjuna@gmail.com`).
+  2. **API Key Khusus Backup:** Menggunakan key terpisah pada user **`Airlangga`** (`email.airlangga@gmail.com`) — user `Sistem SPBUArjuna` (Produksi `@9`) & `Dyah Putri Nariswari` (Demo `@20`) **tidak disentuh**.
+  3. **Verifikasi Sukses Live di `SPBU-ERP-Backup-GDrive`:**
+     - `testBackupConnection`: **`OK!`** membaca `20261231_152411-erpnext-npz-ocz_j_frappe_cloud-database.sql.gz`.
+     - `runDailyBackupToDrive`: **`SUKSES: Tersimpan di Drive`** (`1.498.027` byte, ID `1yHDyD2Y4JRcfd_qsxNngNeZM5svrEHZz`) di folder private `Backups_SPBU_ERPNext` (`sistemspbuarjuna@gmail.com`).
+     - `installDailyTrigger`: **Dikonfirmasi selesai dijalankan User** — jadwal otomatis harian **`~08:30 WIB`** (PC tidak perlu menyala, retensi 90 hari ke Trash).
+- **File yang Diubah:** `LOG_DISKUSI.md`.
+- **Langkah Sisa Menuju Go-Live (`1 Jan 2027`):**
+  1. Cek cepat `Ctrl+F5` tangki **`RNG`** di Web Form Demo `@20` (pastikan tampil 2× Pertamax: `Pertamax 2 (T1)` & `Pertamax (T3)`).
+  2. `01 Jan 2027 08:00 WIB`: foto ATG & totalisator (+ revisi harga jika ada perubahan resmi 1 Jan).
+  3. `02 Jan 2027`: opname/roll-back Non-BBM & Kas → buka akses Web Form Produksi `@9` ke Bendahara **setelah 2 Jan**.
+
+---
+
 ## 2026-12-31 15:29 WIB — Folder Google Drive `Backups_SPBU_ERPNext`, Upload 2 Snapshot Awal & Deploy Project Apps Script Auto-Backup
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Hasil:**
