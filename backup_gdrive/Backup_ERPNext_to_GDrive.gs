@@ -22,7 +22,7 @@ function getConfig_() {
   const baseUrl = (props.getProperty('ERPNEXT_URL') || 'https://sistem-spbu-arjuna.j.frappe.cloud').replace(/\/+$/, '');
   const apiKey = (props.getProperty('ERPNEXT_API_KEY') || '').trim();
   const apiSecret = (props.getProperty('ERPNEXT_API_SECRET') || '').trim();
-  const folderId = (props.getProperty('BACKUP_FOLDER_ID') || '1SoCAJRDJ_mq3E6Qc8d3MIphlyNHGo2YL').trim();
+  const folderId = (props.getProperty('BACKUP_FOLDER_ID') || '').trim();
   const retentionDays = parseInt(props.getProperty('RETENTION_DAYS') || '90', 10);
   const alertEmail = (props.getProperty('ALERT_EMAIL') || '').trim();
 
