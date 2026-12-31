@@ -4,6 +4,25 @@
 
 ---
 
+## 2026-12-31 10:24 WIB — Backup Pre-Harga & Skrip Auto-Backup ERPNext → Google Drive (`backup_gdrive/`)
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Keputusan & Hasil:**
+  1. **Backup *Pre-Harga* Diamankan:** Diunduh snapshot otomatis pagi ini (`20261231_074522-erpnext-npz-ocz_j_frappe_cloud-database.sql.gz`, `1.482.205` byte / `~1,4 MB`) dari `/desk/build/backups` ke folder **di luar repo GitHub**: `D:\Antigravity Projects\Backups_SPBU\2026-12-31_PreHarga\`.
+  2. **Temuan ERPNext / Frappe Cloud:**
+     - Halaman `/desk/build/backups` tidak memiliki tombol *Take Backup* manual (on-demand hanya lewat dashboard Frappe Cloud; `Jumlah cadangan` = `3`, `Enkripsi cadangan` nonaktif).
+     - DocType bawaan **`/desk/google-drive` tidak tersedia (`HTTP 404`)** di site produksi ini (`Pengaturan Google` hanya memiliki Kontak, Kalender, dan Pemilih Google Drive — seluruhnya nonaktif).
+  3. **Solusi Dipilih (Auto-Backup Harian ke Google Drive):** Dibuat skrip Google Apps Script **standalone** (terpisah dari Web Form Produksi `@9`) di folder `backup_gdrive/`:
+     - [Backup_ERPNext_to_GDrive.gs](backup_gdrive/Backup_ERPNext_to_GDrive.gs): menarik backup `.sql.gz` terbaru via API (`fetch_latest_backups`), idempoten (anti duplikat), validasi anti-HTML login, retensi 90 hari ke Trash, email alert opsional saat gagal, dan `installDailyTrigger()` setiap hari `~08:30 WIB`.
+     - [README_SETUP.md](backup_gdrive/README_SETUP.md): panduan pasang ±3 menit (tanpa kredensial di repo).
+- **File yang Dibuat/Diubah:** `backup_gdrive/Backup_ERPNext_to_GDrive.gs`, `backup_gdrive/README_SETUP.md`, `LOG_DISKUSI.md`.
+- **Langkah Selanjutnya:**
+  1. Pasang `backup_gdrive/Backup_ERPNext_to_GDrive.gs` di project Apps Script terpisah (`SPBU-ERP-Backup-GDrive`), uji `testBackupConnection()` → `runDailyBackupToDrive()` → `installDailyTrigger()`.
+  2. Setelah `Template_Harga_Awal_2027.xlsx` selesai diisi: konversi ke CSV → *dry-run* → `import_item_prices_2027.py --apply` → backup *post-harga*.
+  3. Tes `Muat Dokumen Draft` & `Hapus Draft Terpilih` di Tab 8 Demo `@19`.
+  4. Foto ATG & totalisator `01 Jan 2027 08:00 WIB` → opname/roll-back Non-BBM & Kas `02 Jan 2027` → buka akses Produksi Bendahara setelah 2 Jan.
+
+---
+
 ## 2026-12-31 09:35 WIB — Panduan Transisi Go-Live Bendahara (PDF) & Kebijakan Pembukaan Akses Setelah 2 Jan 2027
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Keputusan & Hasil:**
