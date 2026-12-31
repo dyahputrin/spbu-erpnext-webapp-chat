@@ -4,6 +4,23 @@
 
 ---
 
+## 2026-12-31 15:26 WIB — Tes Tab 8 Lulus, Backup *Post-Harga* Selesai & Temuan Backup Onsite Frappe Cloud
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Hasil:**
+  1. **Tes Tab 8 Demo (`Muat Dokumen Draft` & `Hapus Draft Terpilih`):** Dikonfirmasi User **sudah dilakukan dan berjalan baik**.
+  2. **Backup *Post-Harga* Diamankan (Onsite Trigger via Frappe Cloud):**
+     - Di-trigger dari `cloud.frappe.io` (tanpa klik `Update Available` agar aman H-1 Go-Live): **`20261231_152411-erpnext-npz-ocz_j_frappe_cloud-database.sql.gz`** (`Thu, Dec 31, 2026 3:24 PM`, **`1.498.027` byte / `1,43 MB`**, status `Success`; +`15,8 KB` dibanding *pre-harga* `1.482.205` byte).
+     - Disimpan di luar repo GitHub: `D:\Antigravity Projects\Backups_SPBU\2026-12-31_PostHarga\`.
+  3. **Temuan Penting Frappe Cloud Shared Bench (`$10/bln`):**
+     - Frappe Cloud menampilkan catatan bahwa paket *shared bench* **hanya menyimpan backup *onsite*** (S3 offsite backup hanya tersedia di paket lebih tinggi). Karena itu, pemasangan `backup_gdrive/Backup_ERPNext_to_GDrive.gs` ke **Google Drive** menjadi solusi *off-site* gratis (**Rp 0**) yang sangat penting.
+- **File yang Diubah:** `LOG_DISKUSI.md`.
+- **Langkah Selanjutnya:**
+  1. Cek cepat `Ctrl+F5` tangki **`RNG`** di Web Form Demo `@20` (User sedang uji).
+  2. Pasang `backup_gdrive/Backup_ERPNext_to_GDrive.gs` di Apps Script terpisah (`SPBU-ERP-Backup-GDrive`) untuk backup *off-site* harian otomatis ke Google Drive (`~08:30 WIB`).
+  3. Foto ATG & totalisator `01 Jan 2027 08:00 WIB` (+ revisi harga jika ada perubahan resmi 1 Jan) → opname/roll-back Non-BBM & Kas `02 Jan 2027` → buka akses Web Form Produksi `@9` ke Bendahara setelah 2 Jan.
+
+---
+
 ## 2026-12-31 15:17 WIB — Fix Tangki `RNG` Demo (`@20`) & Import Penuh Harga Awal 2027 (`6/6` Price List + `96/96` Item Price)
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Perubahan & Hasil:**
