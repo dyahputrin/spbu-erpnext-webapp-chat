@@ -4,6 +4,25 @@
 
 ---
 
+## 2026-12-31 09:35 WIB — Panduan Transisi Go-Live Bendahara (PDF) & Kebijakan Pembukaan Akses Setelah 2 Jan 2027
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Keputusan & Hasil:**
+  1. **Kebijakan Akses Produksi:** Bendahara **belum diberi akses Web Form Produksi `@9`** sampai **setelah 2 Jan 2027** agar Admin & Supervisor dapat menyelesaikan Harga Awal 2027, Backup Frappe Cloud, cut-off ATG/totalisator (`01 Jan 08:00 WIB`), dan opname Non-BBM/Kas (`02 Jan`).
+  2. **Dokumen Siap Kirim/Cetak:** Dibuat **`Panduan_Transisi_GoLive_Bendahara_SPBU.pdf`** (147 KB, A4, tanpa nama PT, istilah `ERP`, tanpa PIN/link rahasia) berisi:
+     - Aturan baku Hari Buku `08:00 → 08:00` (malam Tahun Baru `01 Jan 00:00–08:00` tetap `31/12/2026` MYOB).
+     - Jadwal kerja Bendahara `31 Des`, `1 Jan`, dan `2 Jan 2027`.
+     - Tabel checklist **pemisahan 3 map/folder arsip** (`31-12-2026`, `01-01-2027`, `02-01-2027`).
+     - **Urutan input wajib berurutan** saat akses dibuka (`01/01` → posting Supervisor → `02/01` → posting → normal).
+     - Pengingat koreksi salah input (lapor Supervisor untuk hapus Draft via Tab 8) & kolom tanda tangan.
+- **File yang Dibuat/Diubah:** `Panduan_Transisi_GoLive_Bendahara_SPBU.pdf`, `LOG_DISKUSI.md`.
+- **Langkah Selanjutnya:**
+  1. Isi `master_data/pt_asli/Template_Harga_Awal_2027.csv` → `import_item_prices_2027.py --apply`.
+  2. Backup Frappe Cloud + unduh cadangan manual `/desk/build/backups` hari ini (`31 Des 2026`).
+  3. Tes `Muat Dokumen Draft` & `Hapus Draft Terpilih` di Tab 8 Demo `@19`.
+  4. Foto ATG & totalisator `01 Jan 2027 08:00 WIB` → opname/roll-back Non-BBM & Kas `02 Jan 2027` → buka akses Produksi Bendahara setelah 2 Jan.
+
+---
+
 ## 2026-12-30 13:03 WIB — Web Form v1.2.4: Fitur `Hapus Draft` Tab 8 (Supervisor/Admin) + Fix `getDraftDocuments` + Backlog Revisi SOP
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Perubahan:**
