@@ -4,6 +4,24 @@
 
 ---
 
+## 2026-12-31 15:29 WIB — Folder Google Drive `Backups_SPBU_ERPNext`, Upload 2 Snapshot Awal & Deploy Project Apps Script Auto-Backup
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Hasil:**
+  1. **Folder Google Drive Private Dibuat (`email.airlangga@gmail.com`):** `Backups_SPBU_ERPNext` (`ID: 1SoCAJRDJ_mq3E6Qc8d3MIphlyNHGo2YL`).
+  2. **2 Snapshot 31 Des 2026 Sudah Tersimpan Off-Site di Google Drive:**
+     - `20261231_074522-erpnext-npz-ocz_j_frappe_cloud-database.sql.gz` (`ID: 1IDhHTAFC6Vc_WOdqwfFwab1NgDgKcX-E`, *Pre-Harga*)
+     - `20261231_152411-erpnext-npz-ocz_j_frappe_cloud-database.sql.gz` (`ID: 1r3avPPfyWJ_uefJDdUrVjFoz5NLkDyeO`, *Post-Harga*)
+  3. **Project Apps Script Standalone Dibuat & Di-push (`clasp`):**
+     - `SPBU-ERP-Backup-GDrive`: `https://script.google.com/d/1x1ZtyE0hxvU9aHFfk3szBzR9GcfWSfCtYAdd3YXNEjB-NWDXfLdGa-Nc/edit`
+     - Default `BACKUP_FOLDER_ID` sudah diarahkan ke `1SoCAJRDJ_mq3E6Qc8d3MIphlyNHGo2YL` (API Key/Secret tetap **tidak** disimpan di kode/Git).
+- **File yang Dibuat/Diubah:** `backup_gdrive/Backup_ERPNext_to_GDrive.gs`, `backup_gdrive/appsscript.json`, `backup_gdrive/.claspignore`, `backup_gdrive/.clasp.json`, `LOG_DISKUSI.md`.
+- **Langkah Sisa (1x saja oleh User di UI Apps Script):**
+  1. Buka `SPBU-ERP-Backup-GDrive` → **Project Settings** → **Script Properties**, isi `ERPNEXT_API_KEY` & `ERPNEXT_API_SECRET` (dan opsional `ALERT_EMAIL`).
+  2. Jalankan berurutan: `testBackupConnection` → `runDailyBackupToDrive` → `installDailyTrigger` (aktif otomatis harian `~08:30 WIB`).
+  3. Cek cepat `Ctrl+F5` tangki **`RNG`** di Web Form Demo `@20`.
+
+---
+
 ## 2026-12-31 15:26 WIB — Tes Tab 8 Lulus, Backup *Post-Harga* Selesai & Temuan Backup Onsite Frappe Cloud
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Hasil:**
