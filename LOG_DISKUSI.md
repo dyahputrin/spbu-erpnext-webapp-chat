@@ -4,6 +4,29 @@
 
 ---
 
+## 2026-12-31 15:17 WIB — Fix Tangki `RNG` Demo (`@20`) & Import Penuh Harga Awal 2027 (`6/6` Price List + `96/96` Item Price)
+- **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
+- **Ringkasan Perubahan & Hasil:**
+  1. **Audit & Fix Tangki `SPBU Rangkah (DEMO)` (`RNG`):**
+     - **Produksi (`webapp_gas_prod/PT_Asli_Config.gs` & `Warehouses_PT_Asli.csv`):** Terverifikasi **sudah benar** sejak awal (`RKH`: `Tangki 1 Pertamax 2` & `Tangki 3 Pertamax`; `MLG`: `Tangki 1 Pertamax 2` & `Tangki 4 Pertamax`).
+     - **Demo (`webapp_gas/Demo_Config.gs`):** Diperbaiki `RNG` dari sebelumnya 2 tangki Pertalite (`Pertalite (T1)`, `Pertalite (T2)`) menjadi **`Tangki 1 Pertamax 2 - RNG` (`BBM-PERTAMAX`, `Pertamax 2 (T1)`, 15 KL)**, `Tangki 2 Pertalite - RNG` (`Pertalite`, 30 KL), **`Tangki 3 Pertamax - RNG` (`BBM-PERTAMAX`, `Pertamax (T3)`, 15 KL)**, `Tangki 5 Dexlite - RNG` (`Dexlite`, 45 KL).
+     - **ERPNext Demo:** Dibuat gudang baru **`Tangki 1 Pertamax 2 - RNG`** (`Parent: All Warehouses - RNG`, `Account: 1151 - Persediaan BBM - RNG`, aktif; *rename* tidak tersedia pada DocType `Warehouse`, sehingga gudang lama `Tangki 1 Pertalite - RNG` dibiarkan aman).
+     - **Redeploy Web Form Demo `@20`:** Live di URL tetap `AKfycbzrsz30yAZvy8s1r5LNVTaKX2YZcAW_i1C8efJbcCy0k7BwpjSRsRgYkb5-CPkO2yVC @20`.
+  2. **Import Harga Awal 2027 (Valid per `2027-01-01`):**
+     - Data final dari Excel upload User disalin ke `master_data/pt_asli/Template_Harga_Awal_2027.csv`, lalu dikonversi menjadi `Price_List_Import_2027.csv` & `Item_Price_Import_2027.csv` (divalidasi via `import_item_prices_2027.py --dry-run`).
+     - Dieksekusi via **Data Import bawaan ERPNext** di browser (tanpa menyentuh API Key/Secret):
+       - **Price List (`Price List Import on 2026-12-31 15:15:01.485836`):** **6/6 berhasil (`Keberhasilan`, 0 gagal, 0 dilewati)** — `Buying/Selling - KJR`, `Buying/Selling - RKH`, `Buying/Selling - MLG`.
+       - **Item Price (`Item Price Import on 2026-12-31 15:16:15.202547`):** **96/96 berhasil (`Keberhasilan`, 0 gagal, 0 dilewati)**.
+       - Price List Demo lama (`Standard Buying`, `Standard Selling`) tidak disentuh.
+- **File yang Dibuat/Diubah:** `webapp_gas/Demo_Config.gs`, `master_data/pt_asli/Template_Harga_Awal_2027.csv`, `master_data/pt_asli/Price_List_Import_2027.csv`, `master_data/pt_asli/Item_Price_Import_2027.csv`, `LOG_DISKUSI.md`.
+- **Langkah Selanjutnya:**
+  1. Trigger **backup *post-harga*** di dashboard Frappe Cloud + pasang `backup_gdrive/Backup_ERPNext_to_GDrive.gs` (agar backup otomatis tersimpan ke Google Drive harian `~08:30 WIB`).
+  2. Muat ulang (`Ctrl+F5`) **Web Form Demo `@20`**: cek tampilan tangki **`RNG`** (`Pertamax 2 (T1)`, `Pertalite`, `Pertamax (T3)`, `Dexlite`) & tes Tab 8 (`Muat Dokumen Draft` & `Hapus Draft Terpilih`).
+  3. Foto ATG & totalisator `01 Jan 2027 08:00 WIB` → opname/roll-back Non-BBM & Kas `02 Jan 2027` → buka akses Web Form Produksi `@9` ke Bendahara setelah 2 Jan.
+  4. *(Jika ada perubahan harga BBM resmi 1 Jan 2027)* Cukup revisi item yang berubah saja.
+
+---
+
 ## 2026-12-31 10:24 WIB — Backup Pre-Harga & Skrip Auto-Backup ERPNext → Google Drive (`backup_gdrive/`)
 - **Pihak yang Mengerjakan:** User (`sistemspbuarjuna@gmail.com`) + Antigravity
 - **Ringkasan Keputusan & Hasil:**

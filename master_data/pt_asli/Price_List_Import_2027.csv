@@ -1,0 +1,7 @@
+price_list_name,buying,selling,currency,enabled
+Buying - KJR,1,0,IDR,1
+Selling - KJR,0,1,IDR,1
+Buying - RKH,1,0,IDR,1
+Selling - RKH,0,1,IDR,1
+Buying - MLG,1,0,IDR,1
+Selling - MLG,0,1,IDR,1

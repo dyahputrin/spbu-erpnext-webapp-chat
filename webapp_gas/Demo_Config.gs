@@ -71,9 +71,9 @@ const PROD_COMPANY_CATALOG = {
     },
     transitWarehouse: 'Goods In Transit - RNG',
     tanks: [
-      { name: 'Tangki 1 Pertalite - RNG', itemCode: 'BBM-PERTALITE', label: 'Pertalite (T1)', capacityLitre: 15000, active: true, effectiveDate: '2027-01-01' },
-      { name: 'Tangki 2 Pertalite - RNG', itemCode: 'BBM-PERTALITE', label: 'Pertalite (T2)', capacityLitre: 30000, active: true, effectiveDate: '2027-01-01' },
-      { name: 'Tangki 3 Pertamax - RNG', itemCode: 'BBM-PERTAMAX', label: 'Pertamax', capacityLitre: 15000, active: true, effectiveDate: '2027-01-01' },
+      { name: 'Tangki 1 Pertamax 2 - RNG', itemCode: 'BBM-PERTAMAX', label: 'Pertamax 2 (T1)', capacityLitre: 15000, active: true, effectiveDate: '2027-01-01' },
+      { name: 'Tangki 2 Pertalite - RNG', itemCode: 'BBM-PERTALITE', label: 'Pertalite', capacityLitre: 30000, active: true, effectiveDate: '2027-01-01' },
+      { name: 'Tangki 3 Pertamax - RNG', itemCode: 'BBM-PERTAMAX', label: 'Pertamax (T3)', capacityLitre: 15000, active: true, effectiveDate: '2027-01-01' },
       { name: 'Tangki 5 Dexlite - RNG', itemCode: 'BBM-DEXLITE', label: 'Dexlite', capacityLitre: 45000, active: true, effectiveDate: '2027-01-01' }
     ],
     nonCashChannels: ['edc_mandiri', 'qris_mandiri', 'edc_bri', 'qris_bri', 'mypertamina', 'piutang_usaha'],
