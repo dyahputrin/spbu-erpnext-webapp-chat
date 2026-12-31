@@ -14,7 +14,8 @@
      - Tabel checklist **pemisahan 3 map/folder arsip** (`31-12-2026`, `01-01-2027`, `02-01-2027`).
      - **Urutan input wajib berurutan** saat akses dibuka (`01/01` → posting Supervisor → `02/01` → posting → normal).
      - Pengingat koreksi salah input (lapor Supervisor untuk hapus Draft via Tab 8) & kolom tanda tangan.
-- **File yang Dibuat/Diubah:** `Panduan_Transisi_GoLive_Bendahara_SPBU.pdf`, `LOG_DISKUSI.md`.
+  3. **Template Harga Excel Rapi:** Dibuat **`master_data/pt_asli/Template_Harga_Awal_2027.xlsx`** (25 item dikelompokkan BBM / Pelumas / LPG, kolom warna per SPBU `KJR`/`RKH`/`MLG`, sel aktif kuning muda format `#,##0`, sel non-aktif abu-abu `-`, siap cetak A4 Landscape).
+- **File yang Dibuat/Diubah:** `Panduan_Transisi_GoLive_Bendahara_SPBU.pdf`, `master_data/pt_asli/Template_Harga_Awal_2027.xlsx`, `LOG_DISKUSI.md`.
 - **Langkah Selanjutnya:**
   1. Isi `master_data/pt_asli/Template_Harga_Awal_2027.csv` → `import_item_prices_2027.py --apply`.
   2. Backup Frappe Cloud + unduh cadangan manual `/desk/build/backups` hari ini (`31 Des 2026`).
